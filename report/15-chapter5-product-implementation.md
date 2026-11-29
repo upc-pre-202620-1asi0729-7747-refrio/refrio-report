@@ -1081,6 +1081,8 @@ La calidad del código backend se respalda mediante las siguientes suites de pru
 | **Frontend (`refrio-frontend`)** | [Run #45877597775](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/actions/runs/45877597775) | **Success:** Instalación de dependencias Node.js, compilación de producción Angular, generación de `404.html` SPA y publicación en GitHub Pages. |
 | **Backend (`refrio-backend`)** | [Run #45898129506](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/actions/runs/45898129506) | **Success:** Validación de 8 Bounded Contexts, invariantes de dominio, `./mvnw -B clean verify` (JUnit/H2), construcción Docker, migraciones Flyway en PostgreSQL 16 y pruebas HTTP (`health.status = UP`, OpenAPI, autenticación JWT y vinculación de cuentas receptoras). Artefactos disponibles: `refrio-surefire-reports` y `postgres-and-openapi-evidence`. |
 
+![Pruebas automatizadas del backend](../assets/05_Pruebas_Backend.png)
+
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
 La siguiente matriz documenta los escenarios funcionales ejecutados y verificados sobre el producto integrado, vinculando cada flujo de usuario con los componentes de código que lo soportan:
@@ -1102,10 +1104,12 @@ La siguiente matriz documenta los escenarios funcionales ejecutados y verificado
 #### Evidencias Visuales de Ejecución en Producción (TB2)
 
 * **REF-TB2-EX01 (Landing Page y CTAs):**
-  ![Landing Page Producción](colocar aca la ruta de captura de refrio-website)
+  ![Landing Page Producción](../assets/01_Landing_Page.png)
 
 * **REF-TB2-EX02 / EX03 / EX04 (IAM: Login Multi-rol, Recuperación de Contraseña y Perfil):**
-  ![Flujo IAM y Perfil](colocar aca la ruta de captura de login, perfil y recuperación)
+  ![Inicio de sesión](../assets/13_Inicio_Sesion.png)
+
+  ![Recuperación de contraseña](../assets/02_Recuperar_Contrasena.png)
 
 * **REF-TB2-EX05 (Inventory: Alta de Lote, Baja por Merma y Validación de Stock):**
   ![Gestión de Lotes y Mermas](colocar aca la ruta de captura de inventario y registro de merma)
@@ -1190,7 +1194,7 @@ La API RESTful del servidor de **Refrio** se encuentra documentada bajo la espec
   "message": "Credenciales inválidas para el usuario especificado."
 }
 ```
-![Captura Swagger POST session](colocar aca la ruta de captura de Swagger ejecutando POST /api/session)
+![Captura Swagger POST session](../assets/06_Swagger_Sesion.png)
 
 ---
 
@@ -1215,7 +1219,7 @@ La API RESTful del servidor de **Refrio** se encuentra documentada bajo la espec
   "warehouseName": "Almacén Central Ate - Sede 01"
 }
 ```
-![Captura Swagger PATCH users me](colocar aca la ruta de captura de Swagger ejecutando PATCH /api/v1/iam/users/me)
+![Captura Swagger PATCH users me](../assets/07_Swagger_Perfil.png)
 
 ---
 
@@ -1244,7 +1248,7 @@ La API RESTful del servidor de **Refrio** se encuentra documentada bajo la espec
   }
 ]
 ```
-![Captura Swagger GET fefo](colocar aca la ruta de captura de Swagger ejecutando GET /api/v1/inventory/batches/fefo)
+![Captura Swagger GET fefo](../assets/08_Swagger_FEFO.png)
 
 ---
 
@@ -1277,7 +1281,7 @@ La API RESTful del servidor de **Refrio** se encuentra documentada bajo la espec
   "message": "La cantidad de merma solicitada (150) excede el saldo disponible del lote BT-4501 (115)."
 }
 ```
-![Captura Swagger POST losses](colocar aca la ruta de captura de Swagger ejecutando POST /api/v1/inventory/losses)
+![Captura Swagger POST losses](../assets/09_Swagger_Mermas.png)
 
 ---
 
@@ -1310,7 +1314,7 @@ La API RESTful del servidor de **Refrio** se encuentra documentada bajo la espec
   ]
 }
 ```
-![Captura Swagger POST shipments](colocar aca la ruta de captura de Swagger ejecutando POST /api/v1/operations/shipments)
+![Captura Swagger POST shipments](../assets/10_Swagger_Envios.png)
 
 ---
 
@@ -1328,7 +1332,7 @@ La API RESTful del servidor de **Refrio** se encuentra documentada bajo la espec
   "issuedAt": "2026-11-27T19:15:00Z"
 }
 ```
-![Captura Swagger GET certificate shipment](colocar aca la ruta de captura de Swagger ejecutando GET /api/v1/traceability/certificates/shipment/{shipmentId})
+![Captura Swagger GET certificate shipment](../assets/11_Swagger_Certificado.png)
 
 ---
 
@@ -1361,7 +1365,7 @@ La API RESTful del servidor de **Refrio** se encuentra documentada bajo la espec
   "message": "El formato del correo electrónico o del RUC de 11 dígitos es inválido."
 }
 ```
-![Captura Swagger POST leads](colocar aca la ruta de captura de Swagger ejecutando POST /api/v1/public-portal/leads)
+![Captura Swagger POST leads](../assets/12_Swagger_Leads.png)
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
@@ -1377,13 +1381,13 @@ La arquitectura productiva de Refrio integra los cuatro componentes desplegados 
 #### Evidencias Visuales de Despliegue en la Nube
 
 * **Landing Page (`refrio-website` en GitHub Pages):**
-  ![Despliegue Landing Page](colocar aca la ruta de captura de GitHub Pages / refrio-website)
+  ![Despliegue Landing Page](../assets/03_Deploy_Landing.png)
 
 * **Frontend Web Application (`refrio-frontend` en GitHub Pages / Vercel):**
-  ![Despliegue Frontend Angular](colocar aca la ruta de captura de refrio-frontend desplegado)
+  ![Despliegue Frontend Angular](../assets/04_Deploy_Frontend.png)
 
 * **Backend RESTful API (`refrio-backend` en Render y Health Check):**
-  ![Despliegue Backend Render](colocar aca la ruta de captura del panel de Render y /actuator/health)
+  ![Estado del backend](../assets/14_Estado_Backend.png)
 
 * **Base de Datos Relacional (PostgreSQL 16 y Migraciones Flyway):**
   ![Base de Datos PostgreSQL](colocar aca la ruta de captura de PostgreSQL / logs de migración Flyway)
