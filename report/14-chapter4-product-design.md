@@ -25,13 +25,13 @@ Se utilizarán fuentes sans-serif (como Arial, Roboto y Montserrat) por su alta 
 | <img src="../assets/Font_Arial.jpg" width="300"/> | <img src="../assets/Font_Roboto.png" width="300"/> | <img src="../assets/Font_Montserrat.png" width="300"/> |
 
 Componentes de interfaz:
-- Dashboards con gráficos: Integración de gráficos de líneas, barras e indicadores circulares para representar información operativa sobre el inventario y proyección de mermas de alimentos.  
-- Tarjetas (cards): Diseñadas para mostrar métricas clave y datos individuales de los insumos (nombre del alimento, fecha de caducidad, días restantes y ubicación en refrigeración) de forma compacta y visual.  
+- Dashboards con gráficos: Integración de gráficos de líneas, barras e indicadores circulares para representar información operativa sobre el inventario y proyección de mermas de alimentos.
+- Tarjetas (cards): Diseñadas para mostrar métricas clave y datos individuales de los insumos (nombre del alimento, fecha de caducidad, días restantes y ubicación en refrigeración) de forma compacta y visual.
 - Botones: Cada una con acciones claras y visibles.
 
 Diseño responsive:
 - El sistema será adaptable a diferentes dispositivos (escritorio, tablets y smartphones) mediante una arquitectura web responsiva.
-  
+
 Accesibilidad:
 - Uso adecuado de contraste de colores: Cumplimiento de estándares de contraste entre fondos y textos para asegurar la legibilidad por parte de todo tipo de usuarios, incluidos adultos mayores.
 
@@ -107,48 +107,54 @@ De acuerdo con las dimensiones de **Refrio**, este se comunica de la siguiente m
 
 En el diseño visual de Refrio se adopta una línea gráfica moderna, profesional y funcional, enfocada en la eficiencia operativa, el control de la cadena de frío y la claridad en la gestión de inventarios perecibles. La jerarquía visual se construye mediante el uso de tipografías legibles como Roboto, Inter y Montserrat, tamaños diferenciados y colores de alto contraste inspirados en su identidad corporativa (azul marino profundo #163358, azul cerúleo #2379B6 y celeste glaciar #57C4D7), complementados con alertas semánticas que permiten identificar al instante estados críticos de caducidad y variaciones térmicas.
 
-El uso de tarjetas (cards) con bordes suaves y elevaciones sutiles organiza la información de lotes, vitrinas y despachos de forma limpia, evitando sobrecargas cognitivas durante el seguimiento de productos y la rotación FEFO. Asimismo, los componentes mantienen una estricta consistencia en toda la plataforma, agilizando la navegación y reduciendo la curva de aprendizaje tanto para empresas distribuidoras como para comerciantes locales y bodegueros. Cada elemento de la interfaz responde a un propósito operativo directo, asegurando una experiencia rápida y confiable donde la frescura y la preservación de los alimentos son esenciales. 
+El uso de tarjetas (cards) con bordes suaves y elevaciones sutiles organiza la información de lotes, vitrinas y despachos de forma limpia, evitando sobrecargas cognitivas durante el seguimiento de productos y la rotación FEFO. Asimismo, los componentes mantienen una estricta consistencia en toda la plataforma, agilizando la navegación y reduciendo la curva de aprendizaje tanto para empresas distribuidoras como para comerciantes locales y bodegueros. Cada elemento de la interfaz responde a un propósito operativo directo, asegurando una experiencia rápida y confiable donde la frescura y la preservación de los alimentos son esenciales.
 
 Por último, el diseño integra principios de arquitectura web responsiva, garantizando accesibilidad, legibilidad y un rendimiento óptimo en monitores de escritorio, tabletas y teléfonos móviles, tanto en la aplicación web como en el Landing Page.
 
 ## 4.2. Information Architecture
-La arquitectura de la información de Refrio ha sido estructurada para optimizar el acceso, la organización y la visibilidad de los datos telemétricos e inventarios perecibles, delimitando los límites funcionales de los Bounded Contexts y adaptándose a la escala operativa de los planes de suscripción de la plataforma.
+
+La arquitectura de la información de Refrio ha sido estructurada para optimizar el acceso, la organización y la visibilidad de los datos telemétricos e inventarios perecibles, delimitando los límites funcionales de los Bounded Contexts y adaptándose a la escala operativa de los planes de suscripción de la plataforma. Las capacidades descritas en las propuestas de diseño constituyen objetivos de producto; su correspondencia con la versión TB2 se precisa en 4.4.5 y 4.6.6.
 
 ### 4.2.1. Organization Systems
 El sistema organiza la información mediante enfoques complementarios que responden a los límites del dominio:
 - Organización jerárquica:
-  - Un Dashboard central como punto de entrada y monitoreo en tiempo real.
+  - Un Dashboard central como punto de entrada y monitoreo operativo.
   - Módulos funcionales de primer nivel: Inventory, Shipments, Suppliers, Analytics y Alerts.
 - Organización por planes de suscripción (Subscription Plans):
-  - Plan Básico (S/ 59/mes - Para pequeñas operaciones / Bodegas): Orientado a la gestión ágil de hasta 3 congeladoras registradas, monitoreo básico, control de temperatura, reportes mensuales y alertas preventivas de vencimiento.
-  - Plan Profesional (S/ 129/mes - Para operaciones en crecimiento / Distribuidoras medianas): Incluye todas las prestaciones del plan básico, ampliando la capacidad hasta 25 unidades de frío, analítica avanzada con IA, registro masivo por lotes, telemetría de frío en tránsito y soporte prioritario 24/7.
-  - Plan Empresarial (S/ 249/mes - Para grandes flotas y corporativos): Incluye la totalidad del plan profesional, sumando módulos personalizados, SLA garantizado, gestor de cuenta dedicado y API de integración completa.
+  - Plan Básico (S/ 59/mes - Para pequeñas operaciones / Bodegas): Orientado a operaciones pequeñas, monitoreo básico, control de temperatura y alertas preventivas de vencimiento.
+  - Plan Profesional (S/ 129/mes - Para operaciones en crecimiento / Distribuidoras medianas): Propuesta de mayor capacidad de unidades, analítica y soporte prioritario.
+  - Plan Empresarial (S/ 249/mes - Para grandes flotas y corporativos): Propuesta de módulos personalizados, SLA y API de integración.
+  - Las prestaciones comerciales anunciadas no constituyen por sí mismas evidencia de cuotas, cobros o servicios de IA implementados.
 - **Organización por procesos (Flujo del Perecible):**
-  - Recepción y registro de lote $\rightarrow$ Almacenamiento y telemetría  $\rightarrow$ Detección y notificación  $\rightarrow$ Despacho prioritario  $\rightarrow$ Auditoría.
+  - Recepción y registro de lote → Almacenamiento y lecturas térmicas → Detección y notificación interna → Despacho prioritario → Auditoría.
 - **Organización por datos (Bounded Contexts Core):**
-  - Identidades y cuentas: Cuentas, usuarios, credenciales, RUC y sedes.
-  - Series temporales telemétricas: Temperatura, humedad, MAC, heartbeats y estado de conectividad.
-  - Inventario perecible: Lotes, fechas de caducidad y categorías.
-  - Incidencias y alertas: Brechas térmicas, reglas de escalamiento, incidentes y acuses de recibo.
-  - Trazabilidad: Reportes de frío y órdenes de despacho.
-  - Métricas e impacto: KPIs de merma evitada, capital ahorrado y eficiencia FEFO.
+  - IAM: cuentas, credenciales, roles, plan y sede.
+  - Inventory: productos, lotes, caducidad, lecturas y mermas.
+  - Operations: despachos, receptores, clientes y proveedores.
+  - Alerting: alertas e incidentes.
+  - Traceability: certificados de cadena de frío.
+  - Analytics: indicadores operativos derivados de registros.
+  - Public Portal: prospectos comerciales.
+  - Events: eventos y auditoría operativa.
 
 ### 4.2.2. Labeling Systems
 El sistema implementa etiquetas estandarizadas y alineadas al menú de navegación de la plataforma y al lenguaje ubicuo:
-- **Dashboard:** Centro de control general de unidades de frío y estado operativo del sistema.
+- **Dashboard:** Centro de control general y estado operativo del sistema.
 - **Inventory:** Catálogo de productos, registro de lotes y fechas de caducidad.
-- **Shipments:** Gestión de despachos, control de rutas, órdenes de salida y telemetría en tránsito.
-- **Suppliers:** Registro de proveedores, lotes recibidos y trazabilidad de procedencia comercial.
-- **Analytics:** Indicadores clave de rendimiento, merma evitada y capital ahorrado.
-- **Alerts:** Centro de notificaciones, registro de incidentes térmicos, confirmación y reglas de escalamiento.
-- **Planes:** Selector de tarifas (Básico, Profesional y Empresarial) y gestión de suscripciones.
+- **Shipments:** Gestión de despachos, rutas y órdenes de salida.
+- **Suppliers:** Registro de proveedores y trazabilidad de procedencia comercial.
+- **Analytics:** Indicadores operativos y de inventario.
+- **Alerts:** Centro de notificaciones internas y registro de incidentes.
+- **Events:** Historial de eventos para el Supervisor.
+- **Settings:** Configuración del perfil y sede.
+- **Planes:** Selector de tarifas (Básico, Profesional y Empresarial) en el portal público.
 
 ### 4.2.3. SEO Tags and Meta Tags
-Para optimizar el posicionamiento del portal público de captación y la verificación de certificados, se configuran las siguientes etiquetas:
+El diseño del portal público considera el título de página, la descripción del servicio y encabezados semánticos como recursos para comunicar la propuesta de valor y favorecer la navegación. Las etiquetas planteadas durante el diseño son:
 
-- `<title>`: Refrio - Plataforma IoT de monitoreo de temperatura e inventario FEFO  
-- `<meta name="description">`: Solución integral para resguardar la cadena de frío, monitorear unidades de refrigeración en tiempo real y telemetría IoT.  
-- `<meta name="keywords">`: refrio, monitoreo de frio iot, telemetria temperatura, gestion inventario fefo, cadena de frio peru, control mermas perecibles, camaras frigorificas  
+- `<title>`: Refrio - Plataforma IoT de monitoreo de temperatura e inventario FEFO
+- `<meta name="description">`: Solución integral para resguardar la cadena de frío y gestionar inventarios perecibles.
+- `<meta name="keywords">`: refrio, monitoreo de frio iot, telemetria temperatura, gestion inventario fefo, cadena de frio peru, control mermas perecibles, camaras frigorificas
 
 **Adicionalmente:**
 
@@ -157,52 +163,33 @@ Para optimizar el posicionamiento del portal público de captación y la verific
   - `<h2>`: Subsecciones funcionales (ej. "Unidades de Frío Activas", "Lotes Críticos").
   - `<h3>`: Tarjetas de telemetría, métricas y detalles de lotes.
 
-- **Estructura de URLs:**
-  - `/dashboard`
-  - `/inventory`
-  - `/shipments`
-  - `/suppliers`
-  - `/analytics`
-  - `/alerts`
-  - `/planes`
+**Estructura de URLs de Angular (rutas relativas a la aplicación):**
+
+| Acceso | Rutas |
+|---|---|
+| Público | `/sign-in`, `/sign-up`, `/forgot-password` |
+| Operativo autenticado | `/dashboard`, `/inventory`, `/inventory/:id`, `/inventory/:id/batch/:batchId`, `/shipments`, `/shipments/:id`, `/suppliers`, `/analytics`, `/alerts`, `/alerts/:id`, `/settings` |
+| Supervisor | `/events` (guard de rol adicional) |
+| Minorista | `/bodeguero-dashboard`, `/order-history` |
+
+Fuente: [app.routes.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/app.routes.ts). La pantalla de recuperación existe en el código; su ejecución integral depende de la configuración del servicio de correo y las rutas del backend.
 
 ### 4.2.4. Searching Systems
-El sistema provee mecanismos de búsqueda ágiles para localizar rápidamente activos, lotes y estados térmicos en operaciones de alta exigencia:
+El diseño contempla mecanismos de búsqueda de activos, lotes y estados térmicos:
 
-- **Criterios de búsqueda directa:**
-  - Identificador único de lote.
-  - Código de barras o token QR del lote/pallet.
-  - Dirección física o identificador del nodo sensor IoT.
-  - Nombre o identificador de la unidad de frío.
-  - Razón social o RUC del proveedor.
+- **Criterios de búsqueda directa:** identificador de lote, código de barras o token QR, unidad de frío, nodo sensor y razón social del proveedor.
+- **Filtros avanzados y segmentación:** proximidad de caducidad, estado térmico, categoría de alimento y sede.
+- **Resultados operativos:** actualización de los datos desde el backend mediante servicios HTTP.
 
-- **Filtros avanzados y segmentación:**
-  - Por ventana de caducidad: En fecha crítica, por vencer (3/5/7 días), vigente.
-  - Por estado térmico: Rango seguro, oscilación moderada, ruptura crítica.
-  - Por categoría de alimento: Lácteos, carnes, embutidos, masas refrigeradas.
-  - Por plan/sede: Filtro por almacén central, sede regional o unidad móvil en tránsito.
-
-- **Resultados en tiempo real:** Respuestas automáticas mediante endpoints reactivos para la mitigación inmediata de incidentes.
+En TB2 se distingue el registro y consulta de productos, lotes, códigos de despacho y certificados de las funciones proyectadas de escaneo óptico, conectividad de sensores y filtrado multisede. No se presenta la búsqueda por cámara o RUC como criterio automáticamente verificado.
 
 ### 4.2.5. Navigation Systems
-La navegación de Refrio asegura transiciones fluidas entre la supervisión estratégica y la ejecución operativa en planta o mostrador:
+La navegación de Refrio asegura transiciones entre la supervisión estratégica y la ejecución operativa en planta o mostrador:
 
-- **Menú de navegación principal (Sidebar):**
-  - Dashboard  
-  - Inventory  
-  - Shipments  
-  - Suppliers  
-  - Analytics  
-  - Alerts  
-
-- **Navegación contextual:**
-  - Acceso directo a la ficha del lote o unidad de frío al interactuar con una alerta en el centro de notificaciones.
-  - Salto directo desde el listado de inventario hacia la generación del plan de despacho con un clic.
-  - Visualización del certificado de frío asociado a una orden directamente desde el módulo de Shipments.
-
-- **Elementos de apoyo a la navegación:**
-  - Breadcrumbs: Indicadores de jerarquía (ej. Inventory > Batches > Lote LOT-2026-001).
-  - Botones de acción rápida: Accesos fijos para "Nuevo Lote", "Alertas" y "Cerrar sesión".
+- **Menú de navegación principal (Sidebar):** Dashboard, Inventory, Shipments, Suppliers, Analytics y Alerts, según el perfil.
+- **Navegación contextual:** ficha de lote, detalle de incidente y detalle de despacho.
+- **Elementos de apoyo a la navegación:** indicadores de jerarquía y botones de acción rápida según las decisiones de los wireframes.
+- **Acceso por rol:** la sesión autenticada dirige al Supervisor al dashboard operativo y al Minorista a su panel diferenciado; el acceso a Events incorpora una comprobación específica de rol.
 
 ## 4.3. Landing Page UI Design
 
@@ -330,7 +317,6 @@ El Mock-up de alta fidelidad integra el isotipo de Refrio, la paleta de colores 
 
 ![Landing Mockup Desktop 9](../assets/LandingDM9.png)
 
-
 ### Mockups Mobile de la Landing Page
 
 **Landing Mockup Mobile 1**
@@ -371,11 +357,18 @@ El Mock-up de alta fidelidad integra el isotipo de Refrio, la paleta de colores 
 
 **Link de figma:** [Ver en Figma](https://www.figma.com/design/Lwm01etaYmdrIBXZvc4gdc/Landing-Page---Refrio?node-id=0-1&t=2zBsZuwWfCntnQbN-1)
 
-
-
 ### 4.3.3. Auditoría responsive y contenido verificable
 
-Se revisó el código del sitio público y se identificaron metadatos de viewport, puntos de quiebre CSS y secciones funcionales, pero también enlaces de footer sin destino, material audiovisual por comprobar y afirmaciones comerciales que requieren sustento. La auditoría y criterios de aceptación en 375/768/1024/1440 px se documentan en [Landing: responsive y contenido](correcciones/03_LANDING_RESPONSIVE_Y_CONTENIDO.md). No se atribuyen capturas ni correcciones de código todavía no aportadas.
+La revisión de la versión de cierre del portal público considera la estructura HTML, los estilos responsivos y las interacciones de JavaScript. Se identifican la navegación, los selectores ES/EN, la periodicidad mensual/anual, el carrusel de testimonios, los formularios y la integración de los videos mediante YouTube. La publicación de GitHub Pages se acredita mediante [la ejecución de despliegue #45915193197](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/actions/runs/45915193197). Los testimonios y las cifras comerciales requieren sustento independiente del código.
+
+| Viewport de referencia | Criterio de revisión del diseño |
+|---|---|
+| 375 × 812 px | Navegación móvil, legibilidad, tarjetas y formulario sin desbordamiento. |
+| 768 × 1024 px | Distribución adaptable de tarjetas y navegación. |
+| 1024 × 768 px | Navegación de escritorio, selector de idioma y CTA. |
+| 1440 × 900 px | Hero, planes, testimonios, videos y formulario de contacto. |
+
+Los criterios anteriores se conservan para la revisión visual del producto; las capturas finales de ejecución se documentan en 5.2.4.5. No se atribuyen nuevas pruebas de viewport sin su evidencia.
 
 ## 4.4. Web Applications UX/UI Design
 
@@ -387,34 +380,34 @@ El trabajo registrado en Figma comprende wireframes, mockups y represtaciones de
 
 Los wireframes elaborados establecen la distribución estructural de los contenidos y controles de la aplicación Refrio. En el dashboard principal se diseñó una composición equilibrada donde el 50% del espacio superior se destina a la gráfica de tendencias de inventario y envíos junto con el desempeño térmico de los almacenes, y el 50% restante a la distribución de productos por categoría y la tabla de envíos recientes con sus lecturas de temperatura. Esta distribución cuenta con una adaptación responsiva para navegadores móviles, reorganizando los paneles en una columna fluida que conserva la información esencial, como alertas de caducidad FEFO y el estado de la cadena de frío, sin saturar la pantalla ni reducir excesivamente el tamaño de los elementos interactivos.
 
-![Login](../assets/Refrio%20-%20Login%20(Wireframe).png)
-![Register](../assets/Refrio%20-%20Registro%20(Wireframe).png)
-![Reset Password](../assets/Refrio%20-%20Reset%20Password%20Paso%201%20(Wireframe).png)
-![Reset Password Confirmation](../assets/Refrio%20-%20Reset%20Password%20Paso%202%20(Wireframe).png)
-![Plans](../assets/Refrio%20-%20Planes%20de%20Registro%20(Wireframe).png)
-![Dashboard Basic](../assets/Refrio%20-%20Dashboard%20Basic%20(Wireframe).png)
+![Login](../assets/Refrio%20-%20Login%20%28Wireframe%29.png)
+![Register](../assets/Refrio%20-%20Registro%20%28Wireframe%29.png)
+![Reset Password](../assets/Refrio%20-%20Reset%20Password%20Paso%201%20%28Wireframe%29.png)
+![Reset Password Confirmation](../assets/Refrio%20-%20Reset%20Password%20Paso%202%20%28Wireframe%29.png)
+![Plans](../assets/Refrio%20-%20Planes%20de%20Registro%20%28Wireframe%29.png)
+![Dashboard Basic](../assets/Refrio%20-%20Dashboard%20Basic%20%28Wireframe%29.png)
 ![Dashboard Professional](../assets/Dashboard%20Professional%20Wireframe.png)
-![Inventory](../assets/Refrio%20-%20Inventory%20(Wireframe).png)
-![Shipments](../assets/Refrio%20-%20Shipments%20(Wireframe).png)
-![Suppliers](../assets/Refrio%20-%20Suppliers%20(Wireframe).png)
-![Analytics](../assets/Refrio%20-%20Analytics%20(Wireframe).png)
-![Alerts](../assets/Refrio%20-%20Alerts%20(Wireframe).png)
-![Order history](../assets/Refrio%20-%20Order%20History%20(Wireframe).png)
-![Clients](../assets/Refrio%20-%20Clients%20(Wireframe).png)
-![View Product](../assets/Refrio%20-%20View%20Product%20(Wireframe).png)
-![View Batch](../assets/Refrio%20-%20View%20batch%20(Wireframe).png)
-![View Shipment Professional](../assets/Refrio%20-%20View%20Shipments%20Profesional%20(Wireframe).png)
-![Notification - Order](../assets/Refrio%20-%20Notification%20-_%20Pedido%20(Wireframe).png)
-![Settings Basic](../assets/Refrio%20-%20Perfil%20Básico%20(Wireframe).png)
-![Settings Professional](../assets/Refrio%20-%20Perfil%20Profesional%20(Wireframe).png)
-![Settings Plans](../assets/Refrio%20-%20Planes%20y%20Facturación%20(Wireframe).png)
-![QR Code](../assets/Refrio%20-%20My%20QR%20(Wireframe).png)
-![Add Batch](../assets/Refrio%20-%20Add%20Batch%20(Wireframe).png)
-![Add Product](../assets/Refrio%20-%20Add%20Product%20(Wireframe).png)
-![Edit Product](../assets/Refrio%20-%20Edit%20Product%20(Wireframe).png)
-![Create Shipment](../assets/Refrio%20-%20Create%20Shipment%20(Wireframe).png)
-![Add Supplier](../assets/Refrio%20-%20Add%20Supplier%20(Wireframe).png)
-![Add Client](../assets/Refrio%20-%20Add%20Client%20(Wireframe).png)
+![Inventory](../assets/Refrio%20-%20Inventory%20%28Wireframe%29.png)
+![Shipments](../assets/Refrio%20-%20Shipments%20%28Wireframe%29.png)
+![Suppliers](../assets/Refrio%20-%20Suppliers%20%28Wireframe%29.png)
+![Analytics](../assets/Refrio%20-%20Analytics%20%28Wireframe%29.png)
+![Alerts](../assets/Refrio%20-%20Alerts%20%28Wireframe%29.png)
+![Order history](../assets/Refrio%20-%20Order%20History%20%28Wireframe%29.png)
+![Clients](../assets/Refrio%20-%20Clients%20%28Wireframe%29.png)
+![View Product](../assets/Refrio%20-%20View%20Product%20%28Wireframe%29.png)
+![View Batch](../assets/Refrio%20-%20View%20batch%20%28Wireframe%29.png)
+![View Shipment Professional](../assets/Refrio%20-%20View%20Shipments%20Profesional%20%28Wireframe%29.png)
+![Notification - Order](../assets/Refrio%20-%20Notification%20-_%20Pedido%20%28Wireframe%29.png)
+![Settings Basic](../assets/Refrio%20-%20Perfil%20B%C3%A1sico%20%28Wireframe%29.png)
+![Settings Professional](../assets/Refrio%20-%20Perfil%20Profesional%20%28Wireframe%29.png)
+![Settings Plans](../assets/Refrio%20-%20Planes%20y%20Facturaci%C3%B3n%20%28Wireframe%29.png)
+![QR Code](../assets/Refrio%20-%20My%20QR%20%28Wireframe%29.png)
+![Add Batch](../assets/Refrio%20-%20Add%20Batch%20%28Wireframe%29.png)
+![Add Product](../assets/Refrio%20-%20Add%20Product%20%28Wireframe%29.png)
+![Edit Product](../assets/Refrio%20-%20Edit%20Product%20%28Wireframe%29.png)
+![Create Shipment](../assets/Refrio%20-%20Create%20Shipment%20%28Wireframe%29.png)
+![Add Supplier](../assets/Refrio%20-%20Add%20Supplier%20%28Wireframe%29.png)
+![Add Client](../assets/Refrio%20-%20Add%20Client%20%28Wireframe%29.png)
 
 ### 4.4.2. Web Applications Wireflow Diagrams
 
@@ -426,11 +419,11 @@ Los wireflows organizan la secuencia de pantallas que recorre el usuario para al
 
 ### 4.4.3. Web Applications Mock-ups
 
-Los mockups desarrollan las interfaces de Refrio con mayor detalle visual, incorporando la organización de contenidos, los controles, los estados de las operaciones de frío y los elementos de navegación para la gestión de productos perecibles. El trabajo registrado incluye el dashboard segmentado (Control Tower y panel del comerciante), el inventario con control de caducidad FEFO, el seguimiento de despachos con telemetría en tiempo real y los modales conectados para el registro de productos y lotes.
+Los mockups desarrollan las interfaces de Refrio con mayor detalle visual, incorporando la organización de contenidos, los controles, los estados de las operaciones de frío y los elementos de navegación para la gestión de productos perecibles. El trabajo registrado incluye el dashboard segmentado (Control Tower y panel del comerciante), el inventario con control de caducidad FEFO, el seguimiento de despachos y los modales conectados para el registro de productos y lotes.
 
-La propuesta toma como referencia un diseño basado en Material Design, compatible con la posterior implementación en Angular y Angular Material. Los mockups representan decisiones visuales y de experiencia de usuario.
+La propuesta toma como referencia un diseño basado en Material Design. Los mockups representan decisiones visuales y de experiencia de usuario; la implementación final está desarrollada en Angular 22 y TypeScript, según el manifiesto del frontend.
 
-La diferenciación entre roles constituye un criterio central de revisión: la empresa distribuidora dispone de acciones avanzadas de despacho, gestión masiva de lotes y supervisión térmica de flotas, mientras que el bodeguero consulta de manera simplificada sus pedidos entrantes, el estado de frescura de la carga y las alertas de vencimiento para la rotación en mostrador.
+La diferenciación entre roles constituye un criterio central de revisión: la empresa distribuidora dispone de acciones avanzadas de despacho, gestión de lotes y supervisión, mientras que el bodeguero consulta de manera simplificada sus pedidos entrantes, el estado de frescura de la carga y las alertas de vencimiento para la rotación en mostrador.
 
 ![Log in](../assets/Landing%20page%20Login.png)
 ![Register](../assets/Landing%20page%20register.png)
@@ -463,7 +456,9 @@ La diferenciación entre roles constituye un criterio central de revisión: la e
 
 ### 4.4.4. Web Applications User Flow Diagrams
 
-### Happy Path 1 - Comerciante (Bodeguero) - Agregar a un nuevo proveedor 
+Los siguientes recorridos corresponden al diseño original del producto. La relación con las rutas y servicios de la release TB2 se precisa en 4.4.5.
+
+### Happy Path 1 - Comerciante (Bodeguero) - Agregar a un nuevo proveedor
 
 1. El comerciante ingresa a la aplicación web
 2. Se dirige a la sección de proveedores (Suppliers)
@@ -490,7 +485,7 @@ La diferenciación entre roles constituye un criterio central de revisión: la e
 2. Se dirige a la sección de inventario (Inventory)
 3. El sistema muestra:
     - Lista de productos organizados por categoría
-    - Prodcuctos que expirarán pronto
+    - Productos que expirarán pronto
     - Todos los productos disponibles registrados en el inventario
     - Botón de acción: "Agregar lote" y "Escanear QR de lote"
 
@@ -526,12 +521,12 @@ La diferenciación entre roles constituye un criterio central de revisión: la e
     - Código único del lote
     - Lugar de origen
     - Lugar de destino
-    - Tempertura de transporte requerida
+    - Temperatura de transporte requerida
     - Tiempo estimado de entrega
 
 6. La persona encargada completa los campos requeridos y hace clic en "Crear envío"
 7. El sistema registra el nuevo envío y lo muestra en la lista de envíos, actualizando el mapa con la nueva ruta.
-8. Ingresa al envío creado y puede visualizar toda la información del envío, incluyendo la temperatura de la carga, el conductor y el estado del envío,el detalle del producto y el progreso del envío en vivo.
+8. Ingresa al envío creado y puede visualizar toda la información del envío, incluyendo la temperatura de la carga, el conductor y el estado del envío, el detalle del producto y el progreso del envío en vivo.
 
 ![Happy Path 3](../assets/UserFlows3.png)
 
@@ -544,19 +539,25 @@ La diferenciación entre roles constituye un criterio central de revisión: la e
     - Fecha/hora de entrega
     - Mercadería
     - Proveedor
-    - Monto 
+    - Monto
     - Estado del pedido
 4. El comerciante ingresa al detalle del pedido con la incidencia y presiona "¿El producto llegó caliente o con daño? Reportar incidencia / Rechazar carga".
-
 5. El sistema actualiza ese pedido como "Rechazado".
 
 ![Unhappy Path](../assets/UserFlows4.png)
 
-
-
 ### 4.4.5. Auditoría de flujos implementados y responsive
 
-Se establece trazabilidad entre las cuatro historias de recorrido del diseño —agregar proveedor, agregar lote, registrar envío y rechazar un lote por incidencia— y las rutas de la aplicación Angular. La presencia del componente no constituye una prueba de que el flujo completo esté ejecutado. La matriz de casos felices, alternativos y cuatro anchos de viewport está en [Frontend: flujos y responsive](correcciones/04_FRONTEND_FLUJOS_Y_RESPONSIVE.md), con estado de verificación diferenciado.
+La trazabilidad entre el diseño y el cliente Angular distingue los recorridos de Figma de los comportamientos acreditados en el código de la versión final.
+
+| Flujo de diseño | Vista / ruta relacionada | Correspondencia en TB2 |
+|---|---|---|
+| Agregar proveedor | `suppliers.ts`, `/suppliers` | Gestión de proveedores y clientes mediante el contexto Operations; comprobar la variante Minorista en la evidencia de ejecución. |
+| Agregar lote | `inventory-detail.ts`, `inventory-batch-detail.ts`, `/inventory/:id` | Registro y detalle de lote mediante servicios de inventario; el reconocimiento óptico del diseño no está acreditado. |
+| Crear envío | `shipments.ts`, `/shipments` | Creación, asignación FEFO y avance de estado mediante Operations; el seguimiento GPS físico en vivo no se acredita por el mapa. |
+| Rechazar lote por incidencia | `order-history.ts`, `shipment-detail.ts` | Recepción y rechazo en la máquina de estados del despacho; demostrar el flujo completo en 5.2.4.5. |
+
+La compilación y publicación de Angular se respaldan con [GitHub Actions #45877597775](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/actions/runs/45877597775). El resultado de compilación no sustituye las capturas y pruebas de aceptación de los recorridos ni la revisión visual en 375, 768, 1024 y 1440 px.
 
 ## 4.5. Web Applications Prototyping
 
@@ -570,265 +571,692 @@ Enlace de la grabación: [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/pe
 
 ## 4.6. Domain-Driven Software Architecture
 
-Refrio adopta el enfoque de Domain-Driven Design (DDD) con el propósito de alinear estrechamente la arquitectura de software con los desafíos operativos de la cadena de frío y el control de inventarios perecibles en el Perú. El sistema se organiza modularmente en 7 Bounded Contexts principales:
+Refrio adopta Domain-Driven Design (DDD) para alinear la arquitectura con los procesos de conservación de alimentos, inventario perecible, despacho prioritario, gestión de incidencias y trazabilidad. En AV1 se identificaron siete contextos estratégicos. A partir del desarrollo del backend, estos evolucionaron hacia ocho Bounded Contexts implementados en un monolito modular. Esta evolución conserva los objetivos de negocio, pero separa las responsabilidades transaccionales y de auditoría conforme a la estructura real del código.
 
-| Bounded Context | Descripción |
-| :--- | :--- |
-| **BC 01: IAM (Identity & Access Management)** | Gestión integral de autenticación (JWT), control de accesos basado en roles (Supervisor, Operario, Minorista) y administración de sedes y planes de suscripción (Básico, Profesional y Empresarial). |
-| **BC 02: Storage & Device Telemetry Context** | Ingesta de alta frecuencia de series temporales de temperatura y humedad, monitoreo de heartbeats, calibración técnica (offsets) y control de cámaras frigoríficas, visicoolers y telemetría en tránsito. |
-| **BC 03: Inventory & FEFO Dispatch Context** | Núcleo de gestión de inventario perecible: catalogación, fechas de caducidad, auditoría nocturna de vencimientos y generación de planes de picking según la política First-Expired, First-Out. |
-| **BC 04: Alerting & Incident Management Context** | Evaluación de desviaciones térmicas y caducidades críticas contra umbrales seguros, despacho de notificaciones multicanal (WhatsApp, Push, SMS), escalamiento jerárquico y cierre justificado de incidentes. |
-| **BC 05: Cold Chain Traceability & Certification Context** | Consolidación del historial térmico continuo de lotes almacenados o despachados, generación de certificados de frío en PDF con firma digital, verificación pública vía QR y registro contable de mermas. |
-| **BC 06: Analytics & Business Impact Context** | Procesamiento analítico de mermas evitadas, capital salvado en soles, eficiencia de rotación FEFO, modelos de IA predictivos para fallas en compresores y exportación de datasets. |
-| **BC 07: Customer Acquisition & Public Portal Context** | Plataforma pública de captación comercial (Landing Page), tarificador de planes de suscripción, formularios para leads B2B y portal de verificación pública de certificados de frío. |
+| Bounded Context implementado | Paquete Java | Responsabilidad en el TB2 |
+|---|---|---|
+| **IAM (Identity & Access Management)** | `iam` | Registro, autenticación JWT, autorización por roles Supervisor y Minorista, perfil, plan, sede y tokens de recuperación. |
+| **Inventory** | `inventory` | Catálogo de productos, lotes, mermas, lecturas térmicas registradas y política FEFO. |
+| **Operations** | `operations` | Clientes, proveedores, identificación de receptores, creación de despachos, asignaciones FEFO, avance y recepción; consulta de clima ambiental. |
+| **Alerting** | `alerting` | Alertas internas, gestión de incidentes y registro de acción correctiva y verificación. |
+| **Traceability** | `traceability` | Certificados estructurados por despacho, consolidación de evidencia térmica y consulta por identificador o código QR. |
+| **Analytics** | `analytics` | Proyecciones e indicadores operativos calculados desde los registros persistidos. |
+| **Public Portal** | `publicportal` | Captación y seguimiento de prospectos comerciales mediante servicios REST. |
+| **Events** | `events` | Registro, consulta y auditoría de eventos operativos asociados a las mutaciones de negocio. |
 
----
+El paquete `shared` proporciona infraestructura común: excepciones, persistencia, compatibilidad de contratos, seguridad y utilidades. No constituye un noveno Bounded Context.
+
+Fuente: [DDD_ARCHITECTURE.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/DDD_ARCHITECTURE.md).
 
 ### 4.6.1. Design-Level EventStorming
-A través de la sesión de EventStorming a nivel de diseño, se modelaron los comandos, agregados, políticas de negocio y eventos de dominio que integran los 7 Bounded Contexts, asegurando una arquitectura reactiva orientada a eventos para erradicar las mermas por ruptura térmica y falta de rotación oportuna.
 
-A continuación, se detalla la matriz de interdependencias e integración entre los módulos del sistema:
+El EventStorming de AV1 delimitó siete contextos estratégicos y representó los comandos, agregados, políticas y eventos de dominio necesarios para atender las necesidades de los usuarios. Se conservan a continuación sus artefactos como antecedentes del diseño. Las integraciones IoT físicas, los envíos externos multicanal, el PDF firmado y los indicadores económicos avanzados expresados en dichos diagramas representan requisitos iniciales, no funcionalidades que hayan quedado íntegramente acreditadas en el TB2.
 
-| Origen (Evento) | Destino (Comando) | Descripción |
-| :--- | :--- | :--- |
-| **IAM:** SubscriptionPlanAssigned | **Storage & Telemetry:** Enforce Device Quotas | Configura los límites operativos según el plan contratado (hasta 3 congeladoras en Básico, hasta 25 en Pro, ilimitadas en Empresarial). |
-| **Storage & Telemetry:** ColdBreachDetected | **Alerting:** Trigger Thermal Breach Incident | La detección de temperaturas fuera del umbral seguro por más de 15 minutos inicializa un incidente crítico en el centro de alertas. |
-| **Storage & Telemetry:** SensorOfflineDetected | **Alerting:** Trigger Offline Emergency Protocol | La pérdida de comunicación telemétrica por más de 10 minutos activa la alerta por posible corte de suministro eléctrico. |
-| **Inventory & FEFO:** BatchCriticalExpirationDetected | **Alerting:** Broadcast Expiration Warning | La rutina nocturna de auditoría de caducidades dispara avisos preventivos a la app móvil y canales configurados. |
-| **Inventory & FEFO:** BatchDispatched | **Cold Chain Traceability:** Consolidate Thermal Journey | La confirmación de salida de un lote inicia la consolidación de toda su historia térmica registrada para la emisión de su certificado. |
-| **Alerting:** IncidentResolved | **Alerting:** Acknowledge Incident | Registra de forma obligatoria la causa y la acción correctiva realizada por el operario para detener el escalamiento automático. |
-| **Cold Chain Traceability:** ShrinkageLogged | **Analytics:** Ingest Operational Historical Data | Alimenta los modelos analíticos y paneles ejecutivos con los costos y kilogramos de productos dados de baja. |
-
----
+| Origen conceptual | Destino conceptual | Propósito del diseño inicial |
+|---|---|---|
+| IAM: `SubscriptionPlanAssigned` | Storage & Telemetry: `Enforce Device Quotas` | Asociar límites del servicio al plan de suscripción. |
+| Storage & Telemetry: `ColdBreachDetected` | Alerting: `Trigger Thermal Breach Incident` | Detectar quiebres térmicos y comunicar riesgos. |
+| Storage & Telemetry: `SensorOfflineDetected` | Alerting: `Trigger Offline Emergency Protocol` | Identificar pérdida de conectividad de sensores. |
+| Inventory & FEFO: `BatchCriticalExpirationDetected` | Alerting: `Broadcast Expiration Warning` | Comunicar riesgos de caducidad. |
+| Inventory & FEFO: `BatchDispatched` | Traceability: `Consolidate Thermal Journey` | Consolidar el historial de frío de la mercadería despachada. |
+| Alerting: `IncidentResolved` | Alerting: `Acknowledge Incident` | Registrar causa y acción correctiva. |
+| Traceability: `ShrinkageLogged` | Analytics: `Ingest Operational Historical Data` | Incorporar pérdidas a la evaluación del desempeño. |
 
 #### Diagrama General — Event Storming Design Level
 
-El siguiente diagrama presenta la visión integral de los 7 Bounded Contexts del sistema Refrio, ilustrando el flujo cronológico de comandos, agregados, políticas y eventos de dominio, así como las líneas de integración desacopladas que conectan la telemetría IoT, la gestión FEFO y las alertas críticas.
+El siguiente diagrama representa la visión estratégica inicial de los siete contextos, sus comandos, agregados, políticas y conexiones.
 
 ![Event Storming General](../assets/00-general-event-storming.png)
 
----
-
 #### BC1 — IAM (Identity & Access Management)
 
-Este Bounded Context gestiona el ciclo de vida de las cuentas y credenciales corporativas. Los agregados Account, Session y Subscription procesan comandos como `RegisterCompany`, `LoginWithCredentials` y `SelectSubscriptionTier`, emitiendo eventos como `CompanyAccountRegistered`, `UserLoggedIn` y `SubscriptionPlanAssigned`. Aplica políticas estrictas de validación de formato de RUC (11 dígitos), unicidad de correo y asignación de cuotas según la tarifa seleccionada.
+Diseño inicial del ciclo de vida de las cuentas, credenciales y suscripciones mediante los agregados Account, Session y Subscription. Los comandos conceptuales incluyen `RegisterCompany`, `LoginWithCredentials` y `SelectSubscriptionTier`; las validaciones fiscales y las cuotas avanzadas pertenecen a la propuesta de diseño.
 
 ![Event Storming IAM](../assets/01-iam-event-storming.png)
 
----
-
 #### BC2 — Storage & Device Telemetry Context
 
-Administra los nodos sensores IoT, la ingesta de telemetría y el estado operativo de cámaras frigoríficas, visicoolers y transporte refrigerado. Los agregados ColdRoom, SensorNode y Telemetry procesan comandos como `PairSensorNode`, `CalibrateSensorOffset` e `IngestThermalMetricStream`, emitiendo eventos como `SensorNodePaired`, `ThermalMetricRecorded` y `SensorOfflineDetected`.
+Diseño inicial de nodos sensores, cámaras, visicoolers y unidades de transporte. Representa ColdRoom, SensorNode y Telemetry, así como `PairSensorNode`, `CalibrateSensorOffset` e `IngestThermalMetricStream`. En TB2 se acredita el manejo de lecturas térmicas asociadas a recursos de Inventory, no una infraestructura de sensores físicos desplegada.
 
 ![Event Storming Storage Telemetry](../assets/02-storage-telemetry-event-storming.png)
 
 ##### Detalle de Procesamiento: Telemetría, Evaluación Térmica y Salud del Enlace
-A continuación se detalla la arquitectura de ingestión paralela del contexto, organizada en 3 carriles operativos donde se evalúan concurrentemente los rangos seguros de temperatura y humedad, la degradación de vida útil del perecible y el pulso de conectividad del hardware:
+
+El diseño conceptual distingue la evaluación de rangos térmicos, la vida útil del producto y el estado de comunicación del hardware.
 
 ![Event Storming Monitoring and Telemetry Detail](../assets/04-1-monitoring-telemetry-detail.png)
 
----
-
 #### BC3 — Inventory & FEFO Dispatch Operations Context
 
-Núcleo operativo encargado de gestionar la vida útil de los productos perecibles. Los agregados Batch, FoodCategory y PickingPlan procesan comandos como `RegisterBatchIntake`, `AuditExpirationWindows` y `GenerateFEFOPickingPlan`, emitiendo eventos clave como `BatchIntakeRecorded`, `BatchCriticalExpirationDetected` y `BatchDispatched`. El algoritmo FEFO asegura que las órdenes de picking prioricen automáticamente los lotes más antiguos antes de permitir la validación de salida.
+Diseño inicial del ciclo de ingreso, control de vencimiento y picking. Los agregados conceptuales Batch, FoodCategory y PickingPlan evolucionaron hacia las responsabilidades separadas de Inventory y Operations en el monolito modular.
 
 ![Event Storming Inventory FEFO](../assets/03-inventory-fefo-event-storming.png)
 
----
-
 #### BC4 — Incident, Alert & Audit Management Context
 
-Centraliza la respuesta operativa ante contingencias térmicas o riesgos de caducidad. Los agregados Incident, Notification y Escalation procesan comandos como `TriggerThermalBreachIncident`, `AcknowledgeIncident` y `EscalateUnresolvedAlert`. Al generarse `ColdBreachDetected`, despacha alertas urgentes vía WhatsApp Cloud API, Firebase Push y SMS, exigiendo el registro de una acción correctiva justificada para archivar el incidente.
+Diseño inicial de incidentes, notificaciones y escalamiento. La versión TB2 separa Alerting de Events y registra acciones correctivas; los proveedores externos de mensajería permanecen como extensión propuesta.
 
 ![Event Storming Incident Alert](../assets/04-incident-alert-event-storming.png)
 
----
-
 #### BC5 — Cold Chain Traceability & Certification Context
 
-Garantiza la inalterabilidad de los registros de frío y formaliza las bajas técnicas. Los agregados Traceability, ColdCertificate y ShrinkageRecord procesan comandos como `ConsolidateThermalJourney`, `GenerateColdCertificate` y `RecordFormalShrinkage`, emitiendo eventos como `ThermalHistoryConsolidated`, `ColdCertificateGenerated` y `ShrinkageLogged`.
+Diseño inicial de trazabilidad, certificados y mermas. En la implementación, Traceability concentra el certificado y la evidencia térmica, mientras que Inventory registra las bajas y pérdidas.
 
 ![Event Storming Cold Chain Traceability](../assets/05-traceability-certification-event-storming.png)
 
----
-
 #### BC6 — Analytics & Business Impact Context
 
-Procesa las métricas operativas y económicas para la toma de decisiones gerenciales. Los agregados Analytics, PredictionEngine y ExportJob procesan comandos como `AggregateBusinessMetrics`, `RunPredictiveCompressorModel` y `RequestDatasetExport`, emitiendo eventos como `BusinessMetricsCalculated` y `CompressorFailureRiskPredicted`.
+Diseño inicial de métricas operativas y económicas, proyecciones y exportación. Analytics en la versión TB2 calcula indicadores desde hechos persistidos; no se atribuye un modelo predictivo de IA ni una exportación masiva implementada.
 
 ![Event Storming Analytics Impact](../assets/06-analytics-impact-event-storming.png)
 
----
-
 #### BC7 — Customer Acquisition & Public Portal Context
 
-Gestiona el punto de contacto inicial con el mercado y la validación abierta de certificados. Los agregados Lead, PricingPlan y PublicVerification procesan comandos como `SubmitCommercialDemoForm`, `SelectPricingPlan` y `ScanCertificateQR`, emitiendo eventos como `LeadSubmitted` y `PublicCertificateVerified`.
+Diseño inicial de captación comercial, planes y verificación de certificados. El portal público final administra leads; la consulta de certificados corresponde a Traceability y la ruta QR localizada exige autenticación.
 
 ![Event Storming Customer Acquisition](../assets/07-customer-acquisition-event-storming.png)
 
----
+Para visualizar el EventStorming original y navegar por el detalle de cada Bounded Context: [Visualizar EventStorming en Miro](https://miro.com/app/board/uXjVHn63Wg4=/?share_link_id=370048675014).
 
-Para visualizar el EventStorming original y navegar por el detalle de cada Bounded Context:
-[Visualizar EventStorming en Miro](https://miro.com/app/board/uXjVHn63Wg4=/?share_link_id=370048675014)
+#### EventStorming actualizado — ocho contextos de TB2
+
+La siguiente matriz se basa en la documentación del backend y en sus agregados y políticas. Expresa comandos y eventos del modelo de negocio; los nombres conceptuales no se interpretan como clases Java independientes cuando no existen como tales. Es una reconstrucción documental de la implementación, no una nueva sesión de taller colaborativo.
+
+| Bounded Context | Actor / comando | Evento de dominio | Aggregate Root | Consulta / proyección | Invariante |
+|---|---|---|---|---|---|
+| IAM | Visitante: `RegisterUser`, `SignIn`; usuario: actualizar perfil | UserRegistered, SessionIssued | `UserAccount` | GetCurrentUser | Credencial BCrypt, identidad y rol válidos. |
+| Inventory | Supervisor: `RegisterBatch`, `RecordLoss`, `RecordTemperature` | BatchRegistered, LossRecorded, ReadingRecorded | `InventoryProduct`, `StockBatch`, `InventoryLoss`, `TemperatureReading` | GetProducts, GetBatchesFefo | Stock no negativo; FEFO excluye lotes no elegibles. |
+| Operations | Supervisor: `CreateShipment`, `AdvanceShipment`; receptor: `ReceiveShipment` | ShipmentCreated, ShipmentAdvanced, ShipmentReceived | `ShipmentAggregate`, `ClientAggregate`, `SupplierAggregate` | ListShipments, GetShipment | Transición, cantidades y receptor válidos. |
+| Alerting | Usuario: `ReviewIncident`, `ResolveIncident` | IncidentReviewed, IncidentResolved | `IncidentAggregate`, `AlertAggregate` | GetAlerts, GetIncidents | Acción y verificación requeridas para resolver. |
+| Traceability | Usuario: `IssueCertificate` | CertificateIssued | `ColdChainCertificateAggregate` | GetCertificate, FindByQr | Muestras del intervalo y productos del despacho. |
+| Analytics | Usuario: `GenerateOperationalReport` | ReportGenerated (proyección) | `AnalyticsReportAggregate` | GetOperationalReport | Métricas calculadas desde hechos persistidos. |
+| Public Portal | Visitante: `SubmitLead`; supervisor: `UpdateLeadStatus` | LeadSubmitted, LeadProgressed | `LeadAggregate` | GetLeads | Correo válido y transición de estado comercial. |
+| Events | Sistema: `PublishOperationalEvent` | OperationalEventStored | `OperationalEventAggregate` | ListOperationalEvents | Registro append-only, asociado a la operación de negocio. |
+
+```mermaid
+flowchart LR
+  A[Registrar lote] --> B[BatchRegistered]
+  B --> C[Stock disponible]
+  C --> D[Planificar FEFO]
+  D --> E{Asignación válida}
+  E -->|No| F[Rechazar sin descontar]
+  E -->|Sí| G[ShipmentCreated]
+  G --> H[ShipmentAdvanced]
+  H --> I[ShipmentReceived]
+  I --> J[Emitir certificado]
+  J --> K{Lecturas válidas del despacho}
+  K -->|No| L[Rechazar certificación]
+  K -->|Sí| M[CertificateIssued]
+  G --> N[Auditoría de eventos]
+  I --> N
+  M --> N
+  N --> O[Consulta de historial]
+```
+
+Fuente editable: [EVENTSTORMING_DESIGN.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/EVENTSTORMING_DESIGN.md).
 
 ### 4.6.2. Software Architecture Context Level Diagram
 
-En esta sección se presenta el diagrama de contexto correspondiente al Nivel 1 del Modelo C4 para Refrio. El propósito de este nivel es ilustrar el sistema central en el centro de su ecosistema operativo, delimitando las fronteras del software e identificando claramente a los actores humanos y los sistemas externos con los cuales interactúa a través de protocolos seguros sobre la red.
+El Nivel 1 del Modelo C4 delimita la plataforma y sus relaciones con los usuarios y sistemas externos. El Supervisor gestiona inventario, despachos, incidencias y métricas; el Minorista consulta y recibe envíos, registra existencias y revisa sus alertas; el visitante conoce los servicios y puede iniciar el contacto comercial.
 
-El ecosistema está liderado por dos perfiles de usuario fundamentales: el Supervisor Logístico (quien administra las cámaras frigoríficas, supervisa las existencias perecibles y programa los despachos bajo política FEFO en distribuidoras medianas) y la Comerciante Minorista (propietaria o administradora de bodega o puesto de mercado que gestiona la refrigeración comercial de vitrinas, controla fechas de caducidad y activa promociones de remate preventivo). Para garantizar la integridad ininterrumpida de la cadena de frío y una supervisión reactiva en tiempo real, Refrio se integra con cinco plataformas externas clave: MQTT Broker / IoT Gateway para la ingesta continua de series telemétricas (temperatura y humedad) transmitidas por nodos sensores (ESP32/DHT22); Firebase Cloud Messaging (FCM) para el despacho inmediato de notificaciones push en tiempo real ante eventos críticos; WhatsApp Cloud API para la transmisión directa de alertas urgentes de ruptura térmica al teléfono de los encargados; SendGrid para el envío de correos transaccionales, reportes periódicos y certificados de trazabilidad en PDF; y una Pasarela de Pagos (Payment Gateway) para la gestión y procesamiento recurrente de las suscripciones a los planes comerciales de la plataforma (Básico, Profesional y Empresarial).
+**Diagrama inicial (AV1)**
 
 <p align="center">
   <img src="../assets/SystemContext-Refrio.png" title="System Context Diagram - Refrio" width="1000">
 </p>
-<p align="center">
-  <em>Nota.</em> Diagrama de Contexto del Sistema elaborado con Structurizr aplicando el Modelo C4.
-</p>
+<p align="center"><em>Nota.</em> Diagrama de contexto original elaborado con Structurizr; incluye integraciones externas previstas en el diseño inicial.</p>
 
----
+**Diagrama de contexto actualizado (TB2)**
+
+```mermaid
+flowchart LR
+  supervisor[Supervisor logístico] -->|Gestiona inventario y despachos| refrio[Plataforma Refrio]
+  retail[Comerciante minorista] -->|Consulta y recibe pedidos| refrio
+  visitor[Visitante comercial] -->|Consulta planes y contacto| refrio
+  refrio -->|Consulta clima ambiental| weather[Open-Meteo]
+```
+
+Open-Meteo constituye el adaptador externo documentado para temperatura ambiente y humedad por coordenadas. Estos datos no sustituyen las mediciones térmicas de alimentos ni certifican la cadena de frío. La disponibilidad del servicio externo depende de su configuración. MQTT, Firebase Cloud Messaging, WhatsApp Cloud API, SendGrid y la pasarela de pagos del diagrama inicial no se presentan como integraciones productivas acreditadas.
 
 ### 4.6.3. Software Architecture Container Level Diagrams
 
-A continuación, se detalla el diagrama de contenedores (Nivel 2 del Modelo C4), el cual realiza un acercamiento a la frontera del sistema Refrio para exponer sus unidades de ejecución y despliegue independientes, sus responsabilidades primarias y las decisiones tecnológicas seleccionadas para cada componente de software.
+El Nivel 2 del Modelo C4 describe las unidades de ejecución y despliegue de la versión final: portal web público, cliente Angular, API Spring Boot y base de datos PostgreSQL.
 
-La arquitectura de ejecución se descompone en contenedores especializados:
-1. **Web Application (Static Web Hosting / Web Server):** Responsable de servir el Landing Page corporativo con la presentación de la propuesta de valor, el catálogo de planes de suscripción y entregar los paquetes optimizados de la aplicación cliente hacia los navegadores web.
-2. **Single-Page Application (SPA):** Desarrollada con React y TypeScript, provee una interfaz de usuario reactiva para dashboards de telemetría térmica en vivo, administración del catálogo de lotes perecibles, planificación de despachos FEFO y reportes analíticos de merma en entornos de escritorio y estaciones de supervisión en andén.
-3. **Mobile Web App:** Versión adaptada en formato PWA para dispositivos móviles, optimizada para comerciantes de bodegas y operarios de almacén que requieren escanear rápidamente fechas de caducidad, visualizar el semáforo de frescura de stock y recibir alertas sonoras inmediatas.
-4. **Backend API:** Núcleo transaccional desarrollado en ASP.NET Core (.NET 8) bajo un diseño modular alineado a Domain-Driven Design (DDD). Se encarga de exponer y procesar peticiones RESTful seguras mediante autenticación JWT, orquestar los eventos de dominio de los 7 Bounded Contexts, ejecutar la lógica algorítmica de rotación de inventarios FEFO, evaluar las reglas de negocio ante infracciones térmicas y gestionar la persistencia relacional de la plataforma.
-5. **Database:** Base de datos relacional y de series temporales sobre PostgreSQL / TimescaleDB, encargada de persistir de forma estructurada los registros de usuarios, empresas, unidades de almacenamiento frigorífico, existencias de lotes y el flujo masivo de mediciones telemétricas bajo garantías de integridad transaccional (ACID).
+| Contenedor | Tecnología efectiva | Responsabilidad |
+|---|---|---|
+| Landing Page | HTML, CSS y JavaScript | Propuesta de valor, planes, navegación, internacionalización y formularios de contacto. |
+| Web Application | Angular 22.2.3 (rango de dependencias), TypeScript 6.0.x, RxJS 7.8.x | SPA responsiva, autenticación, vistas operativas, estado reactivo y consumo HTTP. |
+| Backend REST API | Java 21, Spring Boot 3.5.7, Spring Security, Spring Data JPA, Springdoc 2.8.13 | Casos de uso, reglas DDD, autorización JWT, contratos REST y acceso transaccional. |
+| Database | PostgreSQL, migraciones Flyway V1–V3 | Persistencia de cuentas, tokens, recursos de negocio y control de concurrencia. |
+
+La versión móvil corresponde al cliente web responsivo, no a un contenedor nativo independiente. La infraestructura de publicación del TB2 se registra en 5.2.4.7: Landing Page y Frontend en GitHub Pages y Backend en Render, con PostgreSQL asociado. Los manifiestos del frontend y backend sustentan las versiones tecnológicas.
+
+**Diagrama inicial (AV1)**
 
 <p align="center">
   <img src="../assets/Containers-Refrio.png" title="Container Diagram - Refrio" width="1000">
 </p>
-<p align="center">
-  <em>Nota.</em> Diagrama de Contenedores elaborado con Structurizr aplicando el Modelo C4.
-</p>
+<p align="center"><em>Nota.</em> Diagrama de contenedores original elaborado con Structurizr. React y ASP.NET Core fueron alternativas del diseño inicial, no el stack entregado.</p>
 
----
+**Diagrama de contenedores actualizado (TB2)**
+
+```mermaid
+flowchart LR
+  user[Visitante y usuarios] --> landing[Landing Page HTML CSS JS]
+  user --> spa[Web Application Angular]
+  landing -->|CTA de acceso y registro| spa
+  spa -->|HTTP REST y JWT| api[Backend Java 21 Spring Boot]
+  api -->|JPA y Flyway| db[(PostgreSQL)]
+  api -->|HTTP| weather[Open-Meteo]
+  api --> swagger[Springdoc OpenAPI y Swagger UI]
+```
+
+Fuentes: [C4_MODELS.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/C4_MODELS.md), [pom.xml](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/pom.xml) y [package.json](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/package.json).
 
 ### 4.6.4. Software Architecture Component Level Diagrams
 
-Este diagrama de componentes (Nivel 3 del Modelo C4) descompone internamente el contenedor del Backend API, reflejando cómo se estructura la lógica del servidor a través de una arquitectura modular basada en los Bounded Contexts identificados durante las fases de needfinding y EventStorming.
+El Nivel 3 del Modelo C4 describe los componentes del Backend API. Los ocho Bounded Contexts contienen controladores REST, servicios de aplicación, agregados, objetos de valor, puertos de repositorio y adaptadores de infraestructura. Las reglas de dominio se mantienen separadas de la representación JSON de compatibilidad y de los detalles del almacenamiento.
 
-El diseño interno organiza la solución en módulos de dominio cohesivos y desacoplados:
-* **IAM Module (Identity & Access Management):** Procesa el registro de cuentas (diferenciando flujos fiscales con RUC para distribuidoras y altas ágiles para bodegas), autenticación con firma de tokens JWT, control de roles (Supervisor, Operario, Minorista) y verificación de cuotas operativas según el plan de suscripción contratado (Básico, Profesional o Empresarial).
-* **Storage & Telemetry Module:** Ingesta y procesa métricas telemétricas de temperatura y humedad en tiempo real, administra el emparejamiento y calibración técnica (offsets) de sensores IoT, monitorea el pulso de conectividad (heartbeat) y controla tanto cámaras fijas como unidades de frío en tránsito.
-* **Inventory & FEFO Module:** Administra el catálogo de alimentos perecibles, la vinculación con proveedores, el registro de lotes (Batches) y sus fechas críticas de expiración, ejecutando el algoritmo de priorización FEFO para emitir planes de picking sugeridos y guiar la rotación en mostrador o andén.
-* **Incident & Alert Module:** Evalúa las desviaciones térmicas y las ventanas críticas de caducidad contra políticas de tolerancia, coordina la difusión de alertas multicanal (WhatsApp, FCM, SMS), gestiona el escalamiento jerárquico automatizado y audita el cierre formal de incidentes con justificación obligatoria.
-* **Cold Chain Traceability Module:** Consolida el historial térmico inalterable de cada lote durante su permanencia en cámara o furgón de despacho, genera certificados de frío auditables en formato PDF con firma digital y expone la validación pública mediante códigos QR.
-* **Analytics & IA Module:** Calcula KPIs de negocio consolidados (soles ahorrados, volumen de merma evitada, porcentaje de reducción de desperdicio) y ejecuta modelos analíticos predictivos para anticipar fallas en compresores e identificar patrones de riesgo térmico.
-* **Shared Module:** Provee abstracciones transversales, bus interno de eventos de dominio, formateadores de datos, manejo global de excepciones y utilitarios comunes de persistencia y logging para todos los módulos del backend.
+**Diagrama inicial (AV1)**
 
 <p align="center">
   <img src="../assets/Components-Refrio.png" title="Component Diagram - Refrio Backend API" width="1000">
 </p>
-<p align="center">
-  <em>Nota.</em> Diagrama de Componentes del Backend API elaborado con Structurizr aplicando el Modelo C4 y Domain-Driven Design.
-</p>
+<p align="center"><em>Nota.</em> Diagrama histórico de componentes elaborado con Structurizr. Su distribución se refinó en la implementación de ocho contextos.</p>
 
+**Diagrama de componentes actualizado (TB2)**
 
+```mermaid
+flowchart TB
+  rest[API REST: controladores y DTOs] --> iam[IAM]
+  rest --> inventory[Inventory]
+  rest --> operations[Operations]
+  rest --> alerting[Alerting]
+  rest --> traceability[Traceability]
+  rest --> analytics[Analytics]
+  rest --> publicportal[Public Portal]
+  rest --> events[Events]
+  operations --> inventory
+  operations --> alerting
+  operations --> events
+  inventory --> events
+  traceability --> operations
+  traceability --> inventory
+  analytics --> inventory
+  analytics --> operations
+  publicportal --> events
+  iam --> persist[Adaptadores JPA y persistencia de recursos]
+  inventory --> persist
+  operations --> persist
+  alerting --> persist
+  traceability --> persist
+  analytics --> persist
+  publicportal --> persist
+  events --> persist
+  persist --> db[(PostgreSQL)]
+  operations --> port[WeatherProvider]
+  port --> adapter[OpenMeteoWeatherProvider]
+  shared[shared: infraestructura transversal] -.-> rest
+  shared -.-> persist
+```
+
+**Descomposición interna de los ocho contextos**
+
+| Contexto | Controlador REST | Servicio de aplicación | Puerto y agregado de dominio |
+|---|---|---|---|
+| IAM | `IamController`, `IamV1Controller`, `ProfileController` | `IamApplicationService`, `ProfileUpdateService` | `UserAccountRepository` / `UserAccount` |
+| Inventory | `InventoryV1Controller` | `InventoryCommandService`, `InventoryQueryService` | `InventoryProductRepository`, `StockBatchRepository` / `InventoryProduct`, `StockBatch` |
+| Operations | `ShipmentCommandController`, `RecipientAccountsController`, `WeatherController` | `OperationsApplicationService`, `OperationsQueryService`, `ExternalWeatherService` | `ShipmentRepository`, `BusinessPartnerRepository` / `ShipmentAggregate` |
+| Alerting | `AlertingV1Controller` | `AlertingApplicationService` | `IncidentRepository`, `AlertRepository` / `IncidentAggregate` |
+| Traceability | `TraceabilityV1Controller`, `ShipmentCertificateLookupController` | `CertificationService`, `TraceabilityQueryService` | `CertificateRepository` / `ColdChainCertificateAggregate` |
+| Analytics | `AnalyticsV1Controller` | `AnalyticsReportService` | `AnalyticsReadRepository` / `AnalyticsReportAggregate` |
+| Public Portal | `PublicPortalV1Controller`, `LeadsController` | `LeadApplicationService`, `LeadQueryService` | `LeadRepository` / `LeadAggregate` |
+| Events | `EventsV1Controller` | `EventsQueryService`, `OperationalEventPublisher` | `OperationalEventRepository` / `OperationalEventAggregate` |
+
+El contrato heredado `/api/operations` actúa como capa de compatibilidad con el cliente Angular, mientras que `/api/v1/...` ofrece contratos REST tipados. Esta coexistencia no representa dos backends independientes. La capa de persistencia implementa los puertos de repositorio sobre JPA y conserva el formato documental de los recursos operativos. La estructura por contexto se documenta adicionalmente en [C4_MODELS.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/C4_MODELS.md).
 
 ### 4.6.5. Evolución controlada de bounded contexts (7 → 8)
 
-El EventStorming original de AV1/TB1 delimitó **siete** contextos, mientras que el backend posterior se organizó en **ocho** módulos de negocio: IAM, Inventory, Operations, Alerting, Traceability, Analytics, Public Portal y Events, más `shared` (infraestructura, **no** bounded context). La evolución no se considera un cambio de nombres: se separaron las reglas de lotes y FEFO del proceso de despachos, y el tratamiento de incidentes del registro histórico de eventos. Los diagramas heredados de siete BC conservan valor histórico y deberán actualizarse para expresar el refinamiento posterior, sin presentar imágenes antiguas como arquitectura final.
+El EventStorming original de AV1/TB1 delimitó siete contextos. En AV2/TB2 la separación de Inventory y Operations, el tratamiento diferenciado de la auditoría en Events y la reasignación de las lecturas térmicas a Inventory originaron ocho módulos de negocio. `shared` conserva las funciones transversales de infraestructura.
 
 #### Matriz de Unificación Arquitectónica DDD (Del Diseño Estratégico a la Implementación)
 
-*Nota de evolución tecnológica:* Durante la fase inicial de diseño (AV1) se plantearon borradores conceptuales sobre React y ASP.NET Core; para la fase de implementación (TB1 y AV2) el equipo estandarizó el stack definitivo en **Angular 17** (Frontend) y **Java 21 / Spring Boot 3** (Backend) con **PostgreSQL**, consolidando la separación de los 7 contextos estratégicos iniciales en los 8 Bounded Contexts ejecutables del monolito modular:
-
-| Contexto Estratégico (AV1 - 7 BCs) | Bounded Context Implementado (AV2 - 8 BCs) | Paquete Java (`com.refrio.platform.*`) | Agregados Principales | Tablas PostgreSQL (Flyway) |
+| Contexto estratégico inicial | Bounded Context implementado | Paquete Java | Agregados principales | Persistencia física / lógica |
 |---|---|---|---|---|
-| BC 01: IAM | **1. IAM** | `.iam` | `UserAggregate`, `Session` | `users`, `user_roles` |
-| BC 02: Storage & Telemetry + BC 03: Inventory | **2. Inventory** | `.inventory` | `Product`, `StockBatch`, `InventoryLoss` | `products`, `stock_batches`, `temperature_readings`, `inventory_losses` |
-| BC 03: FEFO Dispatch (Desacoplado) | **3. Operations** | `.operations` | `ShipmentAggregate`, `Allocation`, `Receipt` | `shipments`, `shipment_allocations`, `clients`, `suppliers` |
-| BC 04: Alerting & Incident Management | **4. Alerting** | `.alerting` | `IncidentAggregate`, `AlertAggregate` | `incidents`, `alerts` |
-| BC 05: Cold Chain Traceability | **5. Traceability** | `.traceability` | `ColdChainCertificateAggregate` | `cold_chain_certificates`, `temperature_evidences` |
-| BC 06: Analytics & Business Impact | **6. Analytics** | `.analytics` | `AnalyticsReportAggregate` | `analytics_reports` |
-| BC 07: Public Portal | **7. Public Portal** | `.publicportal` | `LeadAggregate` | `leads` |
-| Transversal (Auditoria de Dominio) | **8. Events** | `.events` | `OperationalEventAggregate` | `operational_events` |
+| BC 01: IAM | IAM | `iam` | `UserAccount` | `app_users`; `password_reset_tokens` |
+| BC 02: Storage & Telemetry + BC 03: Inventory | Inventory | `inventory` | `InventoryProduct`, `StockBatch`, `InventoryLoss`, `TemperatureReading` | `resource_records`: inventory, bodeguero-inventory, batches, losses, telemetry |
+| BC 03: FEFO Dispatch | Operations | `operations` | `ShipmentAggregate`, `ClientAggregate`, `SupplierAggregate` | `resource_records`: shipments, clients, suppliers |
+| BC 04: Alerting & Incident Management | Alerting | `alerting` | `IncidentAggregate`, `AlertAggregate` | `resource_records`: alerts, incidents |
+| BC 05: Cold Chain Traceability | Traceability | `traceability` | `ColdChainCertificateAggregate` | `resource_records`: certificates |
+| BC 06: Analytics & Business Impact | Analytics | `analytics` | `AnalyticsReportAggregate` | Proyección calculada de recursos; vista `bc_analytics_snapshot` |
+| BC 07: Public Portal | Public Portal | `publicportal` | `LeadAggregate` | `resource_records`: leads |
+| Auditoría transversal del diseño original | Events | `events` | `OperationalEventAggregate` | `resource_records`: events |
+
+**Evolución tecnológica:** React, ASP.NET Core y TimescaleDB pertenecen a alternativas iniciales. La versión final utiliza Angular 22, Java 21, Spring Boot 3.5.7, Spring Data JPA, PostgreSQL y Flyway. La representación de agregados en el modelo de dominio no implica automáticamente una tabla relacional por agregado.
 
 ### 4.6.6. Verificación del diseño contra la implementación
 
-Antes de marcar los diagramas como definitivos se debe comprobar una correspondencia entre: (a) aggregate roots y entidades, (b) repositorios de dominio e infraestructura JPA, (c) comandos y consultas REST, (d) eventos e invariantes y (e) tablas, restricciones y relaciones persistidas. Las imágenes de C4, UML y base de datos existentes se mantienen como fuentes históricas, pero la revisión debe incorporar explícitamente la trazabilidad al modelo de ocho módulos y distinguir los componentes implementados de los planificados.
+| Elemento de verificación | Evidencia de código o configuración | Resultado de la revisión documental |
+|---|---|---|
+| Ocho Bounded Contexts y separación de capas | [src/main/java/com/refrio/platform](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/tree/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform) | Ocho paquetes de negocio y un paquete transversal `shared`. |
+| Arquitectura DDD y dependencias | [DDD_ARCHITECTURE.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/DDD_ARCHITECTURE.md) | Agregados y puertos tipados, adaptadores JPA y compatibilidad REST. |
+| Contratos REST | [API_CONTRACT.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/API_CONTRACT.md) | Contratos heredados y versionados, documentación OpenAPI. |
+| Reglas FEFO, recepción y certificación | [UML_DETAILED_8_BC.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/UML_DETAILED_8_BC.md) | Políticas de inventario, estado de despacho y evidencia térmica. |
+| Persistencia | [Migraciones Flyway V1–V3](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/tree/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/resources/db/migration) | Cuatro tablas físicas, restricciones e índices y ocho vistas SQL. |
+| Cliente Angular | [src/app](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/tree/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app) | Módulos, vistas, stores y servicios HTTP correspondientes al diseño final. |
+| Integración y pruebas | [Backend CI #45898129506](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/actions/runs/45898129506) | Quality gates de estructura DDD, invariantes, JUnit/H2, construcción Docker, PostgreSQL, migración y comprobaciones HTTP exitosos. |
+
+La correspondencia se limita al alcance sustentado por el código y las ejecuciones de integración continua. La cobertura técnica de las historias originales se mantiene diferenciada del estado declarado del Product Backlog en los capítulos III y V. Las pruebas de navegación y capturas de la versión desplegada corresponden a 5.2.4.5; no se deducen del éxito de la compilación.
 
 ## 4.7. Software Object-Oriented Design
-El diseño orientado a objetos de la plataforma Refrio aplica las buenas prácticas de la programación orientada a objetos (POO) y los principios SOLID, buscando alta cohesión y bajo acoplamiento entre los componentes del sistema. Con el propósito de asegurar una arquitectura mantenible y escalable para la gestión de productos perecibles y el control de la cadena de frío, el diseño se divide en dos perspectivas:
 
-1. **Diseño de Dominio del Backend (Tactical DDD):** Modela la lógica del negocio mediante un enfoque táctico de Diseño Guiado por el Dominio (*Domain-Driven Design*), delimitando las responsabilidades en *Bounded Contexts* (Contextos Delimitados). Cada contexto agrupa entidades del dominio, raíces agregadas (*Aggregate Roots*), objetos de valor (*Value Objects*), servicios y repositorios.
-2. **Diseño de Arquitectura del Frontend (Component-Based Architecture):** Modela la estructura interna de la aplicación web cliente bajo una arquitectura modular por capas, separando los componentes visuales de presentación, la persistencia y gestión reactiva de estado en memoria (*Stores*), los servicios de comunicación asíncrona con el API REST y los contratos de datos tipados (*DTOs*).
-
----
+El diseño orientado a objetos aplica principios de cohesión, desacoplamiento y separación de responsabilidades. En el Backend, Tactical DDD organiza las invariantes en agregados y objetos de valor, los casos de uso en servicios de aplicación y los detalles de persistencia en adaptadores. En el Frontend, la arquitectura modular por componentes separa presentación, gestión reactiva de estado, contratos HTTP y tipos de dominio.
 
 ### 4.7.1. Class Diagrams
 
-A continuación, se presentan los diagramas de clases correspondientes a la capa de Backend y a la aplicación web de Frontend.
-
-**Backend Class Diagram**
-
-Este diagrama representa el diseño táctico orientado a objetos (Tactical DDD) del backend de Refrio. Para responder a la cohesión transaccional y modularidad del monolito modular en ASP.NET Core, los 7 Bounded Contexts identificados en el nivel estratégico (Design-Level EventStorming de la sección 4.6) se consolidan operativamente en módulos de dominio específicos según la siguiente justificación de transformación arquitectónica:
-
-| Módulo Táctico (Class Diagram) | Bounded Contexts Estratégicos Consolidados | Justificación de Diseño y Límites Transaccionales |
-| :--- | :--- | :--- |
-| **Identity & Access Management (IAM)** | `BC 01: IAM` | Mapeo directo 1:1. Resguarda credenciales, claims JWT, perfiles de negocio (RUC/teléfono) y políticas de autorización por roles. |
-| **Inventory & Perishables** | `BC 03: Inventory & FEFO Dispatch`<br>`BC 06: Analytics (parcial)` | Encapsula las entidades `Product`, `Batch` y los algoritmos de caducidad FEFO, computando a nivel de agregado el histórico de mermas directas por expiración. |
-| **Suppliers & Replenishment** | `BC 03: Inventory & FEFO Dispatch (Extensión de Catálogo)` | Desacopla la gestión de proveedores mayoristas y las reglas de reabastecimiento preventivo cuando el inventario entra a niveles mínimos. |
-| **Shipments & Logistics** | `BC 05: Cold Chain Traceability & Certification`<br>`BC 07: Public Portal (Verificación)` | Modela las hojas de ruta, la asignación de despachos y la generación de la Prueba de Entrega Digital (POD) con certificación verificable. |
-| **Cold Chain Telemetry & Alerts** | `BC 02: Storage & Device Telemetry`<br>`BC 04: Alerting & Incident Management` | Agrupa el procesamiento continuo de lecturas térmicas y la evaluación reactiva inmediata de umbrales para el disparo de alertas en un mismo pipeline de baja latencia. |
+**Backend Class Diagram — antecedente de diseño**
 
 ![Diagrama de Clases del Backend - Tactical DDD](../assets/backend-diagram.png)
 
-A nivel de implementación, las responsabilidades de cada módulo del diagrama se distribuyen de la siguiente forma:
+El diagrama original se conserva como referencia de los módulos conceptuales iniciales. El diseño táctico de TB2 se expresa a continuación con los ocho contextos y los nombres localizados en la implementación. Las relaciones entre contextos mediante identificadores son relaciones lógicas, no asociaciones físicas de JPA implícitas.
 
-- **Bounded Context: Identity & Access Management (IAM):** Centraliza el registro de empresas distribuidoras y locales comerciales, autenticación de usuarios, gestión de tokens JWT y control de permisos mediante roles asignados.
-- **Bounded Context: Inventory & Perishables:** Modela el catálogo de productos perecibles, la configuración de umbrales de temperatura y stock mínimo, y el control de lotes con fechas de expiración para la aplicación estricta de la política FEFO (*First Expired, First Out*), así como el registro histórico de movimientos y mermas.
-- **Bounded Context: Suppliers & Replenishment:** Gestiona el directorio de proveedores y orquesta las órdenes de reposición que se disparan cuando el inventario alcanza niveles de stock bajo.
-- **Bounded Context: Shipments & Logistics:** Modela el ciclo de vida de los despachos hacia los locales comerciales, la asignación de flota vehicular y conductores, el registro de incidencias/rechazos de mercadería y la captura de la Prueba de Entrega Digital (POD).
-- **Bounded Context: Cold Chain Telemetry & Alerts:** Representa la ingesta de telemetría proveniente de dispositivos y sensores IoT instalados en los transportes (temperatura, humedad y coordenadas GPS), evaluando quiebres térmicos para generar alertas automáticas en tiempo real.
+#### Backend — IAM
 
-**Frontend Class Diagram**
+```mermaid
+classDiagram
+    class UserAccount {
+      -Long id
+      -String username
+      -String email
+      -String role
+      -String subscriptionPlan
+    }
+    class Username
+    class EmailAddress
+    class UserAccountRepository {
+      <<interface>>
+    }
+    class IamApplicationService
+    class ProfileUpdateService
+    IamApplicationService --> UserAccountRepository
+    ProfileUpdateService --> UserAccountRepository
+    UserAccount ..> Username
+    UserAccount ..> EmailAddress
+```
 
-Este diagrama detalla la arquitectura de software del cliente web de Refrio, desacoplando la interfaz visual de la capa de comunicación y persistencia reactiva.
+#### Backend — Inventory
+
+```mermaid
+classDiagram
+    class InventoryProduct {
+      -String id
+      -String name
+      -String category
+      +availableUnits() int
+      +withStockAdjustment(int) InventoryProduct
+    }
+    class StockBatch {
+      -String id
+      -String productId
+      -int quantity
+      -String expirationDate
+      +canDispatch(LocalDate) boolean
+      +debit(int) StockBatch
+    }
+    class InventoryLoss
+    class TemperatureReading
+    class FefoPolicy
+    class InventoryCommandService
+    class InventoryProductRepository {
+      <<interface>>
+    }
+    class StockBatchRepository {
+      <<interface>>
+    }
+    StockBatch "0..*" --> "1" InventoryProduct : productId
+    InventoryCommandService --> InventoryProductRepository
+    InventoryCommandService --> StockBatchRepository
+    InventoryCommandService --> InventoryLoss
+    InventoryCommandService --> TemperatureReading
+    FefoPolicy ..> StockBatch
+```
+
+#### Backend — Operations
+
+```mermaid
+classDiagram
+    class ShipmentAggregate {
+      -String id
+      -String status
+      -String recipientId
+      -List~Allocation~ allocations
+      +advance() ShipmentAggregate
+      +canReceive(Long, boolean) boolean
+    }
+    class Allocation
+    class ShipmentPolicy
+    class ClientAggregate
+    class SupplierAggregate
+    class ShipmentRepository {
+      <<interface>>
+    }
+    class BusinessPartnerRepository {
+      <<interface>>
+    }
+    class OperationsApplicationService
+    ShipmentAggregate "1" o-- "0..*" Allocation
+    ShipmentAggregate ..> ShipmentPolicy
+    OperationsApplicationService --> ShipmentRepository
+    OperationsApplicationService --> BusinessPartnerRepository
+    BusinessPartnerRepository ..> ClientAggregate
+    BusinessPartnerRepository ..> SupplierAggregate
+```
+
+#### Backend — Alerting
+
+```mermaid
+classDiagram
+    class IncidentAggregate {
+      -String id
+      -String status
+      -String cause
+      -String action
+      -String verification
+    }
+    class AlertAggregate
+    class IncidentState {
+      <<enumeration>>
+      IN_REVIEW
+      ACTION_RECORDED
+      RESOLVED
+    }
+    class IncidentRepository {
+      <<interface>>
+    }
+    class AlertRepository {
+      <<interface>>
+    }
+    class AlertingApplicationService
+    IncidentAggregate ..> IncidentState
+    AlertingApplicationService --> IncidentRepository
+    AlertingApplicationService --> AlertRepository
+    AlertRepository ..> AlertAggregate
+```
+
+#### Backend — Traceability
+
+```mermaid
+classDiagram
+    class ColdChainCertificateAggregate {
+      -String id
+      -String shipmentId
+      -Double minTemp
+      -Double maxTemp
+      -Double avgTemp
+      -Integer samples
+      +hasReadings() boolean
+    }
+    class TemperatureEvidence
+    class CertificateFingerprint
+    class ShipmentTemperaturePolicy
+    class CertificateIssuancePolicy
+    class CertificationService
+    class CertificateRepository {
+      <<interface>>
+    }
+    CertificationService ..> ShipmentTemperaturePolicy
+    CertificationService ..> CertificateIssuancePolicy
+    CertificationService --> CertificateRepository
+    CertificationService --> ColdChainCertificateAggregate
+    ShipmentTemperaturePolicy ..> TemperatureEvidence
+    ColdChainCertificateAggregate ..> CertificateFingerprint
+```
+
+#### Backend — Analytics
+
+```mermaid
+classDiagram
+    class AnalyticsReportAggregate {
+      -String audience
+      -String generatedAt
+      -OperationalMetrics metrics
+      -Percentage deliveryRate
+    }
+    class OperationalMetrics
+    class Percentage
+    class AnalyticsReadRepository {
+      <<interface>>
+    }
+    class AnalyticsReportService
+    AnalyticsReportAggregate *-- OperationalMetrics
+    AnalyticsReportAggregate ..> Percentage
+    AnalyticsReportService --> AnalyticsReadRepository
+```
+
+#### Backend — Public Portal
+
+```mermaid
+classDiagram
+    class LeadAggregate {
+      -String id
+      -String companyName
+      -String email
+      -String status
+      +moveTo(LeadStatus) LeadAggregate
+    }
+    class LeadStatus {
+      <<enumeration>>
+      NEW
+      CONTACTED
+      QUALIFIED
+      CLOSED
+    }
+    class ContactEmail
+    class LeadApplicationService
+    class LeadRepository {
+      <<interface>>
+    }
+    LeadAggregate ..> ContactEmail
+    LeadAggregate ..> LeadStatus
+    LeadApplicationService --> LeadRepository
+```
+
+#### Backend — Events
+
+```mermaid
+classDiagram
+    class OperationalEventAggregate {
+      -String id
+      -String name
+      -String aggregateId
+      -String occurredAt
+      -String outcome
+      -String actor
+      +visibleTo(String, boolean) boolean
+    }
+    class EventOutcome {
+      <<enumeration>>
+      SUCCESS
+      WARNING
+      BLOCKED
+      FAILURE
+    }
+    class OperationalEventRepository {
+      <<interface>>
+    }
+    class OperationalEventPublisher
+    OperationalEventAggregate ..> EventOutcome
+    OperationalEventPublisher --> OperationalEventRepository
+```
+
+Los diagramas seleccionan los atributos, operaciones y dependencias centrales del diseño táctico, sin pretender enumerar todos los métodos triviales. El detalle ampliado se encuentra en [UML_DETAILED_8_BC.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/UML_DETAILED_8_BC.md). La huella SHA-256 del certificado es un checksum de integridad, no una firma digital acreditada.
+
+**Frontend Class Diagram — antecedente de diseño**
 
 ![Diagrama de Clases del Frontend](../assets/frontend-diagram.png)
 
-El diseño de la aplicación web se estructura mediante los siguientes estereotipos estándar:
+El diseño de la aplicación web se estructura mediante los siguientes estereotipos:
 
-- `<<page>>` / `<<component>>`: Componentes visuales que renderizan las vistas y capturan las acciones del usuario.
-- `<<service>>`: Clases cliente que consumen los endpoints del API REST de Refrio mediante peticiones HTTP asíncronas.
-- `<<store>>`: Manejadores de estado reactivo que centralizan los datos en memoria compartidos entre componentes.
-- `<<view-model>>`: Modelos intermedios adaptados a los requerimientos específicos de visualización de cada pantalla.
-- `<<DTO>>`: Objetos de transferencia de datos (*Data Transfer Objects*) que tipan los payloads enviados y recibidos desde el backend.
+- `<<page>>` / `<<component>>`: componentes visuales que renderizan vistas y capturan acciones.
+- `<<service>>`: servicios cliente que consumen endpoints REST mediante HTTP.
+- `<<store>>`: gestión de estado reactivo compartido.
+- `<<view-model>>`: modelos de datos adaptados a las necesidades de presentación.
+- `<<DTO>>`: contratos tipados de solicitud y respuesta.
 
-Esta estructura se implementa de manera homogénea en los 8 módulos de la plataforma:
-- **Auth:** Vistas y servicios de inicio de sesión, registro y recuperación de credenciales.
-- **Dashboard:** Consolidado de métricas operativas, mermas evitadas y estado de rutas activas.
-- **Inventory:** Control de catálogo, visualización de lotes ordenados por vencimiento y registro de stock.
-- **Shipments:** Programación de despachos, asignación de carga y seguimiento en mapa.
-- **Suppliers:** Directorio de proveedores y seguimiento de pedidos de reabastecimiento.
-- **Alerts:** Monitor de incidentes térmicos y pérdidas de señal de telemetría en tiempo real.
-- **Users & Roles:** Administración del personal de almacén, supervisores y transportistas.
-- **Settings:** Configuración del perfil de negocio y canales de notificación.
+**Frontend Class Diagram actualizado — componentes y servicios principales**
+
+```mermaid
+classDiagram
+    class IamStore
+    class IamService
+    class IamGuard
+    class IamInterceptor
+    class OperationsStore
+    class OperationsApiService
+    class InventoryStore
+    class AlertingStore
+    class AnalyticsStore
+    class TraceabilityStore
+    class PublicPortalStore
+    class OperationalMonitoringService
+    class LayoutComponent
+    class InventoryListComponent
+    class InventoryDetailComponent
+    class ShipmentsComponent
+    class ShipmentDetailComponent
+    class DashboardComponent
+    class BodegueroDashboardComponent
+    class SettingsComponent
+    class EventsViewComponent
+    class HttpClient
+    IamStore --> IamService
+    IamGuard --> IamStore
+    IamInterceptor ..> HttpClient
+    IamService --> HttpClient
+    OperationsStore --> OperationsApiService
+    OperationsApiService --> HttpClient
+    InventoryListComponent ..> InventoryStore
+    InventoryDetailComponent ..> OperationsStore
+    ShipmentsComponent ..> OperationsStore
+    ShipmentDetailComponent ..> OperationsStore
+    DashboardComponent ..> OperationsStore
+    BodegueroDashboardComponent ..> OperationsStore
+    SettingsComponent ..> IamStore
+    OperationalMonitoringService ..> OperationsStore
+    EventsViewComponent ..> OperationsStore
+    LayoutComponent ..> IamStore
+    TraceabilityStore --> HttpClient
+```
+
+La representación sintetiza los componentes y stores identificados en el repositorio; las dependencias punteadas expresan colaboración funcional, no una transcripción exhaustiva de todos los imports. Se complementa con la siguiente correspondencia entre módulos del cliente y las funciones del producto:
+
+| Módulo | Clases / archivos de referencia | Función |
+|---|---|---|
+| IAM | `IamStore`, `IamService`, `IamGuard`, `IamInterceptor` | Acceso, registro, sesión, control de navegación y autorización de peticiones. |
+| Inventory | `InventoryStore`, `inventory-list.ts`, `inventory-detail.ts`, `inventory-batch-detail.ts` | Inventario, lotes, detalle y registro de merma. |
+| Operations | `OperationsStore`, `OperationsApiService`, `shipments.ts`, `shipment-detail.ts`, `suppliers.ts`, `order-history.ts` | Consulta operativa, despachos, recepción y directorio de socios comerciales. |
+| Alerting | `AlertingStore`, `alerts-view.ts`, `alert-detail.ts` | Consulta y gestión de alertas e incidencias. |
+| Traceability | `TraceabilityStore` | Consulta de certificados estructurados. |
+| Analytics | `AnalyticsStore`, `analytics-view.ts` | Indicadores de operación. |
+| Public Portal | `PublicPortalStore` | Contratos de datos de prospectos comerciales. |
+| Events | `OperationalMonitoringService`, `events-view.ts` | Monitoreo y visualización del historial operativo. |
+| Shared (transversal) | `LayoutComponent`, `dashboard.ts`, `bodeguero-dashboard.ts`, `settings.ts`, servicio de traducción | Navegación, paneles por rol, perfil y recursos comunes. |
 
 ## 4.8. Database Design
 
 ### 4.8.1. Database Diagrams
 
-El diseño de base de datos de Refrio sigue una arquitectura relacional implementada en PostgreSQL, gestionada a través de Entity Framework Core mediante un esquema modular alineado a Domain-Driven Design (DDD).
+La versión final utiliza PostgreSQL con Spring Data JPA y migraciones Flyway. El modelo físico combina tablas relacionales específicas para las cuentas y recuperación de credenciales con una tabla de recursos que conserva la representación JSON de los agregados operativos. Esta decisión facilita la compatibilidad con el frontend y los contratos de la etapa anterior sin confundir el modelo lógico DDD con un esquema físico completamente normalizado.
 
-Para garantizar la coherencia arquitectónica entre el diseño estratégico (Design-Level EventStorming), el diseño táctico  y el modelo de datos físico, cada tabla del esquema relacional deriva formalmente de las entidades y raíces de agregado (*Aggregate Roots*) correspondientes a los 7 Bounded Contexts del sistema:
-
-| Bounded Context Estratégico | Módulo Táctico | Raíz de Agregado (*Aggregate Root*) | Tablas Relacionales (Database Model) | Descripción del Mapeo Relacional |
-| :--- | :--- | :--- | :--- | :--- |
-| **BC 01: IAM (Identity & Access Management)** | Identity & Access Management (IAM) | `User`<br>`Client` | `Usuario`, `Rol`, `Usuario_Rol`, `Cliente`, `Suscripcion` | Gestiona credenciales, control de accesos RBAC, datos fiscales de clientes B2B (RUC) y vigencia de suscripciones SaaS. |
-| **BC 02: Storage & Device Telemetry Context** | Cold Chain Telemetry & Alerts | `StorageUnit`<br>`IoTDevice` | `Ubicacion`, `Almacen_Frio`, `Dispositivo_IoT`, `Telemetria`, `Mantenimiento` | Modela la jerarquía física de almacenamiento, los sensores IoT vinculados, el historial de mantenimiento y la serie temporal telemétrica de temperatura/humedad. |
-| **BC 03: Inventory & FEFO Dispatch Context** | Inventory & Perishables | `PerishableBatch`<br>`Product` | `Producto`, `Lote`, `Movimiento` | Centraliza el catálogo perecible, el control de inventario por lotes con fecha de expiración estricta y el kardex de movimientos de stock. |
-| **BC 04: Alerting & Incident Management Context** | Cold Chain Telemetry & Alerts | `ThermalRule`<br>`Incident` | `Regla_Alerta`, `Alerta_Generada`, `Incidente`, `Notificacion` | Parametriza umbrales térmicos admisibles, registra alertas automáticas ante quiebres de temperatura, incidentes y despacho de notificaciones. |
-| **BC 05: Cold Chain Traceability & Certification Context** | Shipments & Logistics | `TraceabilityRecord`<br>`Certificate` | `Trazabilidad`, `Certificacion` | Registra la cadena de custodia y cambios de ubicación del lote, consolidando la emisión de certificados de frío auditables. |
-| **BC 06: Analytics & Business Impact Context** | Analytics Engine | `AnalyticsReport` | `Reporte_Analitica` | Almacena proyecciones consolidadas de mermas evitadas, métricas de eficiencia FEFO y datasets estructurados en formato `jsonb`. |
-| **BC 07: Customer Acquisition & Public Portal Context** | Public Portal Gateway | *External Read Model* | *Consume vistas de `Suscripcion`, `Producto` y verificación de `Certificacion`* | Resuelve la captación mediante landing page y la consulta pública de certificados vía URL/QR sin requerir almacenamiento transaccional adicional. |
+**Modelo conceptual inicial (AV1)**
 
 ![Database diagram](../assets/Refrio-DB.png)
 
-A nivel de implementación física, el aislamiento y la integridad de los datos se gobiernan mediante claves primarias tipadas con identificadores únicos universales (`uuid`), seriales incrementales para registros de alta velocidad (`bigserial` en `Telemetria`), restricciones de integridad referencial (`FK`) entre agregados, y marcas de tiempo con soporte de zona horaria (`timestamptz`) para garantizar la auditabilidad y trazabilidad estricta de la cadena de frío.
+El diagrama anterior conserva el diseño conceptual inicial del dominio. Las entidades y relaciones de ese diseño no equivalen a tablas y claves foráneas ya creadas en PostgreSQL. El esquema efectivo se determina a partir de las migraciones de la versión TB2.
+
+**Modelo físico implementado (TB2)**
+
+```mermaid
+erDiagram
+    APP_USERS ||--o{ PASSWORD_RESET_TOKENS : user_id
+    APP_USERS {
+        BIGINT id PK
+        VARCHAR username UK
+        VARCHAR email UK
+        VARCHAR password_hash
+        VARCHAR first_name
+        VARCHAR last_name
+        VARCHAR role
+        VARCHAR subscription_plan
+        VARCHAR sede
+        TIMESTAMPTZ created_at
+    }
+    PASSWORD_RESET_TOKENS {
+        BIGINT id PK
+        BIGINT user_id FK
+        VARCHAR token_hash UK
+        TIMESTAMPTZ expires_at
+        TIMESTAMPTZ used_at
+        TIMESTAMPTZ created_at
+    }
+    RESOURCE_RECORDS {
+        BIGINT id PK
+        VARCHAR resource
+        VARCHAR external_id
+        TEXT payload
+        TIMESTAMPTZ created_at
+        BIGINT version
+    }
+    OPERATION_MUTEX {
+        INTEGER id PK
+    }
+```
+
+| Tabla | Propósito | Restricciones físicas |
+|---|---|---|
+| `app_users` | Credenciales y atributos de identidad, rol, plan y sede. | PK `id`; unicidad de `username` y `email`; campos obligatorios. |
+| `password_reset_tokens` | Persistencia de hashes de tokens temporales de recuperación, vencimiento y uso. | PK `id`; FK `user_id` a `app_users(id)` con `ON DELETE CASCADE`; `token_hash` único; índice por usuario. |
+| `resource_records` | Persistencia documental de recursos de los contextos operativos. | PK `id`; `UNIQUE(resource, external_id)`; `payload` de tipo TEXT serializado en JSON; versión para bloqueo optimista. |
+| `operation_mutex` | Serialización de operaciones transaccionales críticas sobre stock y despacho. | PK `id`; `CHECK(id = 1)`; fila de control inicial con ID 1. |
+
+**Modelo lógico de los ocho Bounded Contexts**
+
+| Bounded Context | Recurso o estructura efectiva | Referencia lógica |
+|---|---|---|
+| IAM | `app_users`, `password_reset_tokens` | Relación física por `user_id`. |
+| Inventory | `resource_records`: inventory, bodeguero-inventory, batches, losses, telemetry | `batches.productId` → identificador de producto. |
+| Operations | `resource_records`: shipments, clients, suppliers | `shipment.clientId` → cliente; `shipment.recipientId` → usuario; `allocations.batchId` → lote. |
+| Alerting | `resource_records`: alerts, incidents | Identificador de la alerta o incidente asociado. |
+| Traceability | `resource_records`: certificates | `certificate.shipmentId` → despacho. |
+| Analytics | Proyecciones de inventario, despachos y mermas | Métricas calculadas desde recursos; sin tabla física mutable de reportes. |
+| Public Portal | `resource_records`: leads | Identificador del prospecto. |
+| Events | `resource_records`: events | `aggregateId` identifica el objeto auditado según el contexto. |
+
+Las referencias internas de `payload` representan relaciones lógicas validadas en la aplicación; no se dibujan como claves foráneas SQL físicas. El modelo de recursos utiliza `@Version` para control optimista y un mutex transaccional para serializar las operaciones críticas de inventario y FEFO.
+
+**Vistas de lectura SQL**
+
+La migración V2 crea índices por atributos JSON y vistas de lectura sobre los registros existentes, sin duplicar el almacenamiento ni introducir tablas por agregado:
+
+| Vista | Proyección |
+|---|---|
+| `bc_inventory_products` | Productos y alcance de inventario. |
+| `bc_inventory_batches` | Lotes y producto asociado. |
+| `bc_operations_shipments` | Despachos y receptor. |
+| `bc_alerting_incidents` | Incidentes registrados. |
+| `bc_traceability_certificates` | Certificados y despacho asociado. |
+| `bc_publicportal_leads` | Prospectos comerciales. |
+| `bc_events_operational_events` | Eventos y agregado relacionado. |
+| `bc_analytics_snapshot` | Conteo de productos, despachos y mermas. |
+
+**Control de versiones del esquema**
+
+| Migración | Cambios |
+|---|---|
+| [V1__initial.sql](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/resources/db/migration/V1__initial.sql) | Creación de `app_users`, `resource_records`, `operation_mutex`, restricciones e índice inicial. |
+| [V2__resource_json_indexes.sql](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/resources/db/migration/V2__resource_json_indexes.sql) | Cinco índices de expresión sobre JSON y ocho vistas SQL de lectura. |
+| [V3__password_reset_tokens.sql](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/resources/db/migration/V3__password_reset_tokens.sql) | Tabla de tokens, FK a usuarios, unicidad del hash e índice de búsqueda. |
+
+La evidencia de migración y arranque con PostgreSQL forma parte del workflow [Refrio API quality gates #45898129506](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/actions/runs/45898129506). La normalización futura mediante tablas independientes por agregado se considera una oportunidad de evolución y no se atribuye a la release actual.
+
+Fuente complementaria: [PHYSICAL_DATA_MODEL.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/PHYSICAL_DATA_MODEL.md).
