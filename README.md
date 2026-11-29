@@ -86,7 +86,7 @@
             <td><strong>AV2</strong></td>
             <td>15/11/2026</td>
             <td>- Alca Morán, César Alejandro<br>- Centeno León, Adriano Samir<br>- Rivas Méndez, Bernie Aarón<br>- Saavedra Flores, Rodrigo Andree<br>- Tello Lima, Jose Alejandro</td>
-            <td>5.2.3. Sprint 3.<br>5.2.3.1. Sprint Planning 3.<br>5.2.3.2. Aspect Leaders and Collaborators.<br>5.2.3.3. Sprint Backlog 3.<br>5.2.3.4. Development Evidence for Sprint Review.<br>5.2.3.5. Execution Evidence for Sprint Review.<br>5.2.3.6. Services Documentation Evidence for Sprint Review.<br>5.2.3.7. Software Deployment Evidence for Sprint Review.<br>5.2.3.8. Team Collaboration Insights during Sprint.<br>5.3. Validation Interviews.<br>5.3.1. Diseño de entrevistas.<br>5.3.2. Registro de entrevistas.<br>5.3.3. Evaluaciones heurísticas.<br>5.4. Video About-the-Product.</td>
+            <td>5.2.3. Sprint 3.<br>5.2.3.1. Sprint Planning 3.<br>5.2.3.2. Aspect Leaders and Collaborators.<br>5.2.3.3. Sprint Backlog 3.<br>5.2.3.4. Development Evidence for Sprint Review.<br>5.2.3.5. Execution Evidence for Sprint Review.<br>5.2.3.6. Services Documentation Evidence for Sprint Review.<br>5.2.3.7. Software Deployment Evidence for Sprint Review.<br>5.2.3.8. Team Collaboration Insights during Sprint.<br>5.3. Validation Interviews.<br>5.3.1. Diseño de entrevistas.<br>5.3.2. Registro de entrevistas.<br>5.3.3. Evaluaciones heurísticas.<br>5.4. Video About-the-Product.<br>Video About-the-Team.</td>
         </tr>
         <tr>
             <td><strong>TB2</strong></td>
@@ -249,5 +249,6 @@ Durante el TB2 (Release Review), el equipo consolidó la integración completa y
 - [Conclusiones](report/16-conclusions.md#conclusiones)
   - [Conclusiones](report/16-conclusions.md#conclusiones-1)
   - [Recomendaciones](report/16-conclusions.md#recomendaciones)
+  - [Video About-the-Team](report/16-conclusions.md#video-about-the-team)
 - [Bibliografía](report/17-bibliography.md#bibliografía)
 - [Anexos](report/18-annexes.md#anexos)
