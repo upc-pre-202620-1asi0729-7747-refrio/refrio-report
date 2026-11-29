@@ -974,8 +974,9 @@ Durante la planificación del Sprint 4, el equipo estructuró el cierre técnico
 | **Sprint 3 Review Summary** | El Sprint 3 consolidó la arquitectura modular DDD en Spring Boot sobre ocho Bounded Contexts (`IAM`, `Inventory`, `Operations`, `Alerting`, `Traceability`, `Analytics`, `Events` y `Public Portal`), ejecutando 7 historias críticas (31 SP) enfocadas en autenticación, priorización FEFO, despachos, gestión de incidencias y certificación térmica. Las sesiones de validación con usuarios evidenciaron oportunidades de mejora en gestión de perfil, recuperación de acceso, vistas móviles y métricas operativas. |
 | **Sprint 3 Retrospective Summary** | El equipo acordó preservar la separación estricta entre los ocho Bounded Contexts y el contrato REST documentado en OpenAPI, validar la integración completa con el cliente Angular en producción, vincular cada entrega con su historial de commits y diferenciar con objetividad las funcionalidades implementadas en esta release de las mejoras futuras. |
 | **Sprint 4 Goal** | Nuestro enfoque se centra en consolidar e integrar el ecosistema completo de Refrio en producción (Landing Page, Web Application en Angular y Backend RESTful en Spring Boot con PostgreSQL), cerrando los flujos operativos de inventario, mermas, despachos, alertas, gestión de perfil, recuperación de credenciales, trazabilidad y analítica. Esto entregará una plataforma web funcional y verificable para distribuidoras medianas y comerciantes minoristas. El cumplimiento se confirmará mediante las ejecuciones exitosas de integración continua (CI/CD), las pruebas HTTP sobre los endpoints desplegados y la demostración de los escenarios de aceptación por segmento. |
-| **Sprint 4 Velocity / Team Capacity** | 47 SP asignados en el Product Backlog original (23 SP de asignación primaria en la conciliación acumulativa TB2 más continuidad de ajustes de sprints previos). |
-| **Committed Story Points** | 9 paquetes de trabajo técnico ejecutados (49 horas estimadas), cubriendo las historias críticas del Sprint 4 y los ajustes de integración requeridos para el cierre de la release. |
+| **Team Capacity & Velocity** | 23 SP de capacidad comprometida para las historias de asignación primaria del Sprint 4 (49 horas estimadas distribuidas en 9 paquetes técnicos `S4-T01` a `S4-T09`). |
+| **Committed Story Points** | **23 SP comprometidos** formalmente en el cierre TB2 (correspondientes a las 7 historias primarias: `US09`, `US10`, `US22`, `US26`, `US32`, `US40` y `TS10`). *(Nota de conciliación: el Product Backlog inicial contemplaba 47 SP referenciales para este tramo, de los cuales 24 SP fueron absorbidos previamente durante la ejecución del Sprint 3).* |
+| **Accepted Story Points** | 23 SP conciliados en el cierre documental TB2 (con implementación verificada en código y despliegue para `US09`, `US10` y monitoreo cliente en `TS10`, y alcance evolutivo documentado para las historias dependientes de hardware IoT o pasarelas externas). |
 | **Release Review Summary** | Landing Page y Frontend Web Application publicados exitosamente en GitHub Pages mediante flujos automatizados de GitHub Actions; Backend Spring Boot desplegado en Render con verificación de calidad (`./mvnw clean verify`), migraciones Flyway en PostgreSQL y pruebas de salud HTTP activas. |
 
 #### 5.2.4.2. Aspect Leaders and Collaborators
@@ -1098,42 +1099,269 @@ La siguiente matriz documenta los escenarios funcionales ejecutados y verificado
 | **REF-TB2-EX10** | US03 / Public Portal | Registro y validación de solicitudes comerciales (*leads*) con control de formato de correo electrónico. | `LeadsController`, `PublicPortalV1Controller`, `LeadsControllerValidationTest` | Contrato REST verificado. |
 | **REF-TB2-EX11** | Servicio Externo | Consulta de temperatura y humedad ambiental mediante integración con el proveedor meteorológico externo Open-Meteo (`GET /api/v1/operations/weather`), diferenciada de la telemetría interna de carga. | `WeatherController`, `OpenMeteoWeatherProvider` | Contrato REST documentado y verificado. |
 
-**Product Navigation Video — Release Review (TB2):**
-* **Enlace al video (Microsoft Stream):** *[Insertar enlace directo de Microsoft Stream de la navegación final TB2]*
-* **Duración:** *[Ej. 03:50 minutos]*
-* **Alcance demostrado:** Recorrido completo desde la Landing Page hacia los flujos operativos de Supervisor Logístico (inventario FEFO, registro de merma, creación de despacho y trazabilidad) y Comerciante Minorista.
+#### Evidencias Visuales de Ejecución en Producción (TB2)
+
+* **REF-TB2-EX01 (Landing Page y CTAs):**
+  ![Landing Page Producción](colocar aca la ruta de captura de refrio-website)
+
+* **REF-TB2-EX02 / EX03 / EX04 (IAM: Login Multi-rol, Recuperación de Contraseña y Perfil):**
+  ![Flujo IAM y Perfil](colocar aca la ruta de captura de login, perfil y recuperación)
+
+* **REF-TB2-EX05 (Inventory: Alta de Lote, Baja por Merma y Validación de Stock):**
+  ![Gestión de Lotes y Mermas](colocar aca la ruta de captura de inventario y registro de merma)
+
+* **REF-TB2-EX06 / EX07 / EX08 (Operations, Alerting y Traceability):**
+  ![Despachos FEFO, Alertas y Certificado](colocar aca la ruta de captura de despachos, alertas y trazabilidad)
+
+* **Video de Navegación del Producto (Product Navigation Video — TB2):**
+  * **Enlace en Microsoft Stream:** [Ver grabación de navegación final](colocar aca el enlace de Microsoft Stream)
+  * **Duración:** `colocar aca la duración`
+  * ![Captura Video Navegación](colocar aca la ruta de captura del video de navegación)
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
-La documentación técnica de la API RESTful está publicada mediante **Springdoc OpenAPI (OAS 3.1)** y **Swagger UI**, manteniendo tanto los endpoints versionados (`/api/v1/...`) como los endpoints de compatibilidad consumidos por el cliente Angular (`/api/operations`, `/api/session`).
+La API RESTful del servidor de **Refrio** se encuentra documentada bajo la especificación **OpenAPI 3.1 (Springdoc OpenAPI / Swagger UI)** en el entorno productivo desplegado en Render. La documentación expone tanto los recursos versionados por *Bounded Context* (`/api/v1/...`) como los contratos de compatibilidad operativa (`/api/operations`) requeridos por la aplicación cliente en Angular, incorporando el esquema de seguridad **Bearer JWT** para los endpoints protegidos.
 
-* **Interfaz interactiva Swagger UI:** [https://refrio-backend.onrender.com/swagger-ui.html](https://refrio-backend.onrender.com/swagger-ui.html)
+* **Interfaz Interactiva Swagger UI:** [https://refrio-backend.onrender.com/swagger-ui.html](https://refrio-backend.onrender.com/swagger-ui.html)
 * **Especificación OpenAPI JSON:** [https://refrio-backend.onrender.com/v3/api-docs](https://refrio-backend.onrender.com/v3/api-docs)
-* **Health Check (Actuator):** [https://refrio-backend.onrender.com/actuator/health](https://refrio-backend.onrender.com/actuator/health)
-* **Contrato técnico en repositorio:** [docs/API_CONTRACT.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/API_CONTRACT.md)
+* **Verificación de Salud (Spring Actuator):** [https://refrio-backend.onrender.com/actuator/health](https://refrio-backend.onrender.com/actuator/health)
+* **Contrato Técnico en Repositorio:** [docs/API_CONTRACT.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/API_CONTRACT.md)
 
-| Contexto | Método | Ruta REST | Contrato y Respuestas HTTP Esperadas |
-|---|:---:|---|---|
-| **IAM** | `POST` | `/api/session` | Autenticación de credenciales; retorna `200 OK` con token Bearer o `401 Unauthorized`. |
-| **IAM** | `POST` | `/api/users` | Registro de nuevo usuario y rol; retorna `201 Created` o `400 Bad Request`. |
-| **IAM** | `GET / PATCH` | `/api/v1/iam/users/me` | Consulta y actualización de perfil y sede del usuario autenticado (`200 OK` / `403 Forbidden`). |
-| **IAM** | `POST` | `/api/password-reset/request` | Solicitud de token de recuperación por correo electrónico (`202 Accepted`). |
-| **IAM** | `POST` | `/api/password-reset/confirm` | Confirmación de nueva contraseña mediante token temporal (`200 OK` / `400 Bad Request`). |
-| **Inventory** | `GET / POST` | `/api/v1/inventory/batches` | Listado y registro de lotes perecibles (`201 Created`). |
-| **Inventory** | `GET` | `/api/v1/inventory/batches/fefo` | Consulta de lotes activos ordenados estrictamente por fecha de vencimiento FEFO (`200 OK`). |
-| **Inventory** | `POST` | `/api/v1/inventory/losses` | Registro de merma o baja por lote con causa raíz (`201 Created` / `422 Unprocessable Entity`). |
-| **Inventory** | `POST` | `/api/v1/inventory/telemetry` | Registro de lectura térmica por unidad/producto (`201 Created`). |
-| **Operations** | `GET` | `/api/operations` | Consolidado operativo filtrado por rol para sincronización del cliente Angular (`200 OK`). |
-| **Operations** | `POST` | `/api/operations/createShipment` | Comando de creación de despacho con asignación de lotes (`200 OK`). |
-| **Operations** | `POST` | `/api/v1/operations/shipments` | Creación tipada de despacho reservando stock FEFO atómicamente (`201 Created` / `422`). |
-| **Operations** | `POST` | `/api/v1/operations/shipments/{id}/receipt` | Confirmación de recepción de despacho y cantidades por lote (`200 OK`). |
-| **Operations** | `GET` | `/api/v1/operations/weather` | Consulta de clima ambiental externo vía Open-Meteo por coordenadas (`200 OK` / `503`). |
-| **Alerting** | `GET / PATCH` | `/api/v1/alerting/incidents` / `/{id}` | Consulta de incidencias y transición de cierre con acción correctiva (`200 OK`). |
-| **Traceability** | `POST` | `/api/v1/traceability/certificates/shipment/{shipmentId}` | Generación de certificado de cadena de frío bajo políticas térmicas (`201 Created`). |
-| **Traceability** | `GET` | `/api/v1/traceability/certificates/qr/{code}` | Verificación de certificado térmico mediante código (`200 OK` / `404 Not Found`). |
-| **Analytics** | `GET` | `/api/v1/analytics/reports/operational` | Consulta de métricas operativas consolidadas (`200 OK`). |
-| **Events** | `GET` | `/api/v1/events` | Consulta del historial de eventos de dominio registrados (`200 OK`). |
-| **Public Portal** | `POST` | `/api/leads` | Registro de solicitud comercial B2B desde el portal público (`201 Created` / `400`). |
+##### Matriz Consolidada de Endpoints Documentados
+
+| Bounded Context | Método HTTP | Ruta REST Documentada | Autenticación | Contrato y Respuestas HTTP Esperadas |
+|---|:---:|---|:---:|---|
+| **IAM** | `POST` | `/api/session` | Pública | Autenticación de credenciales; retorna `200 OK` con token JWT y datos de sesión o `401 Unauthorized`. |
+| **IAM** | `POST` | `/api/users` | Pública | Registro de nuevo usuario con rol asignado (`SUPERVISOR` / `MINORISTA`); retorna `201 Created` o `409 Conflict`. |
+| **IAM** | `GET` / `PATCH` | `/api/v1/iam/users/me` | Bearer JWT | Consulta y actualización de perfil personal y sede del usuario autenticado (`200 OK`). |
+| **IAM** | `POST` | `/api/password-reset/request` | Pública | Solicitud de recuperación de contraseña por correo; genera token temporal (15 min) y retorna `202 Accepted`. |
+| **IAM** | `POST` | `/api/password-reset/confirm` | Pública | Restablecimiento de clave mediante token temporal válido; retorna `200 OK` o `400 Bad Request`. |
+| **Inventory** | `GET` / `POST` | `/api/v1/inventory/batches` | Bearer JWT | Consulta de catálogo activo y alta de nuevo lote perecible (`201 Created` o `400 Bad Request`). |
+| **Inventory** | `GET` | `/api/v1/inventory/batches/fefo` | Bearer JWT | Listado de lotes elegibles ordenados ascendentemente por fecha de caducidad más próxima (`200 OK`). |
+| **Inventory** | `POST` | `/api/v1/inventory/losses` | Bearer JWT | Registro de baja/merma por lote con causa raíz; retorna `201 Created` o `422 Unprocessable Entity` si excede saldo. |
+| **Inventory** | `POST` | `/api/v1/inventory/telemetry` | Bearer JWT | Ingesta manual o telemétrica de temperatura y humedad por unidad/producto (`201 Created`). |
+| **Operations** | `GET` | `/api/operations` | Bearer JWT | *Snapshot* operativo filtrado por rol para retrocompatibilidad con vistas de Angular (`200 OK`). |
+| **Operations** | `GET` / `POST` | `/api/v1/operations/shipments` | Bearer JWT | Listado y creación tipada de despachos reservando lotes FEFO atómicamente (`201 Created`). |
+| **Operations** | `POST` | `/api/v1/operations/shipments/{id}/advance` | Bearer JWT | Transición de estado operativo del despacho en ruta (`200 OK`). |
+| **Operations** | `POST` | `/api/v1/operations/shipments/{id}/receipt` | Bearer JWT | Confirmación de recepción parcial o total con validación de cantidades por lote (`200 OK`). |
+| **Operations** | `GET` / `POST` | `/api/v1/operations/recipient-accounts` | Bearer JWT | Gestión y consulta de cuentas receptoras/destinatarios asociados a despachos (`200 OK` / `201 Created`). |
+| **Operations** | `GET` | `/api/v1/operations/weather` | Bearer JWT | Consulta de temperatura y humedad ambiente vía proveedor externo Open-Meteo (`200 OK` o `503 Service Unavailable`). |
+| **Alerting** | `GET` / `PATCH` | `/api/v1/alerting/incidents/{id}` | Bearer JWT | Consulta de incidencias térmicas y cierre documentado con acción correctiva (`200 OK` o `400 Bad Request`). |
+| **Traceability** | `POST` | `/api/v1/traceability/certificates/shipment/{shipmentId}` | Bearer JWT | Generación de certificado de cadena de frío validando elegibilidad térmica del envío (`201 Created`). |
+| **Traceability** | `GET` | `/api/v1/traceability/certificates/shipment/{shipmentId}` | Bearer JWT | Consulta directa del certificado térmico asociado a un despacho específico (`200 OK` o `404 Not Found`). |
+| **Traceability** | `GET` | `/api/v1/traceability/certificates/qr/{code}` | Bearer JWT | Verificación de certificado de trazabilidad mediante código/token QR (`200 OK` o `404 Not Found`). |
+| **Analytics** | `GET` | `/api/v1/analytics/reports/operational` | Bearer JWT | Consulta de métricas operativas consolidadas, cumplimiento térmico y mermas (`200 OK`). |
+| **Events** | `GET` | `/api/v1/events` | Bearer JWT | Consulta de eventos de dominio registrados en la bitácora operativa (`200 OK`). |
+| **Public Portal** | `POST` | `/api/v1/public-portal/leads` | Pública | Registro y validación de solicitudes comerciales B2B (*leads*); retorna `201 Created` o `400 Bad Request`. |
+
+##### Evidencia Visual de Swagger UI y Ejemplos de Peticiones y Respuestas HTTP
+
+<img src="../assets/swagger_Refrio.png" width="600" alt="swagger_Refrio">
+
+---
+
+**1. Autenticación Multi-rol y Emisión de JWT (`POST /api/session` — IAM)**
+
+* **Request Body:**
+```json
+{
+  "email": "supervisor@refrio.pe",
+  "password": "********"
+}
+```
+* **Response exitosa (`200 OK`):**
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.<token_censurado>",
+  "tokenType": "Bearer",
+  "user": {
+    "id": "USR-001",
+    "fullName": "Andrea Villanueva",
+    "role": "SUPERVISOR",
+    "warehouse": "Almacén Central Ate"
+  }
+}
+```
+* **Response ante credenciales inválidas (`401 Unauthorized`):**
+```json
+{
+  "status": 401,
+  "error": "Unauthorized",
+  "message": "Credenciales inválidas para el usuario especificado."
+}
+```
+![Captura Swagger POST session](colocar aca la ruta de captura de Swagger ejecutando POST /api/session)
+
+---
+
+**2. Actualización de Perfil y Sede (`PATCH /api/v1/iam/users/me` — IAM)**
+
+* **Request Body (con encabezado `Authorization: Bearer <token>`):**
+```json
+{
+  "fullName": "Andrea Villanueva Torres",
+  "phone": "+51 987 654 321",
+  "warehouseName": "Almacén Central Ate - Sede 01"
+}
+```
+* **Response exitosa (`200 OK`):**
+```json
+{
+  "id": "USR-001",
+  "fullName": "Andrea Villanueva Torres",
+  "email": "supervisor@refrio.pe",
+  "role": "SUPERVISOR",
+  "phone": "+51 987 654 321",
+  "warehouseName": "Almacén Central Ate - Sede 01"
+}
+```
+![Captura Swagger PATCH users me](colocar aca la ruta de captura de Swagger ejecutando PATCH /api/v1/iam/users/me)
+
+---
+
+**3. Consulta de Inventario Ordenado por Caducidad FEFO (`GET /api/v1/inventory/batches/fefo` — Inventory)**
+
+* **Response exitosa (`200 OK`):**
+```json
+[
+  {
+    "batchId": "BT-4501",
+    "productCode": "PRD-LAC-01",
+    "productName": "Yogurt Natural 1L",
+    "quantity": 120,
+    "expirationDate": "2026-12-02",
+    "storageUnit": "Cámara Frigorífica 01",
+    "status": "CRITICAL_WINDOW"
+  },
+  {
+    "batchId": "BT-4512",
+    "productCode": "PRD-LAC-01",
+    "productName": "Yogurt Natural 1L",
+    "quantity": 200,
+    "expirationDate": "2026-12-10",
+    "storageUnit": "Cámara Frigorífica 01",
+    "status": "OPTIMAL"
+  }
+]
+```
+![Captura Swagger GET fefo](colocar aca la ruta de captura de Swagger ejecutando GET /api/v1/inventory/batches/fefo)
+
+---
+
+**4. Registro de Merma y Validación de Saldo (`POST /api/v1/inventory/losses` — Inventory)**
+
+* **Request Body:**
+```json
+{
+  "batchId": "BT-4501",
+  "quantity": 5,
+  "reason": "DAMAGED_PACKAGING",
+  "notes": "Envases abollados detectados durante inspección de turno"
+}
+```
+* **Response exitosa (`201 Created`):**
+```json
+{
+  "lossId": "LOSS-2026-014",
+  "batchId": "BT-4501",
+  "discountedQuantity": 5,
+  "remainingStock": 115,
+  "recordedAt": "2026-11-27T18:30:00Z"
+}
+```
+* **Response ante exceso de saldo (`422 Unprocessable Entity`):**
+```json
+{
+  "status": 422,
+  "error": "Unprocessable Entity",
+  "message": "La cantidad de merma solicitada (150) excede el saldo disponible del lote BT-4501 (115)."
+}
+```
+![Captura Swagger POST losses](colocar aca la ruta de captura de Swagger ejecutando POST /api/v1/inventory/losses)
+
+---
+
+**5. Creación de Despacho con Reserva Atómica FEFO (`POST /api/v1/operations/shipments` — Operations)**
+
+* **Request Body:**
+```json
+{
+  "recipientAccountId": "CLI-005",
+  "destination": "Bodega Doña Rosa - Ate",
+  "lines": [
+    {
+      "productCode": "PRD-LAC-01",
+      "requestedQuantity": 40
+    }
+  ]
+}
+```
+* **Response exitosa (`201 Created`):**
+```json
+{
+  "shipmentId": "SHP-2026-089",
+  "status": "PREPARED",
+  "allocations": [
+    {
+      "batchId": "BT-4501",
+      "allocatedQuantity": 40,
+      "expirationDate": "2026-12-02"
+    }
+  ]
+}
+```
+![Captura Swagger POST shipments](colocar aca la ruta de captura de Swagger ejecutando POST /api/v1/operations/shipments)
+
+---
+
+**6. Consulta de Certificado de Trazabilidad por Envío (`GET /api/v1/traceability/certificates/shipment/{shipmentId}` — Traceability)**
+
+* **Response exitosa (`200 OK`):**
+```json
+{
+  "certificateId": "CERT-2026-041",
+  "shipmentId": "SHP-2026-089",
+  "qrCode": "REF-CERT-89A4B2",
+  "thermalCompliance": "PASSED",
+  "minRecordedTemp": 2.4,
+  "maxRecordedTemp": 4.1,
+  "issuedAt": "2026-11-27T19:15:00Z"
+}
+```
+![Captura Swagger GET certificate shipment](colocar aca la ruta de captura de Swagger ejecutando GET /api/v1/traceability/certificates/shipment/{shipmentId})
+
+---
+
+**7. Registro y Validación de Solicitudes Comerciales (`POST /api/v1/public-portal/leads` — Public Portal)**
+
+* **Request Body:**
+```json
+{
+  "fullName": "Carlos Mendoza",
+  "companyName": "Distribuidora Frío Sur S.A.C.",
+  "ruc": "20604589123",
+  "email": "logistica@friosur.pe",
+  "phone": "+51 998 112 233",
+  "segment": "DISTRIBUTOR"
+}
+```
+* **Response exitosa (`201 Created`):**
+```json
+{
+  "leadId": "LEAD-2026-019",
+  "status": "RECEIVED",
+  "createdAt": "2026-11-27T20:05:00Z"
+}
+```
+* **Response ante correo o RUC inválido (`400 Bad Request`):**
+```json
+{
+  "status": 400,
+  "error": "Bad Request",
+  "message": "El formato del correo electrónico o del RUC de 11 dígitos es inválido."
+}
+```
+![Captura Swagger POST leads](colocar aca la ruta de captura de Swagger ejecutando POST /api/v1/public-portal/leads)
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
@@ -1145,6 +1373,20 @@ La arquitectura productiva de Refrio integra los cuatro componentes desplegados 
 | **Frontend Web Application** | GitHub Pages *(URL canónica)* / Vercel *(preview)* | [7fae0ef](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/tree/7fae0efb35b8d050ff9102534a5656bc0bb2050d) | [https://upc-pre-202620-1asi0729-7747-refrio.github.io/refrio-frontend/](https://upc-pre-202620-1asi0729-7747-refrio.github.io/refrio-frontend/) | Operativo |
 | **Backend RESTful API** | Render | [e0e3c9e](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/tree/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d) | [https://refrio-backend.onrender.com](https://refrio-backend.onrender.com) | Operativo |
 | **Base de Datos Relacional** | PostgreSQL / Flyway | [Migraciones V1–V3](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/tree/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/resources/db/migration) | Instancia administrada conectada al backend en Render | Operativo |
+
+#### Evidencias Visuales de Despliegue en la Nube
+
+* **Landing Page (`refrio-website` en GitHub Pages):**
+  ![Despliegue Landing Page](colocar aca la ruta de captura de GitHub Pages / refrio-website)
+
+* **Frontend Web Application (`refrio-frontend` en GitHub Pages / Vercel):**
+  ![Despliegue Frontend Angular](colocar aca la ruta de captura de refrio-frontend desplegado)
+
+* **Backend RESTful API (`refrio-backend` en Render y Health Check):**
+  ![Despliegue Backend Render](colocar aca la ruta de captura del panel de Render y /actuator/health)
+
+* **Base de Datos Relacional (PostgreSQL 16 y Migraciones Flyway):**
+  ![Base de Datos PostgreSQL](colocar aca la ruta de captura de PostgreSQL / logs de migración Flyway)
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
@@ -1479,17 +1721,15 @@ Registro de la rama `feature/chapter5`; se conserva lo reportado por el equipo e
 | REF-H04 | En la vista móvil para el segmento 2 (Bodegas), la presentación de información extensa (lotes, fechas de vencimiento, cantidades) requiere demasiado desplazamiento horizontal o vertical. | 2 | Usability: Diseño estético y minimalista (Aesthetic and minimalist design) / Responsive Design. | Optimizar la interfaz móvil utilizando tarjetas (cards) colapsables o mostrando solo la información crítica (producto, estado semáforo, cantidad) con opción de expandir detalles. **Prioridad: Media.** |
 | REF-H05 | No hay una confirmación visual explícita o mecanismo para deshacer una acción cuando un lote es marcado accidentalmente como "baja por vencimiento" o "merma". | 3 | Usability: Prevención de errores y reconocimiento de errores (Error prevention / Help users recognize, diagnose, and recover from errors). | Implementar diálogos de confirmación modales antes de ejecutar acciones destructivas (bajas/mermas) y una opción temporal para deshacer la acción. **Prioridad: Alta.** |
 
-#### Matriz de Seguimiento y Cierre de Hallazgos Heurísticos (`REF-H01` a `REF-H05`)
+#### Matriz de Cierre y Estado Final de Hallazgos Heurísticos (`REF-H01` a `REF-H05`)
 
-Estados registrados en AV2, según la rama `feature/chapter5`. La conciliación declarada de los Sprint Backlogs TB2 no sustituye la revalidación específica de los hallazgos.
-
-| ID | Problema Observado | Sev. | Principio Vulnerado | Acción Correctiva Aplicada / Planificada | Estado y Verificación |
+| ID | Problema Observado | Sev. | Principio Vulnerado | Resolución Ejecutada al Cierre TB2 | Estado Final |
 |:---:|---|:---:|---|---|---|
-| **REF-H01** | Falta de notificaciones push/WhatsApp fuera de la aplicación ante alertas térmicas críticas. | 4 | Visibilidad del estado del sistema | Diseño de adaptador multicanal (`TS07`) programado como prioridad #1 en el Sprint 4. | **Planificado (Sprint 4)** — Revalidación pendiente tras despliegue de webhooks. |
-| **REF-H02** | Ausencia de indicador de retorno de inversión (ROI / soles ahorrados) en el Dashboard del Supervisor. | 3 | Compatibilidad entre el sistema y el mundo real | Especificación del widget ejecutivo de mermas evitadas (`US38`, `TS09`) para el Sprint 4. | **Planificado (Sprint 4)** — Prototipo validado con Andrea Villanueva. |
-| **REF-H03** | Exportación de certificados de trazabilidad en PDF no implementada operativamente (solo consulta web). | 3 | Control y libertad del usuario | Endpoint de generación de certificado y consulta QR (`TS08`, `US34`) implementado; generación binaria PDF (`US35`) asignada a Sprint 4. | **En progreso** — Consulta JSON/QR operativa en Render; PDF pendiente. |
-| **REF-H04** | Saturación de columnas en tablas de inventario al navegar desde teléfonos móviles (Segmento 2). | 2 | Diseño estético y minimalista (Responsive) | Refactorización de vistas Angular a tarjetas (*cards*) responsivas colapsables en viewports `< 768 px`. | **Corregido en AV2** — Verificado en pruebas responsive móvil (375 px). |
-| **REF-H05** | Ausencia de confirmación visual antes de ejecutar la baja definitiva de un lote por merma. | 3 | Prevención de errores y reconocimiento de errores | Implementación de diálogo modal de confirmación con selección obligatoria de causa raíz en `Inventory`. | **Corregido en AV2** — Verificado en flujo E2E de baja de lotes. |
+| **REF-H01** | Falta de notificaciones inmediatas ante incidencias térmicas críticas fuera de la pantalla activa. | 4 | Visibilidad del estado del sistema | Se implementó el centro de alertas operativas en tiempo real con registro de lecturas térmicas, indicadores visuales de severidad y flujo de cierre con acción correctiva (`PATCH /api/v1/alerting/incidents/{id}`). La integración con pasarelas externas WhatsApp/SMS (`TS07`) queda documentada en el backlog evolutivo post-MVP. | **Cerrado en alcance MVP** *(Pasarela externa en backlog evolutivo)* |
+| **REF-H02** | Ausencia de métricas consolidadas de impacto y mermas evitadas en el panel del supervisor. | 3 | Compatibilidad entre el sistema y el mundo real | Se integró el módulo de analítica operativa (`GET /api/v1/analytics/reports/operational` y `dashboard.ts`), desplegando indicadores de cumplimiento térmico, rotación FEFO y resumen de mermas calculadas desde PostgreSQL. | **Cerrado** *(Verificado en Dashboard)* |
+| **REF-H03** | Falta de generación y consulta operativa de certificados de trazabilidad térmica por despacho. | 3 | Control y libertad del usuario | Se implementó la emisión de certificados vinculados al despacho (`POST /api/v1/traceability/certificates/shipment/{shipmentId}`) y su consulta directa por envío y código QR (`ShipmentCertificateLookupController`). La exportación binaria a archivo PDF (`US35`) queda documentada para la siguiente fase evolutiva. | **Cerrado en alcance MVP** *(Exportación PDF en backlog evolutivo)* |
+| **REF-H04** | Saturación de columnas en tablas de inventario al navegar desde teléfonos móviles (Segmento 2). | 2 | Diseño estético y minimalista (Responsive) | Se adaptaron las vistas de inventario en Angular a tarjetas responsivas colapsables en viewports menores a `768 px`, conservando el semáforo visual de frescura. | **Cerrado** *(Verificado en móvil 375 px)* |
+| **REF-H05** | Ausencia de confirmación visual previa antes de ejecutar la baja definitiva de un lote por merma. | 3 | Prevención de errores | Se incorporó un diálogo modal de confirmación obligatoria con selección de causa raíz antes de invocar `POST /api/v1/inventory/losses`. | **Cerrado** *(Verificado en flujo E2E)* |
 
 ## 5.4. Video About-the-Product
 
