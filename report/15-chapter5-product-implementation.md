@@ -1112,15 +1112,26 @@ La siguiente matriz documenta los escenarios funcionales ejecutados y verificado
   ![Recuperación de contraseña](../assets/02_Recuperar_Contrasena.png)
 
 * **REF-TB2-EX05 (Inventory: Alta de Lote, Baja por Merma y Validación de Stock):**
-  ![Gestión de Lotes y Mermas](colocar aca la ruta de captura de inventario y registro de merma)
+  ![Gestión de Lotes y Mermas1](../assets/inventory_page.png)
+
+  ![Gestión de Lotes y Mermas2](../assets/product_page.png)
+
+  ![Gestión de Lotes y Mermas3](../assets/lote_page.png)
 
 * **REF-TB2-EX06 / EX07 / EX08 (Operations, Alerting y Traceability):**
-  ![Despachos FEFO, Alertas y Certificado](colocar aca la ruta de captura de despachos, alertas y trazabilidad)
+  ![Despachos FEFO, Alertas y Certificado1](../assets/envio_page.png)
+
+  ![Despachos FEFO, Alertas y Certificado2](../assets/seguimiento_page.png)
+
+  ![Despachos FEFO, Alertas y Certificado3](../assets/alertas_page.png)
+
+* **REF-TB2-EX09 (Analytics):**
+  ![Panel de Métricas Operativas](../assets/analytics_page.png)
 
 * **Video de Navegación del Producto (Product Navigation Video — TB2):**
-  * **Enlace en Microsoft Stream:** [Ver grabación de navegación final](colocar aca el enlace de Microsoft Stream)
-  * **Duración:** `colocar aca la duración`
-  * ![Captura Video Navegación](colocar aca la ruta de captura del video de navegación)
+  * **Enlace en Microsoft Stream:** [Ver grabación de navegación final](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d920_upc_edu_pe/IQAyOSoFooizQ4-NWF7jqMylAZJ2-2ztkkJ1dq43RYP6NEk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=dPy84K)
+  * **Duración:** `11:26`
+  * ![Captura Video Navegación](../assets/portada_navigation_refrio.png)
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
