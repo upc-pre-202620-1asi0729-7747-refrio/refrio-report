@@ -957,7 +957,7 @@ La ejecución del Sprint 3 destacó por un enfoque altamente colaborativo apoyad
 
 ### 5.2.4. Sprint 4
 
-El Sprint 4 corresponde al cierre de entrega (**TB2 — Release Review**) y se centra en consolidar la versión productiva de **Refrio**: integración completa entre el Landing Page, la aplicación web cliente en Angular y la API RESTful en Spring Boot con persistencia en PostgreSQL; refinamiento de flujos por segmento operativo; mejoras en gestión de identidad (IAM), edición de perfil y sede, gestión de cuentas receptoras de despacho, captación de contactos comerciales (*leads*), consulta de trazabilidad y analítica operacional.
+El Sprint 4 corresponde al cierre de entrega y se centra en consolidar la versión productiva de Refrio: integración completa entre el Landing Page, la aplicación web cliente en Angular y la API RESTful en Spring Boot con persistencia en PostgreSQL; refinamiento de flujos por segmento operativo; mejoras en gestión de identidad (IAM), edición de perfil y sede, gestión de cuentas receptoras de despacho, captación de contactos comerciales (*leads*), consulta de trazabilidad y analítica operacional.
 
 La iteración conserva como referencia las 13 historias asignadas originalmente al Sprint 4 en el Product Backlog (47 SP) y registra los ajustes de continuidad sobre historias previas sin duplicar su estimación en Story Points. Asimismo, se diferencia explícitamente el alcance funcional implementado y verificado en código respecto a los criterios complementarios proyectados, garantizando rigor y transparencia documental.
 
@@ -1157,6 +1157,8 @@ La colaboración del equipo durante el cierre del proyecto se evidencia mediante
 | **Rivas Méndez, Bernie Aarón** | Desarrollo del servicio y controlador REST de actualización de perfil y sede (`ProfileController`, `ProfileUpdateService`) y cobertura de pruebas unitarias. | [abfb6f3](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/abfb6f3) · [7d9c81c](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7d9c81c) · [439c64a](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/439c64a) |
 | **Saavedra Flores, Rodrigo Andree** | Implementación de pruebas automatizadas de validación de solicitudes comerciales en `Public Portal`. | [aacb3bf](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/aacb3bf) |
 | **Tello Lima, Jose Alejandro** | Desarrollo de comandos y controladores REST para la recepción y gestión de contactos comerciales (`LeadsController`, `PublicPortalV1Controller`). | [7486634](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7486634) · [bc39de5](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/bc39de5) · [7023de9](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7023de9) |
+
+![Team Collaboration Sprint 4 - PRs and Insights](../assets/team_collab_4.png)
 
 **Trazabilidad completa de repositorios y Pull Requests de integración:**
 * **Historial de commits:** [refrio-website](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commits/main/) · [refrio-frontend](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commits/main/) · [refrio-backend](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commits/main/)
