@@ -159,60 +159,60 @@ En esta sección se presenta el Product Backlog de Refrio, compuesto por las 50 
 
 Para el cierre del TB2, la asignación principal de las historias se concilia con el consolidado acumulativo del Capítulo V, sección 5.2.4.3. Los trabajos de una misma historia pueden continuar en otros sprints; para el cómputo de Story Points se considera una única asignación principal. La recuperación de contraseña (US09), iniciada en el Sprint 2, se registra en el Sprint 4 por su consolidación en el paquete S4-T02.
 
-El esfuerzo total estimado del Product Backlog asciende a **184 Story Points (SP)**, distribuidos en los cuatro sprints. El estado `Done` de la siguiente tabla reproduce el cierre documental declarado en el Capítulo V; no equivale por sí solo a la aceptación integral de los criterios originales. La columna de cobertura técnica mantiene la distinción entre correspondencia sustantiva, cobertura parcial y funcionalidades no incorporadas o no acreditadas.
+El esfuerzo total estimado del Product Backlog asciende a **184 Story Points (SP)**, distribuidos en los cuatro sprints. El estado `Done` de la siguiente tabla reproduce el cierre documental declarado en el Capítulo V; no equivale por sí solo a la aceptación integral de los criterios originales. La cobertura técnica se resume después del consolidado y se detalla en el Capítulo V.
 
-| # Orden | User Story ID | Título | Descripción | Story Points | Sprint Asignado (TB2) | Status (cierre declarado) | Cobertura técnica |
-|:---:|:---:|---|---|:---:|:---:|:---:|---|
-| 1 | US01 | Visualización de Hero Section | Presentar la propuesta de valor, métricas y llamadas a la acción del portal público. | 2 | Sprint 1 | Done | Cobertura parcial |
-| 2 | US02 | Visualización de Planes y Tarifas | Consultar planes de suscripción y alternar la facturación mensual y anual. | 3 | Sprint 1 | Done | Correspondencia sustantiva |
-| 3 | US03 | Formulario de Demostración B2B | Enviar una solicitud comercial B2B con datos corporativos y validación de campos. | 3 | Sprint 1 | Done | Cobertura parcial |
-| 4 | US04 | Visualización de Casos de Éxito y Ahorro | Consultar testimonios y métricas de ahorro mediante un carrusel de casos de éxito. | 2 | Sprint 1 | Done | Cobertura parcial |
-| 5 | US05 | Acceso a Plataforma Web / Móvil | Acceder desde la Landing Page a la autenticación o al panel operativo según la sesión. | 1 | Sprint 1 | Done | Cobertura parcial |
-| 6 | TS01 | Endpoint de Autenticación y Emisión de JWT | Exponer autenticación JWT, renovación segura de tokens y control de acceso por roles. | 3 | Sprint 3 | Done | Cobertura parcial |
-| 7 | TS02 | Endpoint de Registro Unificado de Cuentas | Exponer un registro transaccional unificado con validación de RUC y SMS. | 3 | Sprint 3 | Done | Cobertura parcial |
-| 8 | US08 | Inicio de Sesión Multi-rol | Autenticar al usuario y habilitar los accesos correspondientes a su rol. | 3 | Sprint 2 | Done | Correspondencia sustantiva |
-| 9 | US06 | Registro de Distribuidora Mediana | Registrar una distribuidora con datos fiscales y sede de almacenamiento. | 5 | Sprint 2 | Done | Cobertura parcial |
-| 10 | US07 | Registro de Comerciante Minorista (Bodega) | Registrar una cuenta minorista mediante un proceso simplificado con verificación SMS. | 5 | Sprint 2 | Done | Cobertura parcial |
-| 11 | US12 | Alta de Lote Perecible (Batch) | Registrar lotes perecibles con cantidades, identificación y fechas de caducidad. | 3 | Sprint 2 | Done | Cobertura parcial |
-| 12 | TS03 | Endpoint de Gestión de Inventario de Lotes | Exponer endpoints REST para registrar y consultar lotes con validación de fechas. | 3 | Sprint 3 | Done | Cobertura parcial |
-| 13 | US14 | Asignación de Lote a Unidad de Almacenamiento | Asignar un lote a una unidad de almacenamiento y controlar la capacidad disponible. | 5 | Sprint 2 | Done | Cobertura parcial |
-| 14 | US11 | Registro de Categoría de Alimento | Definir categorías de alimentos y sus rangos térmicos seguros. | 2 | Sprint 2 | Done | Cobertura parcial |
-| 15 | US17 | Vinculación de Nodo Sensor IoT | Vincular dispositivos IoT a unidades de frío y detectar conflictos de asignación. | 3 | Sprint 2 | Done | No incorporado / no acreditado |
-| 16 | US15 | Parametrización de Ventana Crítica de Expiración | Configurar las ventanas críticas de vencimiento por tipo de producto. | 2 | Sprint 2 | Done | Cobertura parcial |
-| 17 | US16 | Ajuste Manual de Inventario por Daño Físico | Registrar una baja por daño físico con causa y validación del saldo disponible. | 2 | Sprint 2 | Done | Correspondencia sustantiva |
-| 18 | TS05 | Ingesta Telemétrica vía Broker MQTT / HTTP Gateway | Ingestar series telemétricas mediante MQTT y HTTP con procesamiento asíncrono. | 5 | Sprint 3 | Done | Cobertura parcial |
-| 19 | US18 | Ingesta y Monitoreo de Temperatura en Vivo | Consultar lecturas de temperatura actualizadas y detectar pérdida de señal. | 5 | Sprint 2 | Done | Cobertura parcial |
-| 20 | US19 | Configuración de Umbrales Térmicos por Cámara | Definir umbrales térmicos mínimos y máximos por cámara frigorífica. | 3 | Sprint 2 | Done | Cobertura parcial |
-| 21 | TS06 | Pipeline de Detección de Desviación Térmica (Cold Breach) | Evaluar desviaciones térmicas sostenidas y publicar los eventos de dominio correspondientes. | 5 | Sprint 3 | Done | Cobertura parcial |
-| 22 | US20 | Historial Gráfico de Telemetría | Consultar una gráfica de las últimas 24 horas de telemetría y visualizar periodos sin datos. | 5 | Sprint 2 | Done | Cobertura parcial |
-| 23 | US21 | Calibración de Sensores Térmicos | Aplicar factores de corrección a las mediciones de sensores y validar sus límites. | 3 | Sprint 2 | Done | No incorporado / no acreditado |
-| 24 | US09 | Recuperación de Contraseña | Restablecer credenciales mediante un token temporal y proteger la existencia de las cuentas. | 3 | Sprint 4 | Done | Cobertura parcial |
-| 25 | US23 | Alerta Crítica por Ruptura Térmica (Cold Breach) | Detectar una ruptura térmica sostenida y comunicarla a los supervisores de turno. | 8 | Sprint 3 | Done | Cobertura parcial |
-| 26 | TS07 | Servicio de Notificaciones Multicanal (WhatsApp, SMS, Push) | Despachar alertas mediante WhatsApp, SMS y push con reintentos y canal alternativo. | 5 | Sprint 3 | Done | No incorporado / no acreditado |
-| 27 | US27 | Confirmación y Cierre de Alerta | Atender y cerrar una incidencia con registro de la acción correctiva. | 3 | Sprint 3 | Done | Cobertura parcial |
-| 28 | US29 | Visualización de Inventario Ordenado por FEFO | Visualizar lotes ordenados por fecha de caducidad según la política FEFO. | 3 | Sprint 3 | Done | Cobertura parcial |
-| 29 | TS04 | Algoritmo y Endpoint de Priorización FEFO | Implementar un algoritmo y un endpoint de picking con ordenamiento FEFO y validación de stock. | 5 | Sprint 3 | Done | Cobertura parcial |
-| 30 | US30 | Generación de Lista de Picking Sugerida | Generar una lista de picking que combine los lotes elegibles según prioridad FEFO. | 5 | Sprint 3 | Done | Correspondencia sustantiva |
-| 31 | US33 | Validación de Lote en Despacho mediante Escaneo | Validar mediante escaneo el código del lote asignado al despacho. | 5 | Sprint 3 | Done | Cobertura parcial |
-| 32 | US13 | Escaneo Rápido de Caducidad (Móvil) | Capturar datos de caducidad desde la cámara móvil y permitir ingreso manual alternativo. | 3 | Sprint 3 | Done | No incorporado / no acreditado |
-| 33 | US31 | Semáforo Visual de Frescura para Bodegas | Visualizar estados de frescura por colores y consultar los lotes críticos. | 3 | Sprint 2 | Done | Cobertura parcial |
-| 34 | US34 | Hoja de Ruta Térmica de Lote Despachado | Consolidar el historial de mediciones térmicas y las incidencias de un lote despachado. | 5 | Sprint 3 | Done | Cobertura parcial |
-| 35 | TS08 | Endpoint Público de Certificado de Trazabilidad | Exponer una consulta pública de certificados de cadena de frío mediante token. | 5 | Sprint 3 | Done | Cobertura parcial |
-| 36 | US36 | Consulta Pública de Cadena de Frío mediante QR | Consultar públicamente el certificado térmico mediante un código QR. | 3 | Sprint 3 | Done | Cobertura parcial |
-| 37 | US35 | Exportación de Certificado de Frío en PDF | Exportar un certificado de cadena de frío en PDF con firma digital y código QR. | 5 | Sprint 3 | Done | No incorporado / no acreditado |
-| 38 | TS10 | Microservicio / Rutina Cron de Auditoría Diaria de Caducidades | Ejecutar diariamente una auditoría automática de vencimientos y generar eventos preventivos. | 3 | Sprint 4 | Done | No incorporado / no acreditado |
-| 39 | US24 | Notificación de Lotes Próximos a Vencer | Notificar los lotes que ingresen a su ventana crítica de vencimiento. | 3 | Sprint 3 | Done | Cobertura parcial |
-| 40 | US25 | Alerta Sonora en Teléfono Móvil de Bodega | Emitir alertas sonoras de vencimiento y diferir avisos no críticos durante el descanso. | 3 | Sprint 2 | Done | Cobertura parcial |
-| 41 | US32 | Registro de Oferta de Remate Rápido | Registrar un precio promocional de remate en lotes próximos a vencer. | 3 | Sprint 4 | Done | No incorporado / no acreditado |
-| 42 | US22 | Detección de Desconexión Nocturna en Bodegas | Detectar la interrupción nocturna de refrigeración y notificar el restablecimiento. | 5 | Sprint 4 | Done | No incorporado / no acreditado |
-| 43 | US26 | Configuración de Canales de Notificación | Configurar los canales de notificación prioritarios y conservar un canal crítico. | 3 | Sprint 4 | Done | No incorporado / no acreditado |
-| 44 | US28 | Escalamiento Automático de Incidentes Térmicos | Escalar automáticamente a gerencia los incidentes térmicos que no sean atendidos. | 5 | Sprint 3 | Done | Cobertura parcial |
-| 45 | US37 | Registro Formal de Merma Justificada | Registrar una merma con causa raíz y contabilizar el costo del descarte. | 3 | Sprint 3 | Done | Cobertura parcial |
-| 46 | US10 | Configuración de Perfil y Almacén | Configurar el perfil y las sedes de almacenamiento para organizar las cámaras de frío. | 3 | Sprint 4 | Done | Cobertura parcial |
-| 47 | US38 | Dashboard Ejecutivo de Mermas Evitadas | Consultar indicadores de ahorro, ROI y rendimiento por sede de almacenamiento. | 5 | Sprint 3 | Done | Cobertura parcial |
-| 48 | US39 | Resumen Simplificado de Ganancia Ahorrada para Bodegas | Mostrar el ahorro económico mensual de los comerciantes minoristas. | 3 | Sprint 3 | Done | Cobertura parcial |
-| 49 | US40 | Exportación de Data Histórica en Excel/CSV | Exportar registros históricos de lotes y lecturas térmicas en Excel o CSV. | 3 | Sprint 4 | Done | No incorporado / no acreditado |
-| 50 | TS09 | Endpoints para Dashboards Analíticos y KPIs de Merma | Exponer métricas analíticas agregadas de merma y eficiencia FEFO, con filtros y caché. | 5 | Sprint 3 | Done | Cobertura parcial |
+| # Orden | User Story ID | Título | Descripción | Story Points | Sprint Asignado (TB2) | Status (cierre declarado) |
+|:---:|:---:|---|---|:---:|:---:|:---:|
+| 1 | US01 | Visualización de Hero Section | Presentar la propuesta de valor, métricas y llamadas a la acción del portal público. | 2 | Sprint 1 | Done |
+| 2 | US02 | Visualización de Planes y Tarifas | Consultar planes de suscripción y alternar la facturación mensual y anual. | 3 | Sprint 1 | Done |
+| 3 | US03 | Formulario de Demostración B2B | Enviar una solicitud comercial B2B con datos corporativos y validación de campos. | 3 | Sprint 1 | Done |
+| 4 | US04 | Visualización de Casos de Éxito y Ahorro | Consultar testimonios y métricas de ahorro mediante un carrusel de casos de éxito. | 2 | Sprint 1 | Done |
+| 5 | US05 | Acceso a Plataforma Web / Móvil | Acceder desde la Landing Page a la autenticación o al panel operativo según la sesión. | 1 | Sprint 1 | Done |
+| 6 | TS01 | Endpoint de Autenticación y Emisión de JWT | Exponer autenticación JWT, renovación segura de tokens y control de acceso por roles. | 3 | Sprint 3 | Done |
+| 7 | TS02 | Endpoint de Registro Unificado de Cuentas | Exponer un registro transaccional unificado con validación de RUC y SMS. | 3 | Sprint 3 | Done |
+| 8 | US08 | Inicio de Sesión Multi-rol | Autenticar al usuario y habilitar los accesos correspondientes a su rol. | 3 | Sprint 2 | Done |
+| 9 | US06 | Registro de Distribuidora Mediana | Registrar una distribuidora con datos fiscales y sede de almacenamiento. | 5 | Sprint 2 | Done |
+| 10 | US07 | Registro de Comerciante Minorista (Bodega) | Registrar una cuenta minorista mediante un proceso simplificado con verificación SMS. | 5 | Sprint 2 | Done |
+| 11 | US12 | Alta de Lote Perecible (Batch) | Registrar lotes perecibles con cantidades, identificación y fechas de caducidad. | 3 | Sprint 2 | Done |
+| 12 | TS03 | Endpoint de Gestión de Inventario de Lotes | Exponer endpoints REST para registrar y consultar lotes con validación de fechas. | 3 | Sprint 3 | Done |
+| 13 | US14 | Asignación de Lote a Unidad de Almacenamiento | Asignar un lote a una unidad de almacenamiento y controlar la capacidad disponible. | 5 | Sprint 2 | Done |
+| 14 | US11 | Registro de Categoría de Alimento | Definir categorías de alimentos y sus rangos térmicos seguros. | 2 | Sprint 2 | Done |
+| 15 | US17 | Vinculación de Nodo Sensor IoT | Vincular dispositivos IoT a unidades de frío y detectar conflictos de asignación. | 3 | Sprint 2 | Done |
+| 16 | US15 | Parametrización de Ventana Crítica de Expiración | Configurar las ventanas críticas de vencimiento por tipo de producto. | 2 | Sprint 2 | Done |
+| 17 | US16 | Ajuste Manual de Inventario por Daño Físico | Registrar una baja por daño físico con causa y validación del saldo disponible. | 2 | Sprint 2 | Done |
+| 18 | TS05 | Ingesta Telemétrica vía Broker MQTT / HTTP Gateway | Ingestar series telemétricas mediante MQTT y HTTP con procesamiento asíncrono. | 5 | Sprint 3 | Done |
+| 19 | US18 | Ingesta y Monitoreo de Temperatura en Vivo | Consultar lecturas de temperatura actualizadas y detectar pérdida de señal. | 5 | Sprint 2 | Done |
+| 20 | US19 | Configuración de Umbrales Térmicos por Cámara | Definir umbrales térmicos mínimos y máximos por cámara frigorífica. | 3 | Sprint 2 | Done |
+| 21 | TS06 | Pipeline de Detección de Desviación Térmica (Cold Breach) | Evaluar desviaciones térmicas sostenidas y publicar los eventos de dominio correspondientes. | 5 | Sprint 3 | Done |
+| 22 | US20 | Historial Gráfico de Telemetría | Consultar una gráfica de las últimas 24 horas de telemetría y visualizar periodos sin datos. | 5 | Sprint 2 | Done |
+| 23 | US21 | Calibración de Sensores Térmicos | Aplicar factores de corrección a las mediciones de sensores y validar sus límites. | 3 | Sprint 2 | Done |
+| 24 | US09 | Recuperación de Contraseña | Restablecer credenciales mediante un token temporal y proteger la existencia de las cuentas. | 3 | Sprint 4 | Done |
+| 25 | US23 | Alerta Crítica por Ruptura Térmica (Cold Breach) | Detectar una ruptura térmica sostenida y comunicarla a los supervisores de turno. | 8 | Sprint 3 | Done |
+| 26 | TS07 | Servicio de Notificaciones Multicanal (WhatsApp, SMS, Push) | Despachar alertas mediante WhatsApp, SMS y push con reintentos y canal alternativo. | 5 | Sprint 3 | Done |
+| 27 | US27 | Confirmación y Cierre de Alerta | Atender y cerrar una incidencia con registro de la acción correctiva. | 3 | Sprint 3 | Done |
+| 28 | US29 | Visualización de Inventario Ordenado por FEFO | Visualizar lotes ordenados por fecha de caducidad según la política FEFO. | 3 | Sprint 3 | Done |
+| 29 | TS04 | Algoritmo y Endpoint de Priorización FEFO | Implementar un algoritmo y un endpoint de picking con ordenamiento FEFO y validación de stock. | 5 | Sprint 3 | Done |
+| 30 | US30 | Generación de Lista de Picking Sugerida | Generar una lista de picking que combine los lotes elegibles según prioridad FEFO. | 5 | Sprint 3 | Done |
+| 31 | US33 | Validación de Lote en Despacho mediante Escaneo | Validar mediante escaneo el código del lote asignado al despacho. | 5 | Sprint 3 | Done |
+| 32 | US13 | Escaneo Rápido de Caducidad (Móvil) | Capturar datos de caducidad desde la cámara móvil y permitir ingreso manual alternativo. | 3 | Sprint 3 | Done |
+| 33 | US31 | Semáforo Visual de Frescura para Bodegas | Visualizar estados de frescura por colores y consultar los lotes críticos. | 3 | Sprint 2 | Done |
+| 34 | US34 | Hoja de Ruta Térmica de Lote Despachado | Consolidar el historial de mediciones térmicas y las incidencias de un lote despachado. | 5 | Sprint 3 | Done |
+| 35 | TS08 | Endpoint Público de Certificado de Trazabilidad | Exponer una consulta pública de certificados de cadena de frío mediante token. | 5 | Sprint 3 | Done |
+| 36 | US36 | Consulta Pública de Cadena de Frío mediante QR | Consultar públicamente el certificado térmico mediante un código QR. | 3 | Sprint 3 | Done |
+| 37 | US35 | Exportación de Certificado de Frío en PDF | Exportar un certificado de cadena de frío en PDF con firma digital y código QR. | 5 | Sprint 3 | Done |
+| 38 | TS10 | Microservicio / Rutina Cron de Auditoría Diaria de Caducidades | Ejecutar diariamente una auditoría automática de vencimientos y generar eventos preventivos. | 3 | Sprint 4 | Done |
+| 39 | US24 | Notificación de Lotes Próximos a Vencer | Notificar los lotes que ingresen a su ventana crítica de vencimiento. | 3 | Sprint 3 | Done |
+| 40 | US25 | Alerta Sonora en Teléfono Móvil de Bodega | Emitir alertas sonoras de vencimiento y diferir avisos no críticos durante el descanso. | 3 | Sprint 2 | Done |
+| 41 | US32 | Registro de Oferta de Remate Rápido | Registrar un precio promocional de remate en lotes próximos a vencer. | 3 | Sprint 4 | Done |
+| 42 | US22 | Detección de Desconexión Nocturna en Bodegas | Detectar la interrupción nocturna de refrigeración y notificar el restablecimiento. | 5 | Sprint 4 | Done |
+| 43 | US26 | Configuración de Canales de Notificación | Configurar los canales de notificación prioritarios y conservar un canal crítico. | 3 | Sprint 4 | Done |
+| 44 | US28 | Escalamiento Automático de Incidentes Térmicos | Escalar automáticamente a gerencia los incidentes térmicos que no sean atendidos. | 5 | Sprint 3 | Done |
+| 45 | US37 | Registro Formal de Merma Justificada | Registrar una merma con causa raíz y contabilizar el costo del descarte. | 3 | Sprint 3 | Done |
+| 46 | US10 | Configuración de Perfil y Almacén | Configurar el perfil y las sedes de almacenamiento para organizar las cámaras de frío. | 3 | Sprint 4 | Done |
+| 47 | US38 | Dashboard Ejecutivo de Mermas Evitadas | Consultar indicadores de ahorro, ROI y rendimiento por sede de almacenamiento. | 5 | Sprint 3 | Done |
+| 48 | US39 | Resumen Simplificado de Ganancia Ahorrada para Bodegas | Mostrar el ahorro económico mensual de los comerciantes minoristas. | 3 | Sprint 3 | Done |
+| 49 | US40 | Exportación de Data Histórica en Excel/CSV | Exportar registros históricos de lotes y lecturas térmicas en Excel o CSV. | 3 | Sprint 4 | Done |
+| 50 | TS09 | Endpoints para Dashboards Analíticos y KPIs de Merma | Exponer métricas analíticas agregadas de merma y eficiencia FEFO, con filtros y caché. | 5 | Sprint 3 | Done |
 
 ### Consolidado del Product Backlog por Sprint
 
