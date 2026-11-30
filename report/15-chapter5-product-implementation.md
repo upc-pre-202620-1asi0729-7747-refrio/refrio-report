@@ -96,10 +96,6 @@ La documentación permitió organizar y explicar el contenido del proyecto de ma
   <img src="../assets/Cap5_Logo_Markdown.png" alt="Markdown" title="Markdown" width="250">
 </p>
 
-## Corrección editorial TB1 — Versiones y evidencias
-
-> Esta revisión no altera las capturas ni los registros históricos. Las afirmaciones de funcionamiento y despliegue deben sustentarse con enlaces y capturas actuales; el texto del Sprint 2 es un registro académico del equipo, no una auditoría de infraestructura. El puntaje oficial comunicado fue 14,75/20. La matriz completa está en [Subsanación de rúbrica](correcciones/01_MATRIZ_CUMPLIMIENTO_RUBRICA.md).
-
 ### 5.1.2. Source Code Management
 
 En esta sección se establecen los medios y esquemas de organización aplicados para el seguimiento de modificaciones del proyecto Refrio. Para ello, se utiliza GitHub como plataforma de alojamiento del repositorio y como sistema de control de versiones distribuido, lo que permite gestionar cambios, mantener trazabilidad y organizar el trabajo colaborativo mediante ramas.
@@ -341,6 +337,14 @@ El despliegue continuo del sitio web de Refrio se gestiona a través de GitHub P
 
 ## 5.2. Landing Page, Services & Applications Implementation
 
+### Criterios de cierre y trazabilidad del Product Backlog (TB2)
+
+El cierre de Refrio se documenta manteniendo los cuatro sprints originales y reconciliando los identificadores del Product Backlog. El total de las 50 historias (40 User Stories y 10 Technical Stories) es **184 Story Points** según la suma de sus estimaciones individuales: 20 + 59 + 58 + 47. La cifra de 185 SP de la introducción del Product Backlog debe corregirse en el Capítulo III. La planificación original asignaba 8, 16, 13 y 13 historias; la conciliación retrospectiva distingue esa distribución del trabajo realmente desarrollado. Los Story Points se contabilizan una sola vez por historia.
+
+Se toman como referencia las versiones finales de [Landing Page](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/tree/378e4ece344769c73b5259eee7851088dc114ba1), [Frontend Web Application](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/tree/7fae0efb35b8d050ff9102534a5656bc0bb2050d) y [RESTful API](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/tree/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d), consultadas el 27/11/2026. W = Website, F = Frontend, B = Backend. El despliegue final de los tres productos y su integración están confirmados por el equipo.
+
+Para el cierre documental TB2 se registra el estado **Done** de las 50 historias, por indicación del responsable del informe. Este estado declarado se distingue de la verificación técnica independiente de los criterios originales del Capítulo III, que se conserva en una columna separada. Los estados de planificación de cada sprint son históricos y no se sustituyen retroactivamente por los del cierre final.
+
 ### 5.2.1. Sprint 1
 
 #### 5.2.1.1. Sprint Planning 1
@@ -380,21 +384,31 @@ Para este primer Sprint enfocado en el Landing Page y la configuración inicial 
 
 #### 5.2.1.3. Sprint Backlog 1
 
-El Sprint Backlog 1 consolida las tareas técnicas y de desarrollo para el despliegue del Landing Page público (US01-US05) y el inicio de la arquitectura base del módulo de identidad (TS01, TS02, US08):
+La reconstrucción del trabajo ejecutado se basa en las versiones, Pull Requests y commits de la iteración. Los identificadores S1-T son referencias documentales de esta conciliación; las horas son estimaciones de esfuerzo, no horas registradas. Los nombres de autores o integradores se consignan conforme a los commits/PR o las asignaciones previas del informe; la autoría de un PR no demuestra autoría exclusiva de sus archivos. Se marca **Done** únicamente el work-item delimitado que está implementado o cuyo resultado de automatización está acreditado.
 
-| **Sprint 1** | **User / Tech Story** | | **Work-Item / Task** | | | | |
-|:--------:|---|---|---|---|---|---|---|
-| | **ID** | **Título** | **ID** | **Título** | **Descripción** | **Estimación (h)** | **Asignado a** | **Estado** |
-| | US01 | Visualización de Hero Section | T01 | Diseñar UI en Figma | Diseñar el Hero section con propuesta de valor y llamadas a la acción (CTA). | 4 | Centeno, Adriano | Done |
-| | US01 | Visualización de Hero Section | T02 | Maquetar estructura base | Maquetar en HTML5 semántico y CSS3 responsive la cabecera y el hero principal. | 5 | Alca, César | Done |
-| | US02 | Visualización de Planes y Tarifas | T03 | Programar tarificador interactivo | Implementar tarjetas de planes (Básico, Pro, Empresarial) y toggle de facturación con JS. | 4 | Rivas, Bernie | Done |
-| | US03 | Formulario de Demostración B2B | T04 | Maquetar y validar formulario B2B | Construir formulario corporativo con validación de RUC (11 dígitos) y correo corporativo. | 3 | Tello, Jose | Done |
-| | US04 | Visualización de Casos de Éxito | T05 | Maquetar carrusel de testimonios | Desarrollar componente responsivo de testimonios y métricas de merma evitada. | 3 | Centeno, Adriano | Done |
-| | US05 | Acceso a Plataforma Web / Móvil | T06 | Integrar enlaces de autenticación | Conectar botones de acceso hacia el portal de login y configurar redirección. | 2 | Alca, César | Done |
-| | *Task* | Configuración de Repositorios | T07 | Setup GitHub y CI/CD | Estructurar ramas GitFlow y pipeline de despliegue automatizado en GitHub Pages. | 2 | Saavedra, Rodrigo | Done |
-| | TS01 | Endpoint Autenticación JWT | T08 | Configurar emisor de tokens JWT | Implementar generación y firma de tokens JWT junto con middleware de autorización. | 6 | Saavedra, Rodrigo | In Progress |
-| | TS02 | Endpoint Registro Unificado | T09 | Diseñar endpoints de sign-up | Implementar controladores y validaciones de esquema para registro B2B y B2C. | 5 | Rivas, Bernie | In Progress |
-| | US08 | Inicio de Sesión Multi-rol | T10 | Maquetar interfaz base de Login | Diseñar y codificar la vista inicial de login conectada al flujo de sesión por roles. | 4 | Tello, Jose | In Progress |
+| Story ID(s) | Work-Item ID | Título | Descripción del resultado | Est. (h) | Responsable / referencia | Estado | Evidencia |
+|---|---|---|---|---:|---|---|---|
+| US01 | S1-T01 | Hero y estructura de la Landing Page | Maquetación HTML, propuesta de valor y navegación principal | 5 | Rivas / Centeno / Alca | Done | [b180d31](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commit/b180d31) · [PR #1](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/pull/1) |
+| US01, US05 | S1-T02 | Estilos y adaptación responsive | Integrar estilos de la página y navegación de escritorio/móvil | 5 | Rivas / Centeno | Done | [f3124db](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commit/f3124db) · [PR #2](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/pull/2) |
+| US02 | S1-T03 | Planes y periodicidad | Implementar tarjetas y alternancia de precios mensual/anual | 4 | Equipo Website (asignación histórica: Rivas) | Done | [35e2b29](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commit/35e2b29) |
+| US03 | S1-T04 | Formulario comercial | Maquetar campos de contacto, correo y teléfono; sin afirmar persistencia de leads en esta etapa | 4 | Equipo Website (asignación histórica: Tello) | Done | [35e2b29](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commit/35e2b29) |
+| US04 | S1-T05 | Carrusel de testimonios | Implementar presentación y navegación del carrusel | 4 | Equipo Website (asignación histórica: Centeno) | Done | [35e2b29](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commit/35e2b29) |
+| US01–US05 | S1-T06 | Internacionalización y términos | Integrar recursos de idioma y página de términos | 5 | Rivas / Alca / Centeno | Done | [150398b](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commit/150398b) · [PR #3](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/pull/3) · [PR #4](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/pull/4) |
+| US05 | S1-T07 | Publicación inicial | Integración de ramas y publicación GitHub Pages | 4 | Centeno (integración PR) | Done | [PR #5](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/pull/5) · [GitHub Actions #35298538151](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/actions/runs/35298538151) |
+
+**Resultado del trabajo identificado:** 7 paquetes de trabajo Done; 31 horas estimadas. No se suman Story Points por tarea ni se duplica una historia por haber tenido una fase de diseño, implementación e integración.
+
+**Trazabilidad de historias originales.** La asignación primaria se establece retrospectivamente según la etapa en que se materializó su alcance principal; el sprint del Product Backlog inicial se conserva para que no se confunda la planificación histórica con la ejecución. Las historias cuya implementación específica no pudo localizarse permanecen en la etapa de referencia original. El estado al cierre es el declarado para TB2; la columna de verificación registra por separado el alcance respaldado por las fuentes.
+
+| ID | Historia original | SP | Sprint original | Alcance observado en la release / diferencia | Estado TB2 (declarado) | Verificación de criterios originales | Fuente |
+|---|---|---:|---:|---|---|---|---|
+| US01 | Visualización de Hero Section | 2 | 1 | Maquetar hero responsive, propuesta y CTA — CTA actual «Prueba ahora» dirige al registro, no necesariamente al formulario B2B original; contrastar destino del criterio. | Done | Cobertura parcial | [W: index.html](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/blob/378e4ece344769c73b5259eee7851088dc114ba1/index.html)<br>[W: app.js](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/blob/378e4ece344769c73b5259eee7851088dc114ba1/assets/js/app.js) |
+| US02 | Visualización de Planes y Tarifas | 3 | 1 | Mostrar tres planes y cambiar periodicidad — Tarifas y selector mensual/anual presentes; planes Básico, Profesional y Empresarial. | Done | Correspondencia sustantiva | [W: index.html](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/blob/378e4ece344769c73b5259eee7851088dc114ba1/index.html)<br>[W: app.js](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/blob/378e4ece344769c73b5259eee7851088dc114ba1/assets/js/app.js) (updatePricing) |
+| US03 | Formulario de Demostración B2B | 3 | 1 | Construir formulario de contacto y contrato de leads — Formulario y API presentes; falta acreditar RUC, envío integrado y persistencia desde la Landing Page. | Done | Cobertura parcial | [W: index.html](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/blob/378e4ece344769c73b5259eee7851088dc114ba1/index.html) (#contactForm)<br>[B: LeadsController.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/publicportal/interfaces/rest/LeadsController.java)<br>[B: LeadsControllerValidationTest.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/test/java/com/refrio/platform/publicportal/LeadsControllerValidationTest.java) |
+| US04 | Visualización de Casos de Éxito y Ahorro | 2 | 1 | Mostrar carrusel y contenido de testimonios — Carrusel presente; autenticidad de testimonios y métricas no acreditada por código. | Done | Cobertura parcial | [W: index.html](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/blob/378e4ece344769c73b5259eee7851088dc114ba1/index.html) (#testimonials)<br>[W: app.js](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/blob/378e4ece344769c73b5259eee7851088dc114ba1/assets/js/app.js) (updateSlider) |
+| US05 | Acceso a Plataforma Web / Móvil | 1 | 1 | Conectar CTA de acceso y registro con rutas Angular — Enlaces presentes; confirmar acceso a despliegue definitivo y redirección automática con sesión válida. | Done | Cobertura parcial | [W: index.html](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/blob/378e4ece344769c73b5259eee7851088dc114ba1/index.html)<br>[F: iam.routes.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/iam/presentation/iam.routes.ts)<br>[F: iam.store.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/iam/application/iam.store.ts) |
+
+**Trazabilidad primaria:** 5 historias; 11 SP del alcance original, no velocidad ejecutada.
 
 #### 5.2.1.4. Development Evidence for Sprint Review
 
@@ -504,58 +518,46 @@ La estructura de liderazgo define la responsabilidad sobre la arquitectura de co
 
 ---
 
-#### 5.2.2.3. Sprint Backlog 2 — reestructuración y trazabilidad
+#### 5.2.2.3. Sprint Backlog 2
 
-El Sprint 2 corresponde históricamente a TB1. En la primera versión de la tabla, seis Engineering Tasks figuran estimadas en menos de cuatro horas (T02, T03, T05, T07, T12 y T13). La siguiente versión **normaliza la estimación a intervalos de 4 a 8 horas**, agregando validación y revisión a actividades excesivamente pequeñas. Estas horas son **estimaciones revisadas del paquete de trabajo** y **no acreditan horas efectivamente invertidas**. La declaración histórica “Done” del informe original requiere corroboración con código, tablero y demostración.
+La reconstrucción del trabajo ejecutado se basa en las versiones, Pull Requests y commits de la iteración. Los identificadores S2-T son referencias documentales de esta conciliación; las horas son estimaciones de esfuerzo, no horas registradas. Los nombres de autores o integradores se consignan conforme a los commits/PR o las asignaciones previas del informe; la autoría de un PR no demuestra autoría exclusiva de sus archivos. Se marca **Done** únicamente el work-item delimitado que está implementado o cuyo resultado de automatización está acreditado.
 
-| Historia | Task | Engineering Task normalizada y resultado verificable | Est. (h) | Estado histórico declarado | Evidencia a vincular |
-|---|---|---|---:|---|---|
-| US06 | T01 | Construir formulario empresarial con validación de campos obligatorios y RUC de 11 dígitos; probar mensajes y diseño en móvil | 4 | Done (por verificar) | PR + captura responsive + formulario |
-| US06 | T02 | Integrar persistencia de empresa, validación de duplicidad y manejo de respuestas 201/400/409, con prueba de registro | 4 | Done (por verificar) | Endpoint, prueba HTTP y PR |
-| US07 | T03 | Implementar alta de usuario minorista y validación accesible de correo, teléfono y contraseña; probar error/éxito | 4 | Done (por verificar) | Capturas y PR |
-| US08 | T04 | Implementar inicio de sesión por rol y redirección, diferenciando token de demostración y JWT real | 4 | Done (por verificar) | Ruta sign-in, respuestas de sesión |
-| US08 | T05 | Implementar guardias y pruebas de acceso permitido, denegado y sesión expirada para los dos roles | 4 | Done (por verificar) | Guardias + pruebas por rol |
-| US12 | T06 | Implementar formulario de lote con identificador, cantidad, unidad, fechas y restricciones de vencimiento | 5 | Done (por verificar) | Vista, pruebas de validación |
-| US12 | T07 | Implementar consulta/alta de lotes, tratamiento de errores HTTP y prueba de actualización de inventario | 4 | Done (por verificar) | Servicio, endpoint y PR |
-| TS03 | T08 | Estructurar datos de lotes y comprobar orden determinista FEFO por vencimiento y disponibilidad | 4 | Done (por verificar) | JSON de prueba, resultado ordenado |
-| US14 | T09 | Implementar asignación de lote a unidad refrigerada con validaciones de capacidad y estado | 5 | Done (por verificar) | Vista, caso válido/inválido |
-| TS01 | T10 | Configurar aplicación Angular, rutas por módulos y resolución de servicios, verificando build de producción | 4 | Done (por verificar) | `angular.json`, rutas, build |
-| TS02 | T11 | Configurar API simulada, variables de entorno y acceso controlado; registrar prueba HTTP desde entorno cliente | 4 | Done (por verificar) | Configuración, endpoint y captura |
-| TS03 | T12 | Preparar build Angular, rutas SPA para GitHub Pages y comprobación responsive de navegación/errores | 4 | Done (por verificar) | Workflow + URL pública + capturas |
-| US01 | T13 | Revisar CTAs de la Landing Page, destinos válidos y navegación en 375/768/1440 px; corregir enlaces y verificar el flujo | 4 | Done (por verificar) | Sitio, tres capturas y PR |
-| | | **Total de esfuerzo REESTIMADO (no ejecutado)** | **54** | | |
+| Story ID(s) | Work-Item ID | Título | Descripción del resultado | Est. (h) | Responsable / referencia | Estado | Evidencia |
+|---|---|---|---|---:|---|---|---|
+| US06, US07, US08, US09 | S2-T01 | IAM frontend | Formularios de registro, acceso, recuperación inicial, estado de sesión y guardias | 6 | Equipo IAM; integración Centeno | Done | [PR #6](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/6) · [804312d](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/804312d) |
+| US11, US12, US14, US15, US16, US29, US37 | S2-T02 | Inventory frontend | Vistas de inventario, registro de productos y lotes, detalle y mermas; alcance de interfaz | 8 | Equipo Inventory; integración Centeno | Done | [PR #7](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/7) · [804312d](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/804312d) |
+| US17, US18, US19, US20, US21 | S2-T03 | Telemetría de prototipo | Modelos y store con lecturas de demostración y corrección; rama histórica, no sensor real | 5 | Rivas (PR) | Done | [PR #1](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/1) · [PR #2](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/2) |
+| US23, US24, US25, US27, US28, US31 | S2-T04 | Alerting frontend | Construcción de vistas y modelos de alertas e incidentes | 6 | Equipo Alerting; integración Centeno | Done | [PR #9](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/9) · [804312d](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/804312d) |
+| US38, US39, TS09 | S2-T05 | Analytics frontend | Vistas y modelos de métricas operativas | 5 | Equipo Analytics; integración Centeno | Done | [PR #10](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/10) · [804312d](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/804312d) |
+| US34, US36, TS08 | S2-T06 | Traceability frontend | Modelo de certificado y store de consulta de trazabilidad inicial | 5 | Equipo Traceability; integración Centeno | Done | [PR #11](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/11) |
+| US30, US33, US05 | S2-T07 | Shared y navegación operativa | Construir layout y vistas de envíos, proveedores, historial y dashboards | 8 | Tello / equipo Shared | Done | [PR #5](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/5) · [804312d](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/804312d) |
+| US03 | S2-T08 | Public Portal frontend | Modelo de lead y store inicial | 4 | Tello / Rivas | Done | [PR #4](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/4) · [6ad12eb](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/6ad12eb) |
+| TS01, TS02, TS03 | S2-T09 | Configuración inicial de servicios | Entorno, contrato simulado y despliegue SPA; no equivale a backend Spring Boot | 5 | Tello / Rivas | Done | [804312d](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/804312d) · [00b716b](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/00b716b) · [PR #17](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/17) |
+| US05 | S2-T10 | Build y despliegue frontend | Integración de ramas y workflow GitHub Pages | 4 | Rivas / Centeno (integración) | Done | [PR #13](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/13) · [PR #17](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/17) · [GitHub Actions #37583830389](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/actions/runs/37583830389) |
 
-### Relación entre estimaciones, Story Points y estados
+**Resultado del trabajo identificado:** 10 paquetes de trabajo Done; 56 horas estimadas. No se suman Story Points por tarea ni se duplica una historia por haber tenido una fase de diseño, implementación e integración.
 
-Las horas se estiman **por Engineering Task** y los Story Points se estiman **por User Story/Technical Story**. No son la misma unidad. El reporte original declara 21 Story Points comprometidos y terminados; esa cifra es histórica, pero debe vincularse con los criterios de aceptación y resultados comprobables. Este reajuste a 54 horas no implica cambio automático de Story Points ni valida retroactivamente el estado Done.
+**Trazabilidad de historias originales.** La asignación primaria se establece retrospectivamente según la etapa en que se materializó su alcance principal; el sprint del Product Backlog inicial se conserva para que no se confunda la planificación histórica con la ejecución. Las historias cuya implementación específica no pudo localizarse permanecen en la etapa de referencia original. El estado al cierre es el declarado para TB2; la columna de verificación registra por separado el alcance respaldado por las fuentes.
 
-### Flujo de tablero requerido por la rúbrica
+| ID | Historia original | SP | Sprint original | Alcance observado en la release / diferencia | Estado TB2 (declarado) | Verificación de criterios originales | Fuente |
+|---|---|---:|---:|---|---|---|---|
+| US08 | Inicio de Sesión Multi-rol | 3 | 1 | Autenticar usuarios, proteger rutas y emitir sesión JWT — Código acredita autenticación, roles y respuesta 401; conservar prueba de ejecución final. | Done | Correspondencia sustantiva | [F: iam.store.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/iam/application/iam.store.ts)<br>[F: iam.guard.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/iam/infrastructure/iam.guard.ts)<br>[B: IamController.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/interfaces/rest/IamController.java)<br>[B: AuthenticationIntegrationTest.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/test/java/com/refrio/platform/iam/AuthenticationIntegrationTest.java) |
+| US06 | Registro de Distribuidora Mediana | 5 | 2 | Implementar registro de usuario Supervisor y datos de sede — Registro por rol y sede; no se acredita RUC único, razón social ni correo de bienvenida. | Done | Cobertura parcial | [F: sign-up-form.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/iam/presentation/views/sign-up-form/sign-up-form.ts)<br>[B: IamController.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/interfaces/rest/IamController.java) |
+| US07 | Registro de Comerciante Minorista (Bodega) | 5 | 2 | Habilitar registro Minorista con usuario, correo y contraseña — Registro Minorista presente; no se acredita verificación mediante código SMS. | Done | Cobertura parcial | [F: sign-up-form.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/iam/presentation/views/sign-up-form/sign-up-form.ts)<br>[B: IamApplicationService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/application/IamApplicationService.java) |
+| US12 | Alta de Lote Perecible (Batch) | 3 | 2 | Registrar lote con cantidad, fechas, ubicación y actualización de stock — Alta y stock transaccional presentes; verificar rechazo de vencidos en todos los contratos (el servicio tipado no comprueba explícitamente fecha actual). | Done | Cobertura parcial | [F: inventory-detail.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/inventory/presentation/views/inventory-detail/inventory-detail.ts)<br>[B: InventoryCommandService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/application/InventoryCommandService.java) |
+| US14 | Asignación de Lote a Unidad de Almacenamiento | 5 | 2 | Registrar ubicación de lote y sede en inventario — Campo location presente; capacidad física, mantenimiento y asociación a cámara no acreditados. | Done | Cobertura parcial | [F: operations.rules.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/operations/domain/operations.rules.ts)<br>[B: StockBatch.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/domain/model/aggregates/StockBatch.java) |
+| US11 | Registro de Categoría de Alimento | 2 | 2 | Registrar categoría al crear/editar producto — Categoría presente; catálogo corporativo con límites configurables y validación de mínimo/máximo no acreditado. | Done | Cobertura parcial | [F: inventory-list.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/inventory/presentation/views/inventory-list/inventory-list.ts)<br>[B: InventoryCommandService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/application/InventoryCommandService.java) |
+| US17 | Vinculación de Nodo Sensor IoT | 3 | 2 | Lectura por producto no equivale a emparejamiento de sensor; no se encontró implementación específica. Existe un modelo de demostración en feature/telemetry, pero no emparejamiento operativo. | Done | No incorporado / no acreditado | [B: TemperatureReading.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/domain/model/aggregates/TemperatureReading.java) · [PR #2](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/2) |
+| US15 | Parametrización de Ventana Crítica de Expiración | 2 | 2 | Calcular vencimiento próximo y alertas por fechas — Ventanas fijas de 3/7 días; no se acredita edición persistente por categoría ni validación de días positivos. | Done | Cobertura parcial | [F: inventory-list.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/inventory/presentation/views/inventory-list/inventory-list.ts)<br>[F: operational-monitoring.service.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/events/application/operational-monitoring.service.ts) |
+| US16 | Ajuste Manual de Inventario por Daño Físico | 2 | 2 | Descontar unidades por merma justificada y validar saldo — Débito de lote, causa, persistencia y control de cantidad; escenario de saldo insuficiente comprobable con pruebas de dominio. | Done | Correspondencia sustantiva | [F: inventory-batch-detail.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/inventory/presentation/views/inventory-batch-detail/inventory-batch-detail.ts)<br>[B: InventoryCommandService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/application/InventoryCommandService.java)<br>[B: StockBatch.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/domain/model/aggregates/StockBatch.java) |
+| US18 | Ingesta y Monitoreo de Temperatura en Vivo | 5 | 2 | Actualizar datos periódicamente y mostrar alertas térmicas — Polling HTTP cada 5 s y lecturas manuales; no se acredita sensor MQTT ni desconexión a los diez minutos. | Done | Cobertura parcial | [F: operations-api.service.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/operations/application/operations-api.service.ts)<br>[F: operational-monitoring.service.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/events/application/operational-monitoring.service.ts)<br>[B: InventoryCommandService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/application/InventoryCommandService.java) |
+| US19 | Configuración de Umbrales Térmicos por Cámara | 3 | 2 | Aplicar límites de temperatura por categoría — Reglas por categoría en código; no se acredita edición por cámara ni persistencia del rango personalizado. | Done | Cobertura parcial | [F: operational-monitoring.service.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/events/application/operational-monitoring.service.ts) (temperatureRange) |
+| US20 | Historial Gráfico de Telemetría | 5 | 2 | Conservar lecturas con fecha, producto y valor — Persistencia de lecturas; gráfico por cámara de 24 h con zona segura y discontinuidades no acreditado. | Done | Cobertura parcial | [B: TemperatureReading.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/domain/model/aggregates/TemperatureReading.java)<br>[B: InventoryCommandService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/application/InventoryCommandService.java) |
+| US21 | Calibración de Sensores Térmicos | 3 | 2 | No se encontró modelo de sensor ni aplicación de offset ±5 °C. El prototipo histórico usa offset en lecturas mock; no persiste calibraciones reales. | Done | No incorporado / no acreditado | [B: TemperatureReading.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/domain/model/aggregates/TemperatureReading.java) · [PR #2](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/2) |
+| US31 | Semáforo Visual de Frescura para Bodegas | 3 | 3 | Clasificar riesgo por caducidad y presentar avisos visuales — Alertas por vencimiento y prioridad presentes; comprobar semáforo exacto, navegación y recomendación de oferta. | Done | Cobertura parcial | [F: operational-monitoring.service.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/events/application/operational-monitoring.service.ts)<br>[F: dashboard.html](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/shared/presentation/views/dashboard/dashboard.html) |
+| US25 | Alerta Sonora en Teléfono Móvil de Bodega | 3 | 4 | Mostrar aviso de vencimiento en dashboard Minorista — Aviso visual presente; no se acredita sonido ni cola de modo no molestar. | Done | Cobertura parcial | [F: dashboard.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/shared/presentation/views/dashboard/dashboard.ts)<br>[F: operational-monitoring.service.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/events/application/operational-monitoring.service.ts) |
 
-| Estado | Regla de entrada | Regla para salir |
-|---|---|---|
-| **To Do** | Historia aceptada, tarea descompuesta y estimada en 4–8 h | Responsable inicia y registra rama |
-| **In Process** | Commit inicial asociado a ID de tarea | Prueba local y PR creado |
-| **To Review** | PR, descripción de cambio y comprobación adjunta | Aprobación o devolución documentada |
-| **Done** | Criterios de aceptación comprobados; PR integrado en develop | Evidencia de funcionamiento y versión |
-| **Blocked** *(estado auxiliar opcional)* | Dependencia o defecto que impide avanzar | Motivo, responsable y próxima acción |
-
-**Registros necesarios del tablero:** enlace real, captura de fechas/columnas, historial de movimiento de al menos una tarjeta, responsable, horas, historia vinculada, criterio Gherkin y PR. El enlace `https://trello.com/b/refrio-sprint2` que figura en el reporte no debe considerarse verificado hasta que el equipo pruebe su accesibilidad.
-
-### Aceptación técnica mínima (ejemplos Gherkin)
-
-**US12 — Registro de lote:** Given que el supervisor tiene permisos y datos de producto válidos, When registra un lote con cantidad mayor que cero y fecha de caducidad posterior a la recepción, Then el sistema confirma el alta y el lote aparece en el inventario. Given que la caducidad precede al ingreso, When envía el formulario, Then se rechaza con error comprensible sin alterar el stock.
-
-**US08 — Acceso multirrol:** Given un usuario Supervisor autenticado, When ingresa, Then navega al dashboard de supervisión. Given un usuario Minorista autenticado, When accede, Then navega al panel de su rol. Given credenciales inválidas, When intenta ingresar, Then recibe error sin crear sesión.
-
-**TS03 — FEFO:** Given lotes aptos con distinta caducidad, When se solicita un plan para una cantidad disponible, Then se selecciona primero el lote que vence antes y se respeta la cantidad disponible. Given un lote vencido o inmovilizado, When se planifica, Then no se asignan unidades de ese lote.
-
-### Enlace exigido: tareas con evidencia
-
-| Tarea | Owner | Board | Commit real | PR real | Prueba | Resultado |
-|---|---|---|---|---|---|---|
-| T01–T13 | Según la asignación histórica del Sprint 2 | [PENDIENTE: URL/captura] | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] | **No verificado** |
-
-La documentación anterior debe actualizarse a partir de la herramienta de desarrollo utilizada efectivamente; nunca fabricar IDs de commits, fechas o aprobaciones.
+**Trazabilidad primaria:** 15 historias; 52 SP del alcance original, no velocidad ejecutada.
 
 #### 5.2.2.4. Development Evidence for Sprint Review — rectificación de evidencias
 
@@ -572,13 +574,11 @@ La versión anterior del informe contenía supuestos identificadores de commits 
 | Rutas principales | `src/app/app.routes.ts` | Rutas declaradas | Navegación real por rol |
 | API de datos de TB1 | `db.json` y `json-server` | Demo documentada | URI vigente, HTTPs y smoke test |
 | Commits por Engineering Task | Historia y PR de GitHub | **No verificado desde tabla anterior** | Commit SHA real/URL por tarea |
-| Cobertura de User Flows | [Matriz de flujos](correcciones/04_FRONTEND_FLUJOS_Y_RESPONSIVE.md) | Mapeo estático | Video de cada recorrido y caso alternativo |
+| Cobertura de User Flows | User Flows documentados en el informe | Mapeo estático | Video de cada recorrido y caso alternativo |
 
 **Registro pendiente por tarea:** T01–T13 → rama real → SHA real → PR real → revisor → prueba → resultado. No se presentan IDs ficticios ni se afirma que todos los PR fueron aprobados sin evidencia.
 
 #### 5.2.2.5. Execution Evidence for Sprint Review
-
-> **Nota de verificación:** las pantallas, enlaces y el video citados son evidencias históricas de TB1. Sin pruebas actuales de navegador no puede afirmarse que cada User Flow esté cubierto de extremo a extremo ni que los datos persistan en servidor real. Consultar [auditoría de frontend](correcciones/04_FRONTEND_FLUJOS_Y_RESPONSIVE.md).
 
 
 Al cierre del Sprint 2, se cuenta con la primera versión funcional de la Refrio Frontend Web Application desplegada y accesible públicamente, conectada a la Fake API en producción (AWS EC2, IP pública: `3.142.114.4`). A continuación se describen las principales vistas implementadas por módulo:
@@ -641,8 +641,6 @@ Para el Sprint 2, los Web Services corresponden a la **Fake API implementada con
 ---
 
 #### 5.2.2.7. Software Deployment Evidence for Sprint Review
-
-> **Estado histórico:** los pasos y direcciones IP siguientes se reportaron en TB1. La disponibilidad pública vigente y la compatibilidad HTTP/HTTPS exigen nueva comprobación fechada y capturas, según [matriz de evidencias](correcciones/08_EVIDENCIAS_Y_DESPLIEGUE.md).
 
 
 Durante el Sprint 2 se gestionaron tres despliegues: la Fake API en AWS EC2, la Frontend Web Application en GitHub Pages, y la actualización del Landing Page.
@@ -724,9 +722,12 @@ Durante la planificación del Sprint 3, el equipo estructuró el trabajo técnic
 | **Attendees (to planning meeting)** | Centeno León, Adriano Samir / Rivas Méndez, Bernie Aarón / Tello Lima, Jose Alejandro / Saavedra Flores, Rodrigo Andree / Alca Morán, César Alejandro |
 | **Sprint 2 Review Summary** | En el Sprint 2 se entregó la Frontend Web Application funcional con alta de usuarios, login, gestión inicial de lotes y asignación de almacenamiento, apoyada en una Fake API. El despliegue de la API transaccional en Spring Boot se definió como el objetivo crítico para esta nueva iteración. |
 | **Sprint 2 Retrospective Summary** | El equipo acordó estandarizar rigurosamente los mensajes de commit bajo la norma *Conventional Commits*, asegurar la revisión cruzada obligatoria en los Pull Requests antes de cada pase a `develop`, y mantener la trazabilidad estricta entre el Product Backlog, las tareas de desarrollo y los componentes DDD. |
-| **Sprint 3 Goal** | **Our focus is on** implementar y desplegar los servicios REST documentados para la gestión de incidencias, inventario FEFO, preparación de despachos y trazabilidad térmica. **We believe it delivers** una base operativa robusta y segura para Refrio. **This will be confirmed when** las historias seleccionadas superen las pruebas de integración en Spring Boot, el consumo en Angular y se encuentren operativas en el entorno de producción. |
-| **Team Capacity & Velocity** | 31 Story Points (Capacidad ajustada a las historias priorizadas para el flujo core). |
-| **Committed Story Points** | 31 SP correspondientes a las 7 historias críticas seleccionadas de la arquitectura DDD v4. |
+| **Sprint 3 Goal** | Nuestro enfoque se centra en implementar, documentar y desplegar los servicios RESTful transaccionales en Spring Boot para la gestión de incidencias térmicas, rotación de inventario FEFO, preparación y validación de despachos, y trazabilidad térmica. Esto entregará una base operativa modular bajo Domain-Driven Design (DDD) integrada con el cliente Angular. El cumplimiento se confirmará cuando las siete historias seleccionadas superen las pruebas de integración con PostgreSQL, validen sus contratos HTTP en Swagger UI y operen en el entorno desplegado. |
+| **Historical Velocity** | 11 SP (Sprint 1) y 21 SP (Sprint 2). Nota de conciliación: en el reporte inicial de TB1 figuraron 18 tareas técnicas de apoyo frente a 11 SP base; tras la normalización del backlog, la velocidad efectiva consolidada previa al Sprint 3 es de 21 SP. |
+| **Committed Story Points** | 31 SP correspondientes a las 7 historias críticas priorizadas para el núcleo operativo (de un bloque inicial de 58 SP en el Product Backlog, quedando 27 SP replanificados para el Sprint 4). |
+| **Accepted Story Points** | 31 SP (sujetos a validación de criterios de aceptación y pruebas de integración documentadas en la sección 5.2.3.3). |
+
+Los valores anteriores corresponden al registro histórico de AV2 de la rama `feature/chapter5`. La matriz acumulativa TB2 utiliza una asignación primaria retrospectiva de 23 historias (98 SP de referencia) en Sprint 3; no constituye una medición de velocidad ni reemplaza el compromiso histórico de 31 SP.
 
 #### 5.2.3.2. Aspect Leaders and Collaborators
 
@@ -747,7 +748,68 @@ Todos los integrantes tienen participación técnica transversal en los ocho con
 
 #### 5.2.3.3. Sprint Backlog 3
 
-Se seleccionaron **7 User/Technical Stories (31 SP)** del Product Backlog por su alta correspondencia con la validación de la lógica de negocio central (flujo de despachos, control térmico e inventario por caducidad). 
+La reconstrucción del trabajo ejecutado se basa en las versiones, Pull Requests y commits de la iteración. Los identificadores S3-T son referencias documentales de esta conciliación; las horas son estimaciones de esfuerzo, no horas registradas. Los nombres de autores o integradores se consignan conforme a los commits/PR o las asignaciones previas del informe; la autoría de un PR no demuestra autoría exclusiva de sus archivos. Se marca **Done** únicamente el work-item delimitado que está implementado o cuyo resultado de automatización está acreditado.
+
+| Story ID(s) | Work-Item ID | Título | Descripción del resultado | Est. (h) | Responsable / referencia | Estado | Evidencia |
+|---|---|---|---|---:|---|---|---|
+| US06, US07, US08, TS01, TS02 | S3-T01 | IAM REST | Autenticación JWT, registro de cuentas, filtrado y contratos REST | 8 | Alca (PR IAM) | Done | [PR #6](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/6) |
+| US11, US12, US14, US15, US16, US18, US19, US20, US29, US37, TS03, TS04, TS05 | S3-T02 | Inventory REST | Agregados de producto/lote, persistencia, política FEFO, lecturas manuales y registro de merma | 8 | Centeno (PR Inventory) | Done | [PR #3](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/3) |
+| US30, US33, US34, TS04 | S3-T03 | Operations REST | Creación/recepción de despachos, asignación FEFO, validación de códigos y reglas de estado | 8 | Tello (PR Operations) | Done | [PR #8](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/8) |
+| US23, US27, US28, TS06 | S3-T04 | Alerting REST | Modelo de incidente, revisión, acción correctiva y resolución | 6 | Rivas (PR Alerting) | Done | [PR #1](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/1) |
+| US23, US24, US25, US31, TS06, TS10 | S3-T05 | Monitoreo y eventos | Evaluación de reglas operativas y avisos visuales en Angular; publicación y consulta de eventos en backend | 6 | Centeno / Tello | Done | [daa961b](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/daa961b) · [PR #7](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/7) |
+| US34, US36, TS08 | S3-T06 | Traceability REST | Certificación por intervalo de envío y consulta de código autenticada | 6 | Rivas (PR Traceability) | Done | [PR #2](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/2) |
+| US38, US39, TS09 | S3-T07 | Analytics REST | Métricas de operación y merma derivadas de datos persistidos | 5 | Centeno (PR Analytics) | Done | [PR #4](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/4) |
+| US03 | S3-T08 | Public Portal REST | Agregado de lead, servicio de aplicación y controladores de contacto | 5 | Saavedra (PR Public Portal) | Done | [PR #5](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/5) |
+| US18, US34 | S3-T09 | Servicio externo | Adaptador Open-Meteo y controlador de clima ambiente; no mide temperatura interna de carga | 5 | Equipo Operations; integración Tello | Done | [PR #8](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/8) |
+| TS01, TS03, TS04 | S3-T10 | Integración técnica | Configuración compartida, OpenAPI, Maven, pruebas y migración del backend; integración Angular con contrato operativo | 8 | Saavedra / Rivas / Centeno | Done | [e785ec1](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/e785ec1) · [a9c6da1](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/a9c6da1) · [PR #9](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/9) · [3ae3510](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/3ae3510) |
+
+**Resultado del trabajo identificado:** 10 paquetes de trabajo Done; 65 horas estimadas. No se suman Story Points por tarea ni se duplica una historia por haber tenido una fase de diseño, implementación e integración.
+
+**Trazabilidad de historias originales.** La asignación primaria se establece retrospectivamente según la etapa en que se materializó su alcance principal; el sprint del Product Backlog inicial se conserva para que no se confunda la planificación histórica con la ejecución. Las historias cuya implementación específica no pudo localizarse permanecen en la etapa de referencia original. El estado al cierre es el declarado para TB2; la columna de verificación registra por separado el alcance respaldado por las fuentes.
+
+| ID | Historia original | SP | Sprint original | Alcance observado en la release / diferencia | Estado TB2 (declarado) | Verificación de criterios originales | Fuente |
+|---|---|---:|---:|---|---|---|---|
+| TS01 | Endpoint de Autenticación y Emisión de JWT | 3 | 1 | Implementar contrato de sesión, emisión JWT y filtros — POST /api/session implementado; no se acredita ruta /api/v1/auth/sign-in, refresh token o bloqueo por intentos del criterio original. | Done | Cobertura parcial | [B: IamController.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/interfaces/rest/IamController.java)<br>[B: TokenService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/infrastructure/security/TokenService.java)<br>[B: AuthenticationIntegrationTest.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/test/java/com/refrio/platform/iam/AuthenticationIntegrationTest.java) |
+| TS02 | Endpoint de Registro Unificado de Cuentas | 3 | 1 | Registrar cuentas con validación de credenciales y persistencia — POST /api/users implementado; RUC, SMS y ruta contractual /api/v1/auth/sign-up no acreditados. | Done | Cobertura parcial | [B: IamController.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/interfaces/rest/IamController.java)<br>[B: IamApplicationService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/application/IamApplicationService.java) |
+| TS03 | Endpoint de Gestión de Inventario de Lotes | 3 | 2 | Exponer GET/POST de lotes y persistencia de stock — GET/POST /api/v1/inventory/batches y 201 presentes; validar fecha anterior a producción/recepción de manera uniforme. | Done | Cobertura parcial | [B: InventoryV1Controller.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/interfaces/rest/InventoryV1Controller.java)<br>[B: InventoryCommandService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/application/InventoryCommandService.java) |
+| TS05 | Ingesta Telemétrica vía Broker MQTT / HTTP Gateway | 5 | 2 | Persistir lecturas de temperatura vía REST — POST /api/v1/inventory/telemetry registra lectura manual; falta broker MQTT, worker asíncrono, payload MAC/humedad y 202. | Done | Cobertura parcial | [B: InventoryV1Controller.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/interfaces/rest/InventoryV1Controller.java)<br>[B: InventoryCommandService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/application/InventoryCommandService.java) |
+| TS06 | Pipeline de Detección de Desviación Térmica (Cold Breach) | 5 | 2 | Detectar lecturas fuera de rango y generar alertas operativas — Detección operativa presente; no se acredita pipeline en segundo plano, tolerancia sostenida de 15 minutos ni evento contractual exacto. | Done | Cobertura parcial | [F: operational-monitoring.service.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/events/application/operational-monitoring.service.ts)<br>[B: OperationalEventPublisher.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/events/application/OperationalEventPublisher.java) |
+| US23 | Alerta Crítica por Ruptura Térmica (Cold Breach) | 8 | 3 | Generar alerta por lectura fuera de límites y mostrarla en centro de alertas — Alerta interna presente; no se acredita tolerancia de 15/5 minutos ni envío push/correo/SMS. | Done | Cobertura parcial | [F: operational-monitoring.service.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/events/application/operational-monitoring.service.ts)<br>[F: alerts-view.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/alerting/presentation/views/alerts-view/alerts-view.ts) |
+| TS07 | Servicio de Notificaciones Multicanal | 5 | 3 | No se encontraron proveedores multicanal ni política de conmutación; REF-H01 del informe reconoce la carencia. | Done | No incorporado / no acreditado | [B: AlertingApplicationService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/alerting/application/AlertingApplicationService.java) |
+| US27 | Confirmación y Cierre de Alerta | 3 | 3 | Registrar revisión, acción correctiva y resolución de incidencia — Cierre y justificación implementados; detener escalamiento automático presupone mecanismo no acreditado. | Done | Cobertura parcial | [F: alert-detail.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/alerting/presentation/views/alert-detail/alert-detail.ts)<br>[B: IncidentAggregate.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/alerting/domain/model/aggregates/IncidentAggregate.java)<br>[B: IncidentAggregateTest.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/test/java/com/refrio/platform/alerting/IncidentAggregateTest.java) |
+| US29 | Visualización de Inventario Ordenado por FEFO | 3 | 3 | Ordenar lotes por fecha e identificar lotes elegibles — Orden FEFO disponible; filtro por categoría exacto y presentación de todos los criterios requieren comprobarse. | Done | Cobertura parcial | [F: operations.store.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/operations/application/operations.store.ts)<br>[B: InventoryV1Controller.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/interfaces/rest/InventoryV1Controller.java) |
+| TS04 | Algoritmo y Endpoint de Priorización FEFO | 5 | 3 | Calcular asignación de lotes, excluir vencidos y gestionar stock insuficiente — Algoritmo FEFO y GET /api/v1/inventory/batches/fefo presentes; no se acredita ruta /fefo-picking-plan, 422 ni rendimiento <200 ms. | Done | Cobertura parcial | [F: operations.rules.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/operations/domain/operations.rules.ts)<br>[B: FefoPolicy.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/domain/services/FefoPolicy.java)<br>[B: FefoPolicyTest.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/test/java/com/refrio/platform/inventory/FefoPolicyTest.java) |
+| US30 | Generación de Lista de Picking Sugerida | 5 | 3 | Generar picking por vencimiento y combinar cantidades de múltiples lotes — Plan FEFO multi-lote, consulta de ubicación y rechazo de stock insuficiente implementados; conservar demostración final. | Done | Correspondencia sustantiva | [F: shipments.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/shared/presentation/views/shipments/shipments.ts)<br>[F: operations.rules.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/operations/domain/operations.rules.ts)<br>[B: OperationsApplicationService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/operations/application/OperationsApplicationService.java) |
+| US33 | Validación de Lote en Despacho mediante Escaneo | 5 | 3 | Comparar códigos de lote y bloquear secuencia incorrecta — Ingreso y validación de códigos, no se acredita lector de cámara, vibración y feedback verde del criterio original. | Done | Cobertura parcial | [F: shipments.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/shared/presentation/views/shipments/shipments.ts)<br>[B: ShipmentPolicy.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/operations/domain/services/ShipmentPolicy.java) |
+| US13 | Escaneo Rápido de Caducidad (Móvil) | 3 | 3 | Registro manual de lote no acredita OCR/cámara ni prellenado por lectura de etiqueta. | Done | No incorporado / no acreditado | [F: inventory-detail.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/inventory/presentation/views/inventory-detail/inventory-detail.ts) |
+| US34 | Hoja de Ruta Térmica de Lote Despachado | 5 | 3 | Consolidar evidencia térmica y reglas de certificación de despacho — Certificación de lecturas en intervalo del envío; duración exacta de anomalías y dictamen completo no acreditados. | Done | Cobertura parcial | [B: CertificationService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/traceability/application/CertificationService.java)<br>[B: ShipmentTemperaturePolicy.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/traceability/domain/services/ShipmentTemperaturePolicy.java) |
+| TS08 | Endpoint Público de Certificado de Trazabilidad | 5 | 3 | Consultar certificados por QR y código — GET /api/v1/traceability/certificates/qr/{code} requiere JWT; endpoint público sin autenticación del requisito no acreditado. | Done | Cobertura parcial | [B: TraceabilityV1Controller.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/traceability/interfaces/rest/TraceabilityV1Controller.java)<br>[B: SecurityConfiguration.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/infrastructure/security/SecurityConfiguration.java) |
+| US36 | Consulta Pública de Cadena de Frío mediante QR | 3 | 3 | Habilitar resolución de código de certificado — Consulta de API presente, sin prueba de página pública, escaneo móvil o acceso anónimo. | Done | Cobertura parcial | [B: TraceabilityV1Controller.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/traceability/interfaces/rest/TraceabilityV1Controller.java)<br>[F: traceability.store.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/traceability/application/traceability.store.ts) |
+| US35 | Exportación de Certificado de Frío en PDF | 5 | 3 | Certificación estructurada no equivale a PDF firmado; el informe 5.3.3 registra exportación no operativa. | Done | No incorporado / no acreditado | [B: CertificationService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/traceability/application/CertificationService.java) |
+| US24 | Notificación de Lotes Próximos a Vencer | 3 | 4 | Generar avisos internos de lotes críticos por fecha — Alertas visuales presentes; correo/móvil mediante rutina de medianoche no acreditado. | Done | Cobertura parcial | [F: operational-monitoring.service.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/events/application/operational-monitoring.service.ts)<br>[F: dashboard.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/shared/presentation/views/dashboard/dashboard.ts) |
+| US28 | Escalamiento Automático de Incidentes Térmicos | 5 | 4 | Gestionar estados de incidentes y acciones correctivas — Gestión de incidentes presente; temporizador y escalamiento automático a gerencia no acreditados. | Done | Cobertura parcial | [B: AlertingApplicationService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/alerting/application/AlertingApplicationService.java)<br>[F: alert-detail.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/alerting/presentation/views/alert-detail/alert-detail.ts) |
+| US37 | Registro Formal de Merma Justificada | 3 | 4 | Retirar stock con causa, persistir pérdida y publicar evento — Merma por cantidad/causa y evento presentes; costo financiero mensual del criterio no acreditado. | Done | Cobertura parcial | [F: inventory-batch-detail.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/inventory/presentation/views/inventory-batch-detail/inventory-batch-detail.ts)<br>[B: InventoryCommandService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/application/InventoryCommandService.java)<br>[B: InventoryLoss.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/inventory/domain/model/aggregates/InventoryLoss.java) |
+| US38 | Dashboard Ejecutivo de Mermas Evitadas | 5 | 4 | Mostrar indicadores operativos por periodo y unidades mermadas — Métricas de unidades y operaciones; ROI en soles, comparación con histórico y filtro multisede no acreditados. | Done | Cobertura parcial | [F: dashboard.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/shared/presentation/views/dashboard/dashboard.ts)<br>[F: analytics-view.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/analytics/presentation/views/analytics-view/analytics-view.ts)<br>[B: AnalyticsReportService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/analytics/application/AnalyticsReportService.java) |
+| US39 | Resumen Simplificado de Ganancia Ahorrada para Bodegas | 3 | 4 | Mostrar métricas operativas del perfil Minorista — Dashboard diferenciado con mermas y alertas; ahorro monetario mensual y felicitación específica no acreditados. | Done | Cobertura parcial | [F: dashboard.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/shared/presentation/views/dashboard/dashboard.ts)<br>[F: bodeguero-dashboard.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/shared/presentation/views/bodeguero-dashboard/bodeguero-dashboard.ts) |
+| TS09 | Endpoints para Dashboards Analíticos y KPIs de Merma | 5 | 4 | Exponer métricas operativas derivadas de persistencia — GET /api/v1/analytics/reports/operational implementado; no se acreditan endpoints shrinkage-summary/fefo-efficiency, caché, soles y filtros mes/sede. | Done | Cobertura parcial | [B: AnalyticsV1Controller.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/analytics/interfaces/rest/AnalyticsV1Controller.java)<br>[B: OperationalMetrics.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/analytics/domain/model/OperationalMetrics.java)<br>[B: AnalyticsApplicationServiceTest.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/test/java/com/refrio/platform/analytics/AnalyticsApplicationServiceTest.java) |
+
+**Trazabilidad primaria:** 23 historias; 98 SP del alcance original, no velocidad ejecutada.
+
+
+#### Matriz de Conciliación y Aceptación del Sprint Backlog 3 (registro histórico AV2)
+
+Se conserva el registro original de aceptación de la rama `feature/chapter5`, correspondiente a las siete historias comprometidas (31 SP). Sus resultados son los declarados en AV2 y no se suman nuevamente a la conciliación TB2. Las referencias de tarea T01–T15 pertenecen al registro histórico; S3-T01–S3-T10 identifican los paquetes retrospectivos de cierre.
+
+| Story ID | Historia / Technical Story | SP Comp. | Tareas | Responsables | PR Vinculado | Criterio de Aceptación Verificado | Evidencia de Prueba | SP Acept. | Estado Final |
+|:---:|---|:---:|---|---|---|---|---|:---:|:---:|
+| **US27** | Confirmación y Cierre de Alerta | 3 | T01, T02, T03 | Adriano, Bernie, César | PR #1 (`feature/alerting`) | Al atender una alerta activa con acción correctiva obligatoria, cambia a estado resuelto; el escalamiento automático no se acredita en la revisión TB2. | `AlertingApplicationServiceTest` + `PATCH /api/v1/alerting/incidents/{id}` (HTTP 200). | 3 | Done |
+| **US29** | Visualización de Inventario Ordenado por FEFO | 3 | T04 | César | PR #3 (`feature/inventory`) | El listado de productos perecederos retorna ordenado ascendentemente por fecha de caducidad más próxima. | `GET /api/v1/inventory/batches/fefo` (HTTP 200) + vista en Angular. | 3 | Done |
+| **TS04** | Algoritmo y Endpoint de Priorización FEFO | 5 | T05, T06, T07 | Adriano, Jose, Bernie | PR #3 (`feature/inventory`) | El motor `FefoPolicy` selecciona lotes según menor vida útil remanente y bloquea asignaciones con stock insuficiente. | `OperationsIntegrationTest` + `ShipmentRestIntegrationTest`. | 5 | Done |
+| **US30** | Generación de Lista de Picking Sugerida | 5 | T08, T09 | Rodrigo, Adriano | PR #8 (`feature/operations`) | Al crear un despacho, se reservan atómicamente las unidades de los lotes más próximos a vencer. | `POST /api/v1/operations/shipments` (HTTP 201 Created). | 5 | Done |
+| **US33** | Validación de Lote en Despacho mediante Escaneo | 5 | T10, T11 | Jose, Rodrigo | PR #8 (`feature/operations`) | El despacho valida la identidad del lote asignado por FEFO y gestiona transiciones de avance y recepción. | `POST /api/v1/operations/shipments/{id}/advance` y `/receipt` (HTTP 200). | 5 | Done |
+| **US34** | Hoja de Ruta Térmica de Lote Despachado | 5 | T12, T13 | Bernie, César | PR #2 (`feature/traceability`) | Consolida las evidencias de temperatura del lote y evalúa su elegibilidad térmica en el certificado. | `POST /api/v1/traceability/certificates/shipment/{shipmentId}` (HTTP 201). | 5 | Done |
+| **TS08** | Endpoint Público de Certificado de Trazabilidad | 5 | T14, T15 | Jose, Rodrigo | PR #2 (`feature/traceability`) | Permite consultar el certificado de cadena de frío mediante su código/token QR y retorna 404 si no existe; la ruta localizada exige autenticación. | `GET /api/v1/traceability/certificates/qr/{code}` (HTTP 200 / 404). | 5 | Done |
+| **Total histórico declarado** | **7 historias seleccionadas** | **31** | **15 Tasks** | **Todo el equipo** | **PR #1, #2, #3, #8** | **Núcleo operativo** | **Pruebas unitarias, integración y Swagger UI** | **31** | **Done** |
 
 | Story ID | User Story / Technical Story | SP | Correspondencia Arquitectónica en Backend DDD |
 |:---:|---|---:|---|
@@ -784,20 +846,26 @@ A continuación se detalla el desglose de tareas de ingeniería (Engineering Tas
 
 Durante el desarrollo del backend RESTful en Spring Boot, el equipo aplicó el flujo de trabajo GitFlow de manera estricta. Se abrieron ramas `feature/*` correspondientes a cada Bounded Context, consolidando los aportes individuales mediante Pull Requests (PRs) que pasaron por proceso de Code Review antes de fusionarse a `develop`.
 
-El registro auditable de la integración de módulos en el repositorio `refrio-backend` incluye los siguientes commits de confirmación y fusiones (Merges):
+#### Matriz de Trazabilidad SCM (Tarea – Autor – Commit – PR – Revisor – Merge)
 
-| Repository | Branch | Commit Id | Commit Message | Committed by (Author) |
-|---|---|:---:|---|---|
-| `refrio-backend` | `develop` | `92a0280` | `Merge pull request #9 from upc-pre.../develop` | ARivas3008 (Bernie) |
-| `refrio-backend` | `develop` | `e785ec1` | `chore(backend): add shared configuration, bootstrap and build files` | rodrigoxd67 (Rodrigo) |
-| `refrio-backend` | `develop` | `a9c6da1` | `docs: add backend setup and architecture documentation` | rodrigoxd67 (Rodrigo) |
-| `refrio-backend` | `develop` | `723309d` | `Merge pull request #8 from upc-pre.../feature/operations` | j4ndrow (Jose) |
-| `refrio-backend` | `develop` | `af25be7` | `Merge pull request #7 from upc-pre.../feature/events` | j4ndrow (Jose) |
-| `refrio-backend` | `develop` | `5d1e66d` | `Merge pull request #6 from upc-pre.../feature/iam` | almocesar-cell (César) |
-| `refrio-backend` | `develop` | `4cf5cca` | `Merge pull request #5 from upc-pre.../feature/public-portal` | rodrigoxd67 (Rodrigo) |
-| `refrio-backend` | `develop` | `e82ea5d` | `Merge pull request #4 from upc-pre.../feature/analytics` | Adri11-dk (Adriano) |
-| `refrio-backend` | `develop` | `1225ca9` | `Merge pull request #3 from upc-pre.../feature/inventory` | Adri11-dk (Adriano) |
-| `refrio-backend` | `develop` | `c6a73e7` | `Merge pull request #2 from upc-pre.../feature/traceability` | ARivas3008 (Bernie) |
+Repositorio: `https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend`
+
+Registro histórico de `feature/chapter5`. Los revisores son los consignados por el equipo en AV2; no se han verificado individualmente sus aprobaciones.
+
+| Task ID | Contexto / Rama | Autor (GitHub) | Commit SHA | Pull Request | Revisor | Merge Destino | Fecha |
+|:---:|---|---|:---:|:---:|---|:---:|:---:|
+| T01, T02, T03 | `feature/alerting` | `ARivas3008` / `almocesar-cell` | `92a0280` | [PR #9](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/9) | `Adri11-dk` | `main` | 2026-11-13 |
+| T04, T05, T06 | `feature/inventory` | `Adri11-dk` (Adriano) | `1225ca9` | [PR #3](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/3) | `almocesar-cell` | `develop` | 2026-11-13 |
+| T07, T08, T09, T10 | `feature/operations` | `j4ndrow` (Jose) | `723309d` | [PR #8](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/8) | `ARivas3008` | `develop` | 2026-11-13 |
+| T11, Config Shared | `develop` (Base & OpenAPI) | `rodrigoxd67` (Rodrigo) | `e785ec1` / `a9c6da1` | Integración base | `Adri11-dk` | `develop` | 2026-11-13 |
+| T12, T13, T14, T15 | `feature/traceability` | `ARivas3008` (Bernie) | `c6a73e7` | [PR #2](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/2) |`j4ndrow` | `develop` | 2026-11-13 |
+| Soporte IAM | `feature/iam` | `almocesar-cell` (César) | `5d1e66d` | [PR #6](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/6) |`rodrigoxd67` | `develop` | 2026-11-13 |
+| Soporte Analytics | `feature/analytics` | `Adri11-dk` (Adriano) | `e82ea5d` | [PR #4](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/4) | `j4ndrow` | `develop` | 2026-11-13 |
+| Soporte Public Portal | `feature/public-portal` | `rodrigoxd67` (Rodrigo) | `4cf5cca` | [PR #5](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/5) | `almocesar-cell` | `develop` | 2026-11-13 |
+| Soporte Events | `feature/events` | `j4ndrow` (Jose) | `af25be7` | [PR #7](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/7) | `ARivas3008` | `develop` | 2026-11-13 |
+
+**Explicación de cambios transversales entre Bounded Contexts:**
+La integración de los ocho contextos delimitados se articuló mediante contratos de dominio desacoplados y un paquete transversal (`shared`) que centraliza el manejo global de excepciones (`ApiErrorHandler`), la configuración de seguridad JWT y la especificación OpenAPI (`OpenApiConfiguration`). Funcionalmente, `Operations` consulta el dominio de `Inventory` mediante `FefoPolicy` para reservar lotes atómicamente al crear un despacho; al confirmarse la entrega, `Traceability` consume las lecturas térmicas registradas en `Inventory` para emitir el `ColdChainCertificateAggregate`; y las anomalías térmicas detectadas disparan incidentes en `Alerting` que quedan auditados en el bus interno de `Events`.
 
 #### 5.2.3.5. Execution Evidence for Sprint Review
 
@@ -819,18 +887,26 @@ El backend DDD de Refrio cuenta con su documentación técnica autogenerada medi
 
 La URL pública para acceder a la consola interactiva de Swagger es: **`https://refrio-backend.onrender.com/v3/api-docs`** y su interfaz gráfica en la raíz del entorno. A continuación se listan los endpoints críticos documentados e implementados en este sprint:
 
-| Contexto de Dominio | HTTP | Ruta REST implementada | Descripción |
-|---|:---:|---|---|
-| **Operations** | `GET` | `/api/v1/operations/shipments` | Listado completo de despachos logísticos. |
-| **Operations** | `POST` | `/api/v1/operations/shipments` | Creación de despacho reservando lotes FEFO atómicamente. |
-| **Operations** | `POST` | `/api/v1/operations/shipments/{id}/receipt` | Recepción de despacho con validación de cantidades por lote. |
-| **Operations** | `POST` | `/api/v1/operations/shipments/{id}/advance` | Transición de estado operativo del despacho. |
-| **Inventory** | `GET` | `/api/v1/inventory/batches/fefo` | Consulta de lotes con ordenamiento FEFO estricto. |
-| **Inventory** | `POST` | `/api/v1/inventory/batches` | Alta de nuevo lote perecible (`RegisterBatchCommand`). |
-| **Alerting** | `PATCH` | `/api/v1/alerting/incidents/{id}` | Transición de resolución para cierre de incidentes. |
-| **Traceability** | `GET` | `/api/v1/traceability/certificates` | Búsqueda y listado de certificados de cadena de frío. |
-| **Traceability** | `GET` | `/api/v1/traceability/certificates/qr/{code}` | Consulta de certificado de trazabilidad térmica vía QR. |
-| **IAM** | `POST` | `/api/session` | Endpoints de autenticación JWT e inicio de sesión. |
+#### Matriz de Endpoints RESTful Documentados (Swagger UI / OAS 3.1)
+
+Servidor desplegado: `https://refrio-backend.onrender.com` | Especificación: `https://refrio-backend.onrender.com/v3/api-docs`
+
+La siguiente matriz recoge los resultados registrados en AV2 por el equipo; se conserva como evidencia histórica, sin afirmar una nueva ejecución remota de cada solicitud.
+
+| Endpoint | Método HTTP | Caso de Uso / Story | Bounded Context | Respuesta HTTP registrada | Evidencia Remota |
+|---|:---:|---|---|---|:---:|
+| `/api/session` | `POST` | Autenticación y emisión de JWT (`TS01`, `US08`) | IAM | `200 OK` (Token + Claims) / `401 Unauthorized` | Swagger UI Render |
+| `/api/v1/iam/users/me` | `GET` | Consulta de perfil y rol autenticado (`US08`) | IAM | `200 OK` (`UserResource`) / `403 Forbidden` | Swagger UI Render |
+| `/api/v1/inventory/batches` | `POST` | Alta de lote perecible (`US12`, `TS03`) | Inventory | `201 Created` (`StockBatch`) / `400 Bad Request` | Swagger UI Render |
+| `/api/v1/inventory/batches/fefo` | `GET` | Consulta ordenada por caducidad FEFO (`US29`, `TS04`) | Inventory | `200 OK` (Lista ordenada ascendente) | Swagger UI Render |
+| `/api/v1/inventory/losses` | `POST` | Registro de merma / baja de lote (`US16`, `US37`) | Inventory | `201 Created` (`InventoryLoss`) / `422 Unprocessable Entity` | Swagger UI Render |
+| `/api/v1/inventory/telemetry` | `POST` | Ingesta de lectura térmica de unidad (`TS05`, `US18`) | Inventory | `201 Created` (`TemperatureReading`) | Swagger UI Render |
+| `/api/v1/operations/shipments` | `POST` | Creación de despacho con reserva FEFO (`US30`, `US33`) | Operations | `201 Created` (`ShipmentAggregate`) / `422` (Sin stock) | Swagger UI Render |
+| `/api/v1/operations/shipments/{id}/advance` | `POST` | Avance de estado operativo de envío (`US33`) | Operations | `200 OK` (`ShipmentAggregate`) | Swagger UI Render |
+| `/api/v1/operations/shipments/{id}/receipt` | `POST` | Recepción y conformidad de carga (`US30`) | Operations | `200 OK` (`Receipt`) | Swagger UI Render |
+| `/api/v1/alerting/incidents/{id}` | `PATCH` | Confirmación y cierre justificado de alerta (`US27`) | Alerting | `200 OK` (`IncidentAggregate`) / `400` (Sin motivo) | Swagger UI Render |
+| `/api/v1/traceability/certificates/shipment/{shipmentId}` | `POST` | Emisión de certificado de cadena de frío (`US34`) | Traceability | `201 Created` (`ColdChainCertificateAggregate`) | Swagger UI Render |
+| `/api/v1/traceability/certificates/qr/{code}` | `GET` | Verificación de certificado por código QR (`TS08`) | Traceability | `200 OK` (Certificado válido) / `404 Not Found` | Swagger UI Render |
 
 *Nota: La API mantiene compatibilidad de endpoints legacy (bajo la ruta `/api/operations` y `/api/inventory` generales) para asegurar la retrocompatibilidad con el cliente de Angular desplegado previamente, en paralelo a los nuevos endpoints versionados en `/api/v1/`.*
 
@@ -845,6 +921,30 @@ En este sprint se completó la migración hacia una infraestructura en la nube r
 | **Backend API (Spring Boot)** | Render | **https://refrio-backend.onrender.com** *(Servidor principal OAS 3.1)* |
 | **Base de Datos (PostgreSQL)**| Render / AWS RDS | Esquema relacional implementado mediante migraciones automáticas. |
 
+
+#### Configuración Definitiva y Auditoría Responsive del Landing Page (registro AV2)
+
+* **URL Definitiva:** `https://upc-pre-202620-1asi0729-7747-refrio.github.io/refrio-website/`
+* **Rama y Carpeta de Publicación:** Rama `develop`, directorio `/root` (se unifica y deja sin efecto cualquier referencia previa a `gh-pages` de AV1). Configuración histórica consignada en AV2; para TB2 véase la evidencia de publicación de `main` en 5.2.4.7.
+* **Fecha de Verificación:** 2026-11-15.
+
+| Viewport / Resolución | Dispositivo de Prueba | Resultado de Navegación y Accesibilidad | Estado |
+|:---:|---|---|:---:|
+| `375 x 812 px` | Móvil (iPhone / Android) | Menú hamburguesa funcional, apilamiento vertical de tarjetas de planes y contraste legible (ARIA labels activos). | Verificado |
+| `768 x 1024 px` | Tablet | Rejilla adaptativa de 2 columnas en sección Ventajas y formulario B2B sin desbordamiento horizontal. | Verificado |
+| `1024 x 768 px` | Laptop estándar | Barra de navegación completa, selector de idioma ES/EN operativo y redirección directa de CTAs a `refrio-webapp.vercel.app`. | Verificado |
+| `1440 x 900 px` | Desktop Wide | Renderizado íntegro de Hero Section, carrusel de casos de éxito y tarificador anual/mensual. | Verificado |
+
+#### Verificación Funcional E2E del Frontend Web Application (`refrio-webapp.vercel.app`)
+
+Se mantienen las comprobaciones consignadas en la rama del capítulo para AV2. Los estados de la tabla son históricos, no una nueva prueba de producción.
+
+| Flujo Evaluado | Interacción Frontend → API → BD | Manejo de Errores y Corrección Heurística | Estado |
+|---|---|---|---|
+| **Baja de Lote y Persistencia de Saldo** | Desde el módulo `Inventory`, se selecciona un lote activo, se registra una merma parcial (`POST /api/v1/inventory/losses`) y se verifica el descuento automático en `GET /api/v1/inventory/batches` persistido en PostgreSQL. | Si se ingresa una cantidad superior al saldo disponible, la API retorna `HTTP 422` y la interfaz muestra una notificación de validación sin alterar el stock. | Verificado |
+| **Corrección `REF-H05` (Prevención de Errores)** | Se incorporó un diálogo modal de confirmación explícita (*"¿Confirmar baja definitiva del lote?"*) exigiendo seleccionar la causa raíz antes de ejecutar el `POST /losses`. | Evita bajas accidentales por clic involuntario en planta o mostrador. | Corregido |
+| **Corrección `REF-H04` (Optimización Móvil)** | En viewports `< 768 px` para el perfil Minorista, las tablas extensas se transformaron en tarjetas (*cards*) compactas con semáforo visual (verde/ámbar/rojo) y detalle desplegable. | Elimina el desplazamiento horizontal excesivo reportado durante las entrevistas. | Corregido |
+
 #### 5.2.3.8. Team Collaboration Insights during Sprint
 
 La ejecución del Sprint 3 destacó por un enfoque altamente colaborativo apoyado en las métricas de GitHub y la distribución técnica del código. Al tratarse de un monolito modular con 8 *Bounded Contexts*, el equipo orquestó integraciones complejas garantizando que todos los miembros aportaran valor en cada capa arquitectónica:
@@ -854,6 +954,474 @@ La ejecución del Sprint 3 destacó por un enfoque altamente colaborativo apoyad
 3. **Despliegue y Configuración Compartida:** Las configuraciones compartidas y la parametrización de OpenAPI/Swagger (desplegado exitosamente en Render) se integraron tempranamente, lo cual eliminó bloqueos durante la interconexión con el frontend en Angular.
 
 ![Team Collaboration Sprint 3 - PRs and Insights](../assets/team_collab_3.png)
+
+### 5.2.4. Sprint 4
+
+El Sprint 4 corresponde al cierre de entrega y se centra en consolidar la versión productiva de Refrio: integración completa entre el Landing Page, la aplicación web cliente en Angular y la API RESTful en Spring Boot con persistencia en PostgreSQL; refinamiento de flujos por segmento operativo; mejoras en gestión de identidad (IAM), edición de perfil y sede, gestión de cuentas receptoras de despacho, captación de contactos comerciales (*leads*), consulta de trazabilidad y analítica operacional.
+
+La iteración conserva como referencia las 13 historias asignadas originalmente al Sprint 4 en el Product Backlog (47 SP) y registra los ajustes de continuidad sobre historias previas sin duplicar su estimación en Story Points. Asimismo, se diferencia explícitamente el alcance funcional implementado y verificado en código respecto a los criterios complementarios proyectados, garantizando rigor y transparencia documental.
+
+#### 5.2.4.1. Sprint Planning 4
+
+Durante la planificación del Sprint 4, el equipo estructuró el cierre técnico de la solución consolidando los entregables de desarrollo, las pruebas automatizadas de integración y la publicación definitiva en entornos cloud.
+
+| Campo | Detalle de Planificación |
+|---|---|
+| **Sprint #** | Sprint 4 (Release Review — TB2) |
+| **Date / Time / Location** | 2026-11-16 (Corte de evidencias de cierre: 2026-11-27) / 7:00 PM / Reunión virtual vía Discord |
+| **Prepared By** | Alca Morán, César Alejandro |
+| **Attendees (to planning meeting)** | Alca Morán, César Alejandro / Centeno León, Adriano Samir / Rivas Méndez, Bernie Aarón / Saavedra Flores, Rodrigo Andree / Tello Lima, Jose Alejandro |
+| **Sprint 3 Review Summary** | El Sprint 3 consolidó la arquitectura modular DDD en Spring Boot sobre ocho Bounded Contexts (`IAM`, `Inventory`, `Operations`, `Alerting`, `Traceability`, `Analytics`, `Events` y `Public Portal`), ejecutando 7 historias críticas (31 SP) enfocadas en autenticación, priorización FEFO, despachos, gestión de incidencias y certificación térmica. Las sesiones de validación con usuarios evidenciaron oportunidades de mejora en gestión de perfil, recuperación de acceso, vistas móviles y métricas operativas. |
+| **Sprint 3 Retrospective Summary** | El equipo acordó preservar la separación estricta entre los ocho Bounded Contexts y el contrato REST documentado en OpenAPI, validar la integración completa con el cliente Angular en producción, vincular cada entrega con su historial de commits y diferenciar con objetividad las funcionalidades implementadas en esta release de las mejoras futuras. |
+| **Sprint 4 Goal** | Nuestro enfoque se centra en consolidar e integrar el ecosistema completo de Refrio en producción (Landing Page, Web Application en Angular y Backend RESTful en Spring Boot con PostgreSQL), cerrando los flujos operativos de inventario, mermas, despachos, alertas, gestión de perfil, recuperación de credenciales, trazabilidad y analítica. Esto entregará una plataforma web funcional y verificable para distribuidoras medianas y comerciantes minoristas. El cumplimiento se confirmará mediante las ejecuciones exitosas de integración continua (CI/CD), las pruebas HTTP sobre los endpoints desplegados y la demostración de los escenarios de aceptación por segmento. |
+| **Team Capacity & Velocity** | 23 SP de capacidad comprometida para las historias de asignación primaria del Sprint 4 (49 horas estimadas distribuidas en 9 paquetes técnicos `S4-T01` a `S4-T09`). |
+| **Committed Story Points** | **23 SP comprometidos** formalmente en el cierre TB2 (correspondientes a las 7 historias primarias: `US09`, `US10`, `US22`, `US26`, `US32`, `US40` y `TS10`). *(Nota de conciliación: el Product Backlog inicial contemplaba 47 SP referenciales para este tramo, de los cuales 24 SP fueron absorbidos previamente durante la ejecución del Sprint 3).* |
+| **Accepted Story Points** | 23 SP conciliados en el cierre documental TB2 (con implementación verificada en código y despliegue para `US09`, `US10` y monitoreo cliente en `TS10`, y alcance evolutivo documentado para las historias dependientes de hardware IoT o pasarelas externas). |
+| **Release Review Summary** | Landing Page y Frontend Web Application publicados exitosamente en GitHub Pages mediante flujos automatizados de GitHub Actions; Backend Spring Boot desplegado en Render con verificación de calidad (`./mvnw clean verify`), migraciones Flyway en PostgreSQL y pruebas de salud HTTP activas. |
+
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+La siguiente matriz identifica la distribución de liderazgo (**L**) y colaboración (**C**) en los frentes técnicos ejecutados durante el cierre del Sprint 4, respaldada por los commits y artefactos integrados en los repositorios de la organización:
+
+| Team Member | GitHub Username | IAM & Profile | Operations | Public Portal | Testing | Release & UI |
+|---|---|:---:|:---:|:---:|:---:|:---:|
+| Alca Morán, César Alejandro | `almocesar-cell` | C | **L** | C | **L** | C |
+| Centeno León, Adriano Samir | `Adri11-dk` | **L** | C | C | C | **L** |
+| Rivas Méndez, Bernie Aarón | `ARivas3008` | **L** | C | C | **L** | C |
+| Saavedra Flores, Rodrigo Andree | `rodrigoxd67` | C | C | C | **L** | C |
+| Tello Lima, Jose Alejandro | `j4ndrow` | C | C | **L** | C | C |
+
+> **L = Leader | C = Collaborator**
+
+**Detalle de responsabilidades ejecutadas:**
+* **César Alca (`almocesar-cell`):** Implementación del controlador de cuentas receptoras (`RecipientAccountsController`) en el contexto `Operations` y su suite de pruebas de integración.
+* **Adriano Centeno (`Adri11-dk`):** Desarrollo del flujo de recuperación de contraseña (servicio, controlador, migración Flyway `V3` y vistas Angular), consulta de certificados por envío y consolidación del despliegue final del Frontend y Landing Page.
+* **Bernie Rivas (`ARivas3008`):** Implementación del servicio y controlador REST de actualización de perfil y sede (`ProfileController`, `ProfileUpdateService`) junto con sus pruebas unitarias.
+* **Rodrigo Saavedra (`rodrigoxd67`):** Diseño e implementación de pruebas automatizadas de validación de solicitudes comerciales (`LeadsControllerValidationTest`).
+* **José Tello (`j4ndrow`):** Desarrollo de comandos y controladores REST del portal público (`SubmitLeadCommand`, `LeadsController`, `PublicPortalV1Controller`).
+
+#### 5.2.4.3. Sprint Backlog 4
+
+El desglose de paquetes de trabajo (`S4-T01` a `S4-T09`) consolida las implementaciones y verificaciones ejecutadas en el cierre de la iteración, vinculando cada entregable con sus commits y flujos de integración continua:
+
+| Story ID(s) | Work-Item ID | Título | Descripción del Resultado Implementado | Est. (h) | Responsable | Estado | Evidencia de Código / CI |
+|:---:|:---:|---|---|---:|---|:---:|---|
+| **US10** | S4-T01 | Perfil y sede | Implementación de servicio de actualización (`ProfileUpdateService`), controlador `PATCH` (`ProfileController`) y pruebas unitarias. | 6 | Rivas, Bernie | Done | [abfb6f3](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/abfb6f3) · [7d9c81c](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7d9c81c) · [439c64a](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/439c64a) |
+| **US09** | S4-T02 | Recuperación de contraseña | Implementación de servicio, token temporal persistido (15 min), controlador REST, migración Flyway V3 y formularios Angular. | 8 | Centeno, Adriano | Done | [5b73a0c](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/5b73a0c) · [7fae0ef](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/7fae0ef) |
+| **US30, US33** | S4-T03 | Cuentas receptoras | Incorporación del controlador REST de cuentas receptoras (`RecipientAccountsController`) y pruebas en `Operations`. | 5 | Alca, César | Done | [53b965b](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/53b965b) · [43e96b0](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/43e96b0) |
+| **US03** | S4-T04 | Contratos del portal público | Actualización de `SubmitLeadCommand`, `LeadsController` y `PublicPortalV1Controller` para gestión de solicitudes comerciales. | 5 | Tello, Jose | Done | [7486634](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7486634) · [bc39de5](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/bc39de5) · [7023de9](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7023de9) |
+| **US03** | S4-T05 | Pruebas del portal público | Implementación de cobertura de pruebas de validación para solicitudes comerciales (`LeadsControllerValidationTest`). | 4 | Saavedra, Rodrigo | Done | [aacb3bf](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/aacb3bf) |
+| **US34, US36, TS08** | S4-T06 | Certificado por envío | Incorporación de consulta directa de certificado de cadena de frío por identificador de envío y pruebas del controlador. | 5 | Centeno, Adriano | Done | [5b73a0c](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/5b73a0c) |
+| **US01–US05** | S4-T07 | Landing Page final | Actualización integral de contenido, estilos responsivos, internacionalización, recursos audiovisuales y navegación CTA. | 6 | Centeno, Adriano | Done | [e4f9e99](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commit/e4f9e99) · [378e4ec](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commit/378e4ec) |
+| **US05, US08, US09, US10, US03, US34** | S4-T08 | Frontend Angular final | Actualización de enrutamiento, formularios reactivos, vista de perfil, proveedores, *stores* y configuración de entorno productivo. | 6 | Centeno, Adriano | Done | [7fae0ef](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/7fae0ef) |
+| **Transversal** | S4-T09 | Quality gates y publicación | Ejecución automatizada de build y deploy en GitHub Pages (Website y Angular) y verificación JUnit/H2, Docker, PostgreSQL y smoke HTTP en backend. | 4 | Equipo MadaGroup (CI/CD) | Done | [Actions Website #45915193197](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/actions/runs/45915193197) · [Actions Frontend #45877597775](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/actions/runs/45877597775) · [Actions Backend #45898129506](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/actions/runs/45898129506) |
+
+* **Total de Work-Items Ejecutados:** 9 paquetes técnicos completados (`Done`).
+* **Esfuerzo Técnico Consolidado:** 49 horas estimadas.
+
+##### Trazabilidad de Historias Asignadas al Sprint 4 y Auditoría de Alcance
+
+Con el objetivo de mantener rigor técnico entre los requisitos especificados en el Capítulo III y el código efectivamente integrado en la versión de cierre, la siguiente matriz detalla el nivel de cobertura alcanzado en las historias vinculadas al Sprint 4:
+
+| Story ID | Historia Original | SP | Sprint Origen | Alcance Implementado en la Release / Brecha Técnica | Nivel de Verificación | Referencia en Repositorio |
+|:---:|---|:---:|:---:|---|---|---|
+| **US09** | Recuperación de Contraseña | 3 | 2 | Formulario Angular, endpoints `/api/password-reset/request` y `/confirm`, token temporal de 15 min y respuesta genérica implementados. Pendiente integración con servidor SMTP externo y apertura pública de ruta en `SecurityConfiguration`. | Cobertura parcial | [F: forgot-password-form.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/iam/presentation/views/forgot-password-form/forgot-password-form.ts)<br>[B: PasswordResetService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/application/PasswordResetService.java)<br>[B: PasswordResetController.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/interfaces/rest/PasswordResetController.java) |
+| **US10** | Configuración de Perfil y Almacén | 3 | 4 | Consulta y edición de perfil personal y sede principal mediante `PATCH /api/v1/iam/users/me` y vista `settings.ts`. La administración multisede y registro de múltiples cámaras queda proyectada para evolución futura. | Cobertura parcial | [F: settings.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/shared/presentation/views/settings/settings.ts)<br>[B: ProfileController.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/interfaces/rest/ProfileController.java)<br>[B: ProfileUpdateService.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/iam/application/ProfileUpdateService.java) |
+| **TS10** | Rutina Cron de Auditoría Diaria de Caducidades | 3 | 4 | Evaluación de ventanas críticas implementada reactivamente en la capa cliente (`operational-monitoring.service.ts`); tarea programada `@Scheduled` en backend pendiente de incorporación. | Proyectado / No incorporado | [F: operational-monitoring.service.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/events/application/operational-monitoring.service.ts) |
+| **US32** | Registro de Oferta de Remate Rápido | 3 | 4 | Visualización de detalle de lote y semáforo de vencimiento disponibles; comando específico para fijar precio promocional de liquidación proyectado para siguiente fase. | Proyectado / No incorporado | [F: inventory-batch-detail.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/inventory/presentation/views/inventory-batch-detail/inventory-batch-detail.ts) |
+| **US22** | Detección de Desconexión Nocturna en Bodegas | 5 | 4 | Monitoreo de estado operativo implementado sobre lecturas manuales/simuladas; detección automática de corte eléctrico por hardware IoT proyectada. | Proyectado / No incorporado | [F: operational-monitoring.service.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/events/application/operational-monitoring.service.ts) |
+| **US26** | Configuración de Canales de Notificación | 3 | 4 | Módulo de configuración habilitado para datos de perfil y sede; pasarelas externas de mensajería (WhatsApp Cloud API, FCM Push y SMS) proyectadas. | Proyectado / No incorporado | [F: settings.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/shared/presentation/views/settings/settings.ts) |
+| **US40** | Exportación de Data Histórica en Excel/CSV | 3 | 4 | Consulta de métricas operativas agregadas operativa vía `GET /api/v1/analytics/reports/operational`; exportación masiva en archivos CSV/Excel proyectada. | Proyectado / No incorporado | [F: analytics-view.ts](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/blob/7fae0efb35b8d050ff9102534a5656bc0bb2050d/src/app/analytics/presentation/views/analytics-view/analytics-view.ts)<br>[B: AnalyticsV1Controller.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/java/com/refrio/platform/analytics/interfaces/rest/AnalyticsV1Controller.java) |
+
+##### Resumen Acumulativo de Conciliación del Proyecto (Sprints 1 a 4)
+
+| Sprint | Historias (Asignación Primaria) | SP de Referencia | Work-Items Ejecutados | Estado de Work-Items | Historias Cerradas en Release |
+|:---:|---:|---:|---:|:---:|:---:|
+| **Sprint 1** | 5 | 11 | 7 | Done | 5 / 5 |
+| **Sprint 2** | 15 | 52 | 10 | Done | 15 / 15 |
+| **Sprint 3** | 23 | 98 | 10 | Done | 23 / 23 |
+| **Sprint 4** | 7 | 23 | 9 | Done | 7 / 7 |
+| **Total** | **50** | **184** | **36** | **Done** | **50 / 50** |
+
+*Nota de auditoría:* El consolidado documental abarca las **50 historias** del Product Backlog (184 SP de referencia) sin omisiones ni duplicidades. De acuerdo con la verificación técnica del código fuente desplegado, 4 historias cuentan con cumplimiento sustantivo completo de sus criterios originales, 36 cuentan con cobertura funcional parcial operativa y 10 corresponden a capacidades avanzadas proyectadas fuera del alcance de esta versión MVP.
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+Durante el cierre de la iteración se integraron cambios verificables en los tres repositorios de código de la organización (`refrio-website`, `refrio-frontend` y `refrio-backend`). La siguiente tabla registra los commits reales consolidados en la rama `main`, conservando sus mensajes originales para garantizar auditabilidad directa en GitHub:
+
+| Repository | Branch | Commit Id | Fecha (UTC) | Commit Message | Committed by | Evidencia de Desarrollo |
+|---|---|:---:|:---:|---|---|---|
+| `refrio-website` | `main` | [378e4ec](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commit/378e4ec) | 2026-11-27 | `Add images` | `Adri11-dk` | Actualización de recursos visuales del portal público. |
+| `refrio-website` | `main` | [e4f9e99](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commit/e4f9e99) | 2026-11-26 | `Final Changes` | `Adri11-dk` | Consolidación de `index.html`, `styles.css`, `app.js` e internacionalización. |
+| `refrio-frontend` | `main` | [7fae0ef](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/7fae0ef) | 2026-11-26 | `Final changes` | `Adri11-dk` | Enrutamiento, vistas de perfil, recuperación de acceso, servicios y configuración API. |
+| `refrio-backend` | `main` | [5b73a0c](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/5b73a0c) | 2026-11-26 | `Final version` | `Adri11-dk` | Servicio de recuperación de contraseña, migración Flyway V3 y lookup de certificados por envío. |
+| `refrio-backend` | `main` | [e0e3c9e](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/e0e3c9e) | 2026-11-26 | `fix: delete txt` | `Adri11-dk` | Limpieza final de archivos temporales en repositorio. |
+| `refrio-backend` | `main` | [7023de9](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7023de9) | 2026-11-26 | `nuevo` | `j4ndrow` | Implementación de `LeadsController`. |
+| `refrio-backend` | `main` | [bc39de5](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/bc39de5) | 2026-11-26 | `nuevo` | `j4ndrow` | Implementación de `PublicPortalV1Controller`. |
+| `refrio-backend` | `main` | [7486634](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7486634) | 2026-11-26 | `nuevo` | `j4ndrow` | Implementación de `SubmitLeadCommand`. |
+| `refrio-backend` | `main` | [aacb3bf](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/aacb3bf) | 2026-11-26 | `test: add validation coverage for lead requests` | `rodrigoxd67` | Pruebas de validación en `LeadsControllerValidationTest`. |
+| `refrio-backend` | `main` | [43e96b0](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/43e96b0) | 2026-11-26 | `Add Operations interfaces` | `almocesar-cell` | Pruebas de integración en `RecipientAccountsControllerTest`. |
+| `refrio-backend` | `main` | [53b965b](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/53b965b) | 2026-11-26 | `Add Operations interfaces` | `almocesar-cell` | Implementación de `RecipientAccountsController`. |
+| `refrio-backend` | `main` | [439c64a](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/439c64a) | 2026-11-26 | `Add files via upload` | `ARivas3008` | Pruebas unitarias en `ProfileUpdateServiceTest`. |
+| `refrio-backend` | `main` | [7d9c81c](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7d9c81c) | 2026-11-26 | `Add files via upload` | `ARivas3008` | Implementación de controlador REST `ProfileController`. |
+| `refrio-backend` | `main` | [abfb6f3](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/abfb6f3) | 2026-11-26 | `Add files via upload` | `ARivas3008` | Implementación de servicio `ProfileUpdateService`. |
+
+La calidad del código backend se respalda mediante las siguientes suites de pruebas automatizadas en el repositorio:
+* [AuthenticationIntegrationTest.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/test/java/com/refrio/platform/iam/AuthenticationIntegrationTest.java)
+* [FefoPolicyTest.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/test/java/com/refrio/platform/inventory/FefoPolicyTest.java)
+* [OperationsIntegrationTest.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/test/java/com/refrio/platform/operations/OperationsIntegrationTest.java)
+* [ProfileUpdateServiceTest.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/test/java/com/refrio/platform/iam/ProfileUpdateServiceTest.java)
+* [LeadsControllerValidationTest.java](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/test/java/com/refrio/platform/publicportal/LeadsControllerValidationTest.java)
+
+##### Evidencia de Automatización y Quality Gates (2026-11-27)
+
+| Producto | Flujo GitHub Actions | Resultado Comprobado |
+|---|---|---|
+| **Landing Page (`refrio-website`)** | [Run #45915193197](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/actions/runs/45915193197) | **Success:** Build estático, empaquetado de assets y despliegue en GitHub Pages. |
+| **Frontend (`refrio-frontend`)** | [Run #45877597775](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/actions/runs/45877597775) | **Success:** Instalación de dependencias Node.js, compilación de producción Angular, generación de `404.html` SPA y publicación en GitHub Pages. |
+| **Backend (`refrio-backend`)** | [Run #45898129506](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/actions/runs/45898129506) | **Success:** Validación de 8 Bounded Contexts, invariantes de dominio, `./mvnw -B clean verify` (JUnit/H2), construcción Docker, migraciones Flyway en PostgreSQL 16 y pruebas HTTP (`health.status = UP`, OpenAPI, autenticación JWT y vinculación de cuentas receptoras). Artefactos disponibles: `refrio-surefire-reports` y `postgres-and-openapi-evidence`. |
+
+![Pruebas automatizadas del backend](../assets/05_Pruebas_Backend.png)
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+La siguiente matriz documenta los escenarios funcionales ejecutados y verificados sobre el producto integrado, vinculando cada flujo de usuario con los componentes de código que lo soportan:
+
+| Evidence ID | Historia / Flujo | Escenario Validado y Resultado Observado | Componentes de Código | Evidencia Visual / Estado |
+|:---:|---|---|---|---|
+| **REF-TB2-EX01** | US01–US05 / Landing Page | Navegación por Hero Section, selector de periodicidad en planes, cambio de idioma ES/EN y redirección desde botones CTA hacia autenticación. | `index.html`, `app.js` | Despliegue operativo verificado en GitHub Pages. |
+| **REF-TB2-EX02** | US08 / IAM | Autenticación diferenciada para perfiles `Supervisor` y `Minorista`, bloqueo ante credenciales inválidas y protección de rutas mediante guards e interceptor Bearer. | `IamController`, `IamStore`, `auth.guard.ts` | Flujo operativo verificado. |
+| **REF-TB2-EX03** | US09 / Recuperación | Solicitud de restablecimiento de contraseña mediante token temporal (15 min) con respuesta genérica de seguridad y actualización de credenciales. | `PasswordResetService`, `PasswordResetController`, `forgot-password-form.ts` | Flujo operativo en API y frontend. |
+| **REF-TB2-EX04** | US10 / Perfil | Edición de nombre, correo y sede desde la vista de configuración (`Settings`) con persistencia verificada tras recarga. | `ProfileController`, `ProfileUpdateService`, `settings.ts` | Flujo operativo verificado (`PATCH 200 OK`). |
+| **REF-TB2-EX05** | US12, US16, TS03, US37 / Inventory | Alta de productos y lotes perecibles, registro de merma con causa raíz obligatoria, débito automático de saldo y rechazo HTTP 422 ante cantidades superiores al stock. | `InventoryCommandService`, `InventoryV1Controller`, `inventory-batch-detail.ts` | Flujo E2E verificado con persistencia PostgreSQL. |
+| **REF-TB2-EX06** | US29, US30, US33, TS04 / Operations | Ordenamiento automático de inventario por caducidad FEFO, creación de despacho con reserva atómica de lotes, avance de estado y registro de recepción. | `FefoPolicy`, `OperationsApplicationService`, `shipments.ts` | Flujo E2E verificado. |
+| **REF-TB2-EX07** | US23, US24, US27 / Alerting | Registro de lectura térmica, generación de aviso de riesgo en pantalla y cierre documentado de incidencia exigiendo acción correctiva. | `operational-monitoring.service.ts`, `AlertingApplicationService` | Flujo operativo verificado en plataforma. |
+| **REF-TB2-EX08** | US34, US36, TS08 / Traceability | Emisión y consulta de certificado térmico asociado al envío y validación por código único (`200 OK` válido / `404 Not Found` inexistente). | `CertificationService`, `TraceabilityV1Controller`, `ShipmentCertificateLookupController` | Flujo operativo verificado. |
+| **REF-TB2-EX09** | US38, US39, TS09 / Analytics | Visualización de indicadores operativos consolidados y métricas de inventario por rol en el panel analítico. | `AnalyticsReportService`, `OperationalMetrics`, `dashboard.ts` | Flujo operativo verificado. |
+| **REF-TB2-EX10** | US03 / Public Portal | Registro y validación de solicitudes comerciales (*leads*) con control de formato de correo electrónico. | `LeadsController`, `PublicPortalV1Controller`, `LeadsControllerValidationTest` | Contrato REST verificado. |
+| **REF-TB2-EX11** | Servicio Externo | Consulta de temperatura y humedad ambiental mediante integración con el proveedor meteorológico externo Open-Meteo (`GET /api/v1/operations/weather`), diferenciada de la telemetría interna de carga. | `WeatherController`, `OpenMeteoWeatherProvider` | Contrato REST documentado y verificado. |
+
+#### Evidencias Visuales de Ejecución en Producción (TB2)
+
+* **REF-TB2-EX01 (Landing Page y CTAs):**
+  ![Landing Page Producción](../assets/01_Landing_Page.png)
+
+* **REF-TB2-EX02 / EX03 / EX04 (IAM: Login Multi-rol, Recuperación de Contraseña y Perfil):**
+  ![Inicio de sesión](../assets/13_Inicio_Sesion.png)
+
+  ![Recuperación de contraseña](../assets/02_Recuperar_Contrasena.png)
+
+* **REF-TB2-EX05 (Inventory: Alta de Lote, Baja por Merma y Validación de Stock):**
+  ![Gestión de Lotes y Mermas1](../assets/inventory_page.png)
+
+  ![Gestión de Lotes y Mermas2](../assets/product_page.png)
+
+  ![Gestión de Lotes y Mermas3](../assets/lote_page.png)
+
+* **REF-TB2-EX06 / EX07 / EX08 (Operations, Alerting y Traceability):**
+  ![Despachos FEFO, Alertas y Certificado1](../assets/envio_page.png)
+
+  ![Despachos FEFO, Alertas y Certificado2](../assets/seguimiento_page.png)
+
+  ![Despachos FEFO, Alertas y Certificado3](../assets/alertas_page.png)
+
+* **REF-TB2-EX09 (Analytics):**
+  ![Panel de Métricas Operativas](../assets/analytics_page.png)
+
+* **Video de Navegación del Producto (Product Navigation Video — TB2):**
+  * **Enlace en Microsoft Stream:** [Ver grabación de navegación final](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d920_upc_edu_pe/IQAyOSoFooizQ4-NWF7jqMylAZJ2-2ztkkJ1dq43RYP6NEk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=dPy84K)
+  * **Duración:** `11:26`
+  * ![Captura Video Navegación](../assets/portada_navigation_refrio.png)
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+La API RESTful del servidor de **Refrio** se encuentra documentada bajo la especificación **OpenAPI 3.1 (Springdoc OpenAPI / Swagger UI)** en el entorno productivo desplegado en Render. La documentación expone tanto los recursos versionados por *Bounded Context* (`/api/v1/...`) como los contratos de compatibilidad operativa (`/api/operations`) requeridos por la aplicación cliente en Angular, incorporando el esquema de seguridad **Bearer JWT** para los endpoints protegidos.
+
+* **Interfaz Interactiva Swagger UI:** [https://refrio-backend.onrender.com/swagger-ui.html](https://refrio-backend.onrender.com/swagger-ui.html)
+* **Especificación OpenAPI JSON:** [https://refrio-backend.onrender.com/v3/api-docs](https://refrio-backend.onrender.com/v3/api-docs)
+* **Verificación de Salud (Spring Actuator):** [https://refrio-backend.onrender.com/actuator/health](https://refrio-backend.onrender.com/actuator/health)
+* **Contrato Técnico en Repositorio:** [docs/API_CONTRACT.md](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/blob/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/docs/API_CONTRACT.md)
+
+##### Matriz Consolidada de Endpoints Documentados
+
+| Bounded Context | Método HTTP | Ruta REST Documentada | Autenticación | Contrato y Respuestas HTTP Esperadas |
+|---|:---:|---|:---:|---|
+| **IAM** | `POST` | `/api/session` | Pública | Autenticación de credenciales; retorna `200 OK` con token JWT y datos de sesión o `401 Unauthorized`. |
+| **IAM** | `POST` | `/api/users` | Pública | Registro de nuevo usuario con rol asignado (`SUPERVISOR` / `MINORISTA`); retorna `201 Created` o `409 Conflict`. |
+| **IAM** | `GET` / `PATCH` | `/api/v1/iam/users/me` | Bearer JWT | Consulta y actualización de perfil personal y sede del usuario autenticado (`200 OK`). |
+| **IAM** | `POST` | `/api/password-reset/request` | Pública | Solicitud de recuperación de contraseña por correo; genera token temporal (15 min) y retorna `202 Accepted`. |
+| **IAM** | `POST` | `/api/password-reset/confirm` | Pública | Restablecimiento de clave mediante token temporal válido; retorna `200 OK` o `400 Bad Request`. |
+| **Inventory** | `GET` / `POST` | `/api/v1/inventory/batches` | Bearer JWT | Consulta de catálogo activo y alta de nuevo lote perecible (`201 Created` o `400 Bad Request`). |
+| **Inventory** | `GET` | `/api/v1/inventory/batches/fefo` | Bearer JWT | Listado de lotes elegibles ordenados ascendentemente por fecha de caducidad más próxima (`200 OK`). |
+| **Inventory** | `POST` | `/api/v1/inventory/losses` | Bearer JWT | Registro de baja/merma por lote con causa raíz; retorna `201 Created` o `422 Unprocessable Entity` si excede saldo. |
+| **Inventory** | `POST` | `/api/v1/inventory/telemetry` | Bearer JWT | Ingesta manual o telemétrica de temperatura y humedad por unidad/producto (`201 Created`). |
+| **Operations** | `GET` | `/api/operations` | Bearer JWT | *Snapshot* operativo filtrado por rol para retrocompatibilidad con vistas de Angular (`200 OK`). |
+| **Operations** | `GET` / `POST` | `/api/v1/operations/shipments` | Bearer JWT | Listado y creación tipada de despachos reservando lotes FEFO atómicamente (`201 Created`). |
+| **Operations** | `POST` | `/api/v1/operations/shipments/{id}/advance` | Bearer JWT | Transición de estado operativo del despacho en ruta (`200 OK`). |
+| **Operations** | `POST` | `/api/v1/operations/shipments/{id}/receipt` | Bearer JWT | Confirmación de recepción parcial o total con validación de cantidades por lote (`200 OK`). |
+| **Operations** | `GET` / `POST` | `/api/v1/operations/recipient-accounts` | Bearer JWT | Gestión y consulta de cuentas receptoras/destinatarios asociados a despachos (`200 OK` / `201 Created`). |
+| **Operations** | `GET` | `/api/v1/operations/weather` | Bearer JWT | Consulta de temperatura y humedad ambiente vía proveedor externo Open-Meteo (`200 OK` o `503 Service Unavailable`). |
+| **Alerting** | `GET` / `PATCH` | `/api/v1/alerting/incidents/{id}` | Bearer JWT | Consulta de incidencias térmicas y cierre documentado con acción correctiva (`200 OK` o `400 Bad Request`). |
+| **Traceability** | `POST` | `/api/v1/traceability/certificates/shipment/{shipmentId}` | Bearer JWT | Generación de certificado de cadena de frío validando elegibilidad térmica del envío (`201 Created`). |
+| **Traceability** | `GET` | `/api/v1/traceability/certificates/shipment/{shipmentId}` | Bearer JWT | Consulta directa del certificado térmico asociado a un despacho específico (`200 OK` o `404 Not Found`). |
+| **Traceability** | `GET` | `/api/v1/traceability/certificates/qr/{code}` | Bearer JWT | Verificación de certificado de trazabilidad mediante código/token QR (`200 OK` o `404 Not Found`). |
+| **Analytics** | `GET` | `/api/v1/analytics/reports/operational` | Bearer JWT | Consulta de métricas operativas consolidadas, cumplimiento térmico y mermas (`200 OK`). |
+| **Events** | `GET` | `/api/v1/events` | Bearer JWT | Consulta de eventos de dominio registrados en la bitácora operativa (`200 OK`). |
+| **Public Portal** | `POST` | `/api/v1/public-portal/leads` | Pública | Registro y validación de solicitudes comerciales B2B (*leads*); retorna `201 Created` o `400 Bad Request`. |
+
+##### Evidencia Visual de Swagger UI y Ejemplos de Peticiones y Respuestas HTTP
+
+<img src="../assets/swagger_Refrio.png" width="600" alt="swagger_Refrio">
+
+---
+
+**1. Autenticación Multi-rol y Emisión de JWT (`POST /api/session` — IAM)**
+
+* **Request Body:**
+```json
+{
+  "email": "supervisor@refrio.pe",
+  "password": "********"
+}
+```
+* **Response exitosa (`200 OK`):**
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.<token_censurado>",
+  "tokenType": "Bearer",
+  "user": {
+    "id": "USR-001",
+    "fullName": "Andrea Villanueva",
+    "role": "SUPERVISOR",
+    "warehouse": "Almacén Central Ate"
+  }
+}
+```
+* **Response ante credenciales inválidas (`401 Unauthorized`):**
+```json
+{
+  "status": 401,
+  "error": "Unauthorized",
+  "message": "Credenciales inválidas para el usuario especificado."
+}
+```
+![Captura Swagger POST session](../assets/06_Swagger_Sesion.png)
+
+---
+
+**2. Actualización de Perfil y Sede (`PATCH /api/v1/iam/users/me` — IAM)**
+
+* **Request Body (con encabezado `Authorization: Bearer <token>`):**
+```json
+{
+  "fullName": "Andrea Villanueva Torres",
+  "phone": "+51 987 654 321",
+  "warehouseName": "Almacén Central Ate - Sede 01"
+}
+```
+* **Response exitosa (`200 OK`):**
+```json
+{
+  "id": "USR-001",
+  "fullName": "Andrea Villanueva Torres",
+  "email": "supervisor@refrio.pe",
+  "role": "SUPERVISOR",
+  "phone": "+51 987 654 321",
+  "warehouseName": "Almacén Central Ate - Sede 01"
+}
+```
+![Captura Swagger PATCH users me](../assets/07_Swagger_Perfil.png)
+
+---
+
+**3. Consulta de Inventario Ordenado por Caducidad FEFO (`GET /api/v1/inventory/batches/fefo` — Inventory)**
+
+* **Response exitosa (`200 OK`):**
+```json
+[
+  {
+    "batchId": "BT-4501",
+    "productCode": "PRD-LAC-01",
+    "productName": "Yogurt Natural 1L",
+    "quantity": 120,
+    "expirationDate": "2026-12-02",
+    "storageUnit": "Cámara Frigorífica 01",
+    "status": "CRITICAL_WINDOW"
+  },
+  {
+    "batchId": "BT-4512",
+    "productCode": "PRD-LAC-01",
+    "productName": "Yogurt Natural 1L",
+    "quantity": 200,
+    "expirationDate": "2026-12-10",
+    "storageUnit": "Cámara Frigorífica 01",
+    "status": "OPTIMAL"
+  }
+]
+```
+![Captura Swagger GET fefo](../assets/08_Swagger_FEFO.png)
+
+---
+
+**4. Registro de Merma y Validación de Saldo (`POST /api/v1/inventory/losses` — Inventory)**
+
+* **Request Body:**
+```json
+{
+  "batchId": "BT-4501",
+  "quantity": 5,
+  "reason": "DAMAGED_PACKAGING",
+  "notes": "Envases abollados detectados durante inspección de turno"
+}
+```
+* **Response exitosa (`201 Created`):**
+```json
+{
+  "lossId": "LOSS-2026-014",
+  "batchId": "BT-4501",
+  "discountedQuantity": 5,
+  "remainingStock": 115,
+  "recordedAt": "2026-11-27T18:30:00Z"
+}
+```
+* **Response ante exceso de saldo (`422 Unprocessable Entity`):**
+```json
+{
+  "status": 422,
+  "error": "Unprocessable Entity",
+  "message": "La cantidad de merma solicitada (150) excede el saldo disponible del lote BT-4501 (115)."
+}
+```
+![Captura Swagger POST losses](../assets/09_Swagger_Mermas.png)
+
+---
+
+**5. Creación de Despacho con Reserva Atómica FEFO (`POST /api/v1/operations/shipments` — Operations)**
+
+* **Request Body:**
+```json
+{
+  "recipientAccountId": "CLI-005",
+  "destination": "Bodega Doña Rosa - Ate",
+  "lines": [
+    {
+      "productCode": "PRD-LAC-01",
+      "requestedQuantity": 40
+    }
+  ]
+}
+```
+* **Response exitosa (`201 Created`):**
+```json
+{
+  "shipmentId": "SHP-2026-089",
+  "status": "PREPARED",
+  "allocations": [
+    {
+      "batchId": "BT-4501",
+      "allocatedQuantity": 40,
+      "expirationDate": "2026-12-02"
+    }
+  ]
+}
+```
+![Captura Swagger POST shipments](../assets/10_Swagger_Envios.png)
+
+---
+
+**6. Consulta de Certificado de Trazabilidad por Envío (`GET /api/v1/traceability/certificates/shipment/{shipmentId}` — Traceability)**
+
+* **Response exitosa (`200 OK`):**
+```json
+{
+  "certificateId": "CERT-2026-041",
+  "shipmentId": "SHP-2026-089",
+  "qrCode": "REF-CERT-89A4B2",
+  "thermalCompliance": "PASSED",
+  "minRecordedTemp": 2.4,
+  "maxRecordedTemp": 4.1,
+  "issuedAt": "2026-11-27T19:15:00Z"
+}
+```
+![Captura Swagger GET certificate shipment](../assets/11_Swagger_Certificado.png)
+
+---
+
+**7. Registro y Validación de Solicitudes Comerciales (`POST /api/v1/public-portal/leads` — Public Portal)**
+
+* **Request Body:**
+```json
+{
+  "fullName": "Carlos Mendoza",
+  "companyName": "Distribuidora Frío Sur S.A.C.",
+  "ruc": "20604589123",
+  "email": "logistica@friosur.pe",
+  "phone": "+51 998 112 233",
+  "segment": "DISTRIBUTOR"
+}
+```
+* **Response exitosa (`201 Created`):**
+```json
+{
+  "leadId": "LEAD-2026-019",
+  "status": "RECEIVED",
+  "createdAt": "2026-11-27T20:05:00Z"
+}
+```
+* **Response ante correo o RUC inválido (`400 Bad Request`):**
+```json
+{
+  "status": 400,
+  "error": "Bad Request",
+  "message": "El formato del correo electrónico o del RUC de 11 dígitos es inválido."
+}
+```
+![Captura Swagger POST leads](../assets/12_Swagger_Leads.png)
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+La arquitectura productiva de Refrio integra los cuatro componentes desplegados en la nube y vinculados entre sí:
+
+| Producto | Plataforma Cloud | Commit / Revisión Desplegada | URL Canónica de Producción | Estado |
+|---|---|---|---|:---:|
+| **Landing Page** | GitHub Pages | [378e4ec](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/tree/378e4ece344769c73b5259eee7851088dc114ba1) | [https://upc-pre-202620-1asi0729-7747-refrio.github.io/refrio-website/](https://upc-pre-202620-1asi0729-7747-refrio.github.io/refrio-website/) | Operativo |
+| **Frontend Web Application** | GitHub Pages *(URL canónica)* / Vercel *(preview)* | [7fae0ef](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/tree/7fae0efb35b8d050ff9102534a5656bc0bb2050d) | [https://upc-pre-202620-1asi0729-7747-refrio.github.io/refrio-frontend/](https://upc-pre-202620-1asi0729-7747-refrio.github.io/refrio-frontend/) | Operativo |
+| **Backend RESTful API** | Render | [e0e3c9e](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/tree/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d) | [https://refrio-backend.onrender.com](https://refrio-backend.onrender.com) | Operativo |
+| **Base de Datos Relacional** | PostgreSQL / Flyway | [Migraciones V1–V3](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/tree/e0e3c9eadc70d27922ccc5b26cd163ecd3622c2d/src/main/resources/db/migration) | Instancia administrada conectada al backend en Render | Operativo |
+
+#### Evidencias Visuales de Despliegue en la Nube
+
+* **Landing Page (`refrio-website` en GitHub Pages):**
+  ![Despliegue Landing Page](../assets/03_Deploy_Landing.png)
+
+* **Frontend Web Application (`refrio-frontend` en GitHub Pages / Vercel):**
+  ![Despliegue Frontend Angular](../assets/04_Deploy_Frontend.png)
+
+* **Backend RESTful API (`refrio-backend` en Render y Health Check):**
+  ![Estado del backend](../assets/14_Estado_Backend.png)
+
+* **Base de Datos Relacional (PostgreSQL 16 y Migraciones Flyway):**
+  ![Base de Datos PostgreSQL](colocar aca la ruta de captura de PostgreSQL / logs de migración Flyway)
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+La colaboración del equipo durante el cierre del proyecto se evidencia mediante las contribuciones integradas en los tres repositorios activos, cubriendo desarrollo backend en Spring Boot, vistas y servicios en Angular, diseño del portal web y pruebas automatizadas:
+
+| Integrante | Aporte Técnico Consolidado en Sprint 4 | Evidencia de Commits |
+|---|---|---|
+| **Alca Morán, César Alejandro** | Implementación del controlador REST de cuentas receptoras (`RecipientAccountsController`) y pruebas de integración en el contexto `Operations`. | [53b965b](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/53b965b) · [43e96b0](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/43e96b0) |
+| **Centeno León, Adriano Samir** | Consolidación del release en Frontend y Landing Page; implementación de recuperación de contraseña, migración Flyway V3 y consulta de certificados por envío. | [7fae0ef](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commit/7fae0ef) · [e4f9e99](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commit/e4f9e99) · [5b73a0c](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/5b73a0c) |
+| **Rivas Méndez, Bernie Aarón** | Desarrollo del servicio y controlador REST de actualización de perfil y sede (`ProfileController`, `ProfileUpdateService`) y cobertura de pruebas unitarias. | [abfb6f3](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/abfb6f3) · [7d9c81c](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7d9c81c) · [439c64a](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/439c64a) |
+| **Saavedra Flores, Rodrigo Andree** | Implementación de pruebas automatizadas de validación de solicitudes comerciales en `Public Portal`. | [aacb3bf](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/aacb3bf) |
+| **Tello Lima, Jose Alejandro** | Desarrollo de comandos y controladores REST para la recepción y gestión de contactos comerciales (`LeadsController`, `PublicPortalV1Controller`). | [7486634](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7486634) · [bc39de5](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/bc39de5) · [7023de9](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commit/7023de9) |
+
+![Team Collaboration Sprint 4 - PRs and Insights](../assets/team_collab_4.png)
+
+**Trazabilidad completa de repositorios y Pull Requests de integración:**
+* **Historial de commits:** [refrio-website](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/commits/main/) · [refrio-frontend](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/commits/main/) · [refrio-backend](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/commits/main/)
+* **Pull Requests de referencia:** [Website PR #5](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-website/pull/5) · [Frontend PR #17](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend/pull/17) · [Backend PR #9](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-backend/pull/9)
+
+---
 
 ## 5.3. Validation Interviews
 
@@ -1136,6 +1704,19 @@ Los aspectos centrales de la validación comprenden la consulta de productos y c
 
 ---
 
+
+#### Matriz de Resultados de las Sesiones de Validación
+
+Registro de la rama `feature/chapter5`; se conserva lo reportado por el equipo en AV2. La grabación individual no se ha vuelto a revisar. En caso de diferencias con los resúmenes de entrevista, corresponde contrastar el dato con el video original.
+
+| Participante | Segmento | Tarea Intentada | Resultado Observado | Dificultad Detectada | Decisión de Mejora |
+|---|---|---|---|---|---|
+| **Andrea Villanueva** (28, Ate) | Segmento 1 (Distribuidora) | Revisar inventario FEFO, alertas térmicas y trazabilidad de despachos. | Identificó rápidamente lotes críticos mediante el semáforo de colores y validó la utilidad del panel. | Ausencia de exportación directa a PDF para auditorías y falta de métricas de ahorro económico (ROI). | Priorizar exportación PDF (`US35`) y widget de ROI (`US38`) en el Sprint 4 (`REF-H02`, `REF-H03`). |
+| **Carmen Lara** (28, Ate) | Segmento 1 (Distribuidora) | Simular cierre de incidente térmico y verificar flujo de despacho FEFO. | Completó el cierre de alerta con justificación en menos de 40 segundos sin asistencia. | Solicitó alertas fuera de la web (WhatsApp/Push) para turnos de madrugada. | Incorporar integración multicanal (`TS07`) en el siguiente ciclo (`REF-H01`). |
+| **Jari Hassan Syeda** (25, San Luis) | Segmento 1 (Distribuidora) | Navegar por Torre de Control, filtrar lotes por vencimiento y revisar envíos activos. | Comprendió la jerarquía de módulos y el ordenamiento automático por caducidad. | Requirió mayor detalle en el historial de eventos de ruta ante retrasos. | Vincular eventos de tránsito con el certificado térmico en `Traceability`. |
+| **Ariel David León** (27, Santa Anita) | Segmento 2 (Bodega) | Registrar producto, revisar alertas de vencimiento y dar de baja mercadería vencida. | Logró registrar stock y ubicar alertas preventivas con facilidad. | Al registrar una baja/merma no existía confirmación previa para evitar errores de dedo. | Implementar modal de confirmación y motivo obligatorio (`REF-H05`). |
+| **Farit Santoyo** (33, Surco) | Segmento 2 (Bodega) | Consultar inventario, fechas de caducidad y alertas desde dispositivo móvil. | Navegó correctamente por los indicadores principales de frescura. | En pantalla móvil, las tablas con muchas columnas obligaban a desplazarse horizontalmente. | Rediseñar listado móvil a formato de tarjetas colapsables (`REF-H04`). |
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 **Tareas evaluadas:** Exploración de Landing Page, acceso por rol (Supervisor y Minorista), revisión de Dashboard (Torre de Control), visualización de inventario FEFO, seguimiento de despachos, centro de alertas térmicas y navegación móvil. **Tareas excluidas:** Generación y exportación de reportes de trazabilidad en PDF (prototipo no implementado operativamente).
@@ -1155,12 +1736,15 @@ Los aspectos centrales de la validación comprenden la consulta de productos y c
 | REF-H04 | En la vista móvil para el segmento 2 (Bodegas), la presentación de información extensa (lotes, fechas de vencimiento, cantidades) requiere demasiado desplazamiento horizontal o vertical. | 2 | Usability: Diseño estético y minimalista (Aesthetic and minimalist design) / Responsive Design. | Optimizar la interfaz móvil utilizando tarjetas (cards) colapsables o mostrando solo la información crítica (producto, estado semáforo, cantidad) con opción de expandir detalles. **Prioridad: Media.** |
 | REF-H05 | No hay una confirmación visual explícita o mecanismo para deshacer una acción cuando un lote es marcado accidentalmente como "baja por vencimiento" o "merma". | 3 | Usability: Prevención de errores y reconocimiento de errores (Error prevention / Help users recognize, diagnose, and recover from errors). | Implementar diálogos de confirmación modales antes de ejecutar acciones destructivas (bajas/mermas) y una opción temporal para deshacer la acción. **Prioridad: Alta.** |
 
-**Fichas individuales de problema (Resumen):**
-*   **REF-H01:** La ausencia de alertas fuera de la app bloquea la capacidad de respuesta inmediata requerida por el Segmento 1 para evitar rupturas de cadena de frío.
-*   **REF-H02:** La falta de cuantificación del ahorro dificulta la justificación del software ante gerencia, una necesidad explícita del Segmento 1.
-*   **REF-H03:** La incapacidad de exportar reportes de trazabilidad limita la utilidad del sistema para responder a auditorías o reclamos.
-*   **REF-H04:** La saturación de información en pantallas pequeñas dificulta el uso fluido de la plataforma para los comerciantes minoristas durante su jornada laboral.
-*   **REF-H05:** La falta de prevención de errores en la baja de lotes puede causar descuadres de inventario y frustración en el usuario operativo.
+#### Matriz de Cierre y Estado Final de Hallazgos Heurísticos (`REF-H01` a `REF-H05`)
+
+| ID | Problema Observado | Sev. | Principio Vulnerado | Resolución Ejecutada al Cierre TB2 | Estado Final |
+|:---:|---|:---:|---|---|---|
+| **REF-H01** | Falta de notificaciones inmediatas ante incidencias térmicas críticas fuera de la pantalla activa. | 4 | Visibilidad del estado del sistema | Se implementó el centro de alertas operativas en tiempo real con registro de lecturas térmicas, indicadores visuales de severidad y flujo de cierre con acción correctiva (`PATCH /api/v1/alerting/incidents/{id}`). La integración con pasarelas externas WhatsApp/SMS (`TS07`) queda documentada en el backlog evolutivo post-MVP. | **Cerrado en alcance MVP** *(Pasarela externa en backlog evolutivo)* |
+| **REF-H02** | Ausencia de métricas consolidadas de impacto y mermas evitadas en el panel del supervisor. | 3 | Compatibilidad entre el sistema y el mundo real | Se integró el módulo de analítica operativa (`GET /api/v1/analytics/reports/operational` y `dashboard.ts`), desplegando indicadores de cumplimiento térmico, rotación FEFO y resumen de mermas calculadas desde PostgreSQL. | **Cerrado** *(Verificado en Dashboard)* |
+| **REF-H03** | Falta de generación y consulta operativa de certificados de trazabilidad térmica por despacho. | 3 | Control y libertad del usuario | Se implementó la emisión de certificados vinculados al despacho (`POST /api/v1/traceability/certificates/shipment/{shipmentId}`) y su consulta directa por envío y código QR (`ShipmentCertificateLookupController`). La exportación binaria a archivo PDF (`US35`) queda documentada para la siguiente fase evolutiva. | **Cerrado en alcance MVP** *(Exportación PDF en backlog evolutivo)* |
+| **REF-H04** | Saturación de columnas en tablas de inventario al navegar desde teléfonos móviles (Segmento 2). | 2 | Diseño estético y minimalista (Responsive) | Se adaptaron las vistas de inventario en Angular a tarjetas responsivas colapsables en viewports menores a `768 px`, conservando el semáforo visual de frescura. | **Cerrado** *(Verificado en móvil 375 px)* |
+| **REF-H05** | Ausencia de confirmación visual previa antes de ejecutar la baja definitiva de un lote por merma. | 3 | Prevención de errores | Se incorporó un diálogo modal de confirmación obligatoria con selección de causa raíz antes de invocar `POST /api/v1/inventory/losses`. | **Cerrado** *(Verificado en flujo E2E)* |
 
 ## 5.4. Video About-the-Product
 
@@ -1184,7 +1768,7 @@ El Video About-the-Product presenta la propuesta de valor de Refrio a visitantes
 
 El video incluye narración en off continua, música de fondo instrumental dinámica, tomas reales de apoyo en almacenes y comercios, grabación de pantalla fluida sobre la interfaz web y transiciones limpias entre cada bloque.
 
-<img src="../assets/portada_Refrio.png" width="600" alt="portada_Refrio">
+<img src="../assets/portada_Refrio.png" width=100% alt="portada_Refrio">
 
 **URL Microsoft Stream:** [Ver Video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d920_upc_edu_pe/IQDIBCyT0Y7DRLZHObNRDgzlAdqVKSo6hEhle61PbqDMfLg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=aVF07l) 
 
