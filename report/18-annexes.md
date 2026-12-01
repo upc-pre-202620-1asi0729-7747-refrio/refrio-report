@@ -11,8 +11,8 @@
 ### Anexo B. Credenciales de Prueba
 | Segmento | Usuario | Contraseña |
 |---------|------------|------------|
-| Supervisor de distribuidoras   | admin      | AdminRefrio2026!      |
-| Propietarios de bodega  | bodega-demo      | DemoPassword123!      |
+| Supervisor de distribuidoras   | admin-refrio      | Tise468FBCVr2HigObmNWTNf0L0      |
+| Propietarios de bodega  | noe-chicoma      | Noemirefrio-27      |
 
 ### Anexo C. Videos de Exposiciones
 
