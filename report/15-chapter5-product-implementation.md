@@ -684,7 +684,7 @@ Pasos realizados:
 
 **Repositorio del Frontend:** [https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend.git](https://github.com/upc-pre-202620-1asi0729-7747-refrio/refrio-frontend.git)
 
-**URL de la Web Application (GitHub Pages):** *(insertar URL pública generada tras el deploy, con formato: `https://upc-pre-202620-1asi0729-7747-refrio.github.io/refrio-frontend/`)*
+**URL de la Web Application (GitHub Pages):** [https://upc-pre-202620-1asi0729-7747-refrio.github.io/refrio-frontend/](https://upc-pre-202620-1asi0729-7747-refrio.github.io/refrio-frontend/)
 
 **3. Landing Page v2 — GitHub Pages (actualización)**
 
@@ -1400,8 +1400,8 @@ La arquitectura productiva de Refrio integra los cuatro componentes desplegados 
 * **Backend RESTful API (`refrio-backend` en Render y Health Check):**
   ![Estado del backend](../assets/14_Estado_Backend.png)
 
-* **Base de Datos Relacional (PostgreSQL 16 y Migraciones Flyway):**
-  ![Base de Datos PostgreSQL](colocar aca la ruta de captura de PostgreSQL / logs de migración Flyway)
+* **Base de Datos Relacional (PostgreSQL 16):**
+  ![Base de Datos PostgreSQL](../assets/16_Render_PostgreSQL_DB.png)
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
